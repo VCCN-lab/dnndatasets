@@ -1,0 +1,1218 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dnndatasets.naming &mdash; dnndatasets 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom_rtd.css?v=c8427124" />
+      <link rel="stylesheet" type="text/css" href="../../_static/datatables/datatables.min.css?v=d1676c10" />
+      <link rel="stylesheet" type="text/css" href="../../_static/datatables/filters.css?v=2a61ebb6" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f86456c9"></script>
+      <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/datatables/datatables.min.js?v=ad2e2be3"></script>
+      <script src="../../_static/datatables/init.js?v=88d331a3"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            dnndatasets
+              <img src="../../_static/dnndatasets_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#development-installation">Development installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#software-containers">Software containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../installation.html#docker">Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../installation.html#apptainer-and-singularity">Apptainer and Singularity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../installation.html#container-runs">Container runs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../installation.html#container-licenses">Container licenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/datasets.html">Datasets and downloaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/datasets.html#datasets">Datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/datasets.html#downloader-creation">Downloader creation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/configuration.html#download-configuration">Download configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/configuration.html#subset-configuration">Subset configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/configuration.html#files-per-category-with-multiple-splits">Files per category with multiple splits</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/downloading.html">Download behavior</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/downloading.html#data-directory">Data directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/downloading.html#cache-directory">Cache directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/downloading.html#existing-sets">Existing sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/downloading.html#integrity-verification">Integrity verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/downloading.html#progress-output">Progress output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/downloading.html#streaming-and-bulk-retrieval">Streaming and bulk retrieval</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/selection.html">Item selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/selection.html#item-references">Item references</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/selection.html#item-exclusion">Item exclusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/selection.html#item-selection-within-a-class">Item selection within a class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/selection.html#wordnet-class-selection">WordNet class selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/selection.html#ratio-partitioning">Ratio partitioning</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/layout.html">Directory layout</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/layout.html#directory-names">Directory names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/layout.html#set-contents">Set contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/layout.html#metadata-files">Metadata files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/layout.html#events-files">Events files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/provenance.html">Subset information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/provenance.html#split-origin">Split origin</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/provenance.html#generator-record">Generator record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/provenance.html#source-revision">Source revision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/provenance.html#version-control">Version control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html">Quick start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html#dataset-information">Dataset information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html#events-data">Events data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html#pytorch-integration">PyTorch integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html#tensorflow-integration">TensorFlow integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html#framework-agnostic-loading">Framework-agnostic loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/loading.html#multi-split-sets">Multi-split sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/comparison.html">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/comparison.html#stimulus-features">Stimulus features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/comparison.html#shared-items">Shared items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/comparison.html#image-diagnostics">Image diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/citation.html">Citation files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/citation.html#created-files">Created files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/citation.html#citation-file-access">Citation file access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/citation.html#methods-section-text">Methods-section text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/citation.html#citation-references">Citation references</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage/troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/troubleshooting.html#common-issues">Common issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/troubleshooting.html#download-status">Download status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/troubleshooting.html#best-practices">Best practices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../usage/troubleshooting.html#help">Help</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage.html#dataset-specific-examples">Dataset-specific examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Architecture overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#core-components">Core components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#downloadconfig">DownloadConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#bids-utilities">BIDS utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#new-downloaders">New downloaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#downloader-class">Downloader class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#tests">Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#common-patterns">Common patterns</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#multi-part-downloads">Multi-part downloads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../architecture.html#hugging-face-streaming">Hugging Face streaming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#best-practices">Best practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets/overview.html">Datasets overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#available-datasets">Available datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#registry-queries">Registry queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#datasets-by-modality">Datasets by modality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#shared-features">Shared features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#new-datasets">New datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets/vision.html">Vision datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision/imagenet1k.html">ImageNet-1K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#configuration-helpers">Configuration helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#wordnet-node-selection">WordNet node selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/imagenet1k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision/food101.html">Food-101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/food101.html#configuration-helper">Configuration helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/food101.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/food101.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/food101.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/food101.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/food101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision/ecoset.html">ecoset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/ecoset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision/digiface1m72.html">DigiFace-1M (72 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#splits-and-split-ratios">Splits and split ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#held-out-identities">Held-out identities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m72.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision/digiface1m5.html">DigiFace-1M (5 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#subsets-and-counts">Subsets and counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#class-indices">Class indices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/digiface1m5.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision/things.html">THINGS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/vision/things.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/vision.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets/audition.html">Audition datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition/esc50.html">ESC-50</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/esc50.html#folds">Folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/esc50.html#clips-per-fold">Clips per fold</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/esc50.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition/fsd50k.html">FSD50K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/fsd50k.html#multi-label-selection">Multi-label selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/fsd50k.html#counting">Counting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/fsd50k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html">Natural-Sounds-165</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#supercategories">Supercategories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/natural_sounds_165.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition/audioset.html">AudioSet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/audioset.html#class-quotas">Class quotas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/audioset.html#embeddings">Embeddings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/audioset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition/vggsound.html">VGGSound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../datasets/audition/vggsound.html#counts-and-shares">Counts and shares</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/audition/vggsound.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition.html#audio-dataset-contributions">Audio dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/audition.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets/video.html">Video datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video/hmdb51.html">HMDB51</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/hmdb51.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video/ucf101.html">UCF101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../datasets/video/ucf101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video.html#video-dataset-contributions">Video dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../datasets/video.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dataset Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../auto_examples/index.html#download-location">Download location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../auto_examples/index.html#access-tokens-and-caches">Access tokens and caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../auto_examples/index.html#vision">Vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../auto_examples/index.html#audition">Audition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../auto_examples/index.html#video">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../auto_examples/index.html#records-and-comparison">Records and comparison</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/vision/index.html">Vision</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_digiface_basic.html">DigiFace-1M: identity subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_digiface_fewshot.html">DigiFace-1M: 1-, 3- and 5-shot support sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_digiface_imbalanced.html">DigiFace-1M: balanced and imbalanced identity pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_digiface_verification.html">DigiFace-1M: non-overlapping train and test identities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_digiface5_identities.html">DigiFace-1M5: identities drawn from one archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_food101_basic.html">Food-101: category subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_food101_multisplit.html">Food-101: both published splits in one download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_food101_imbalanced.html">Food-101: imbalanced and balanced category pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_food101_heldout.html">Food-101: held-out cuisines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_imagenet1k_basic.html">ImageNet-1K: categories by WordNet ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_imagenet1k_multisplit.html">ImageNet-1K: train and validation by streaming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_imagenet1k_heldout.html">ImageNet-1K: held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_imagenet1k_semantic.html">ImageNet-1K: semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_ecoset_gated.html">ecoset: license-gated access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/vision/plot_things_concepts.html">THINGS: concepts from the CC0 edition</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/audition/index.html">Audition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/video/index.html">Video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/video/plot_video_comparison.html">Video: stimulus set comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/video/plot_ucf101_classes.html">UCF101: class subset by byte range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/video/plot_hmdb51_classes.html">HMDB51: class subset by byte range</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../auto_examples/records/index.html">Records and comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/records/plot_diagnostics_comparison.html">Diagnostics: two-dataset comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/records/plot_provenance_version_control.html">Provenance and version control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-base-base-classes-and-configuration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.base</span></code> - Base classes and configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#basedatasetinfo">BaseDatasetInfo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.base.BaseDatasetInfo"><code class="docutils literal notranslate"><span class="pre">BaseDatasetInfo</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#datasetinfo">DatasetInfo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.base.DatasetInfo"><code class="docutils literal notranslate"><span class="pre">DatasetInfo</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#subsetconfig">SubsetConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.base.SubsetConfig"><code class="docutils literal notranslate"><span class="pre">SubsetConfig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#downloadconfig">DownloadConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.base.DownloadConfig"><code class="docutils literal notranslate"><span class="pre">DownloadConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-naming-bids-like-naming-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.naming</span></code> - BIDS-like naming utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#naming-functions">Naming functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.naming.create_dataset_name"><code class="docutils literal notranslate"><span class="pre">create_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.naming.parse_dataset_name"><code class="docutils literal notranslate"><span class="pre">parse_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.naming.validate_dataset_name"><code class="docutils literal notranslate"><span class="pre">validate_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.naming.get_dataset_summary"><code class="docutils literal notranslate"><span class="pre">get_dataset_summary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.naming.list_dataset_variants"><code class="docutils literal notranslate"><span class="pre">list_dataset_variants()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-bids-bids-structure-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.bids</span></code> - BIDS structure utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#bids-functions">BIDS functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.create_bids_structure"><code class="docutils literal notranslate"><span class="pre">create_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.create_dataset_description"><code class="docutils literal notranslate"><span class="pre">create_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.write_dataset_description"><code class="docutils literal notranslate"><span class="pre">write_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.create_events_files"><code class="docutils literal notranslate"><span class="pre">create_events_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.create_participants_file"><code class="docutils literal notranslate"><span class="pre">create_participants_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.create_readme"><code class="docutils literal notranslate"><span class="pre">create_readme()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.validate_bids_structure"><code class="docutils literal notranslate"><span class="pre">validate_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api_ref.html#dnndatasets.bids.get_bids_summary"><code class="docutils literal notranslate"><span class="pre">get_bids_summary()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-registry-dataset-registry-system"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.registry</span></code> - Dataset registry system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#dnndatasets.registry.register_dataset"><code class="docutils literal notranslate"><span class="pre">register_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#dnndatasets.registry.list_available_datasets"><code class="docutils literal notranslate"><span class="pre">list_available_datasets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#dnndatasets.registry.create_dataset_downloader"><code class="docutils literal notranslate"><span class="pre">create_dataset_downloader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#dnndatasets.registry.print_available_datasets"><code class="docutils literal notranslate"><span class="pre">print_available_datasets()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dataset-downloaders">Dataset downloaders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-diagnostics-duplicates-shared-items-between-sets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.diagnostics.duplicates</span></code> - Shared items between sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-utils-utility-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.utils</span></code> - Utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api_ref.html#dnndatasets-cli-command-line-interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.cli</span></code> - Command-line interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#main-commands">Main commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#command-failures">Command failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#usage-examples">Usage examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing to dnndatasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#ways-to-contribute">Ways to contribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#setup">Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#development-environment">Development environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#fork-synchronization">Fork synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#new-datasets">New datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#feasibility">Feasibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#downloader-module">Downloader module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../contributing.html#template-structure">Template structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../contributing.html#configuration-helper-optional">Configuration helper (optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#dataset-documentation">Dataset documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#changelog-entry">Changelog entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#code-style">Code style</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#python-style">Python style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#code-organization">Code organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#docstring-style">Docstring style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#naming-conventions">Naming conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#test-layout">Test layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#test-guidelines">Test guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#running-tests">Running tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#test-markers">Test markers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#documentation">Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#documentation-layout">Documentation layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#documentation-build">Documentation build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#documentation-format">Documentation format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#pull-request-process">Pull request process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#branch">Branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#changes">Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#commit-messages">Commit messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#push-and-pull-request">Push and pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#code-review">Code review</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#help">Help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#resources">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#questions">Questions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../contributing.html#community-guidelines">Community guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../contributing.html#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#directory-names">Directory Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#refused-requests">Refused Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-fixes">Download Fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#reading-and-checking-sets">Reading and Checking Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dependencies">Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#audition-datasets">Audition Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-integrity">Download Integrity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#video-datasets">Video Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#vision-datasets">Vision Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-access">Download Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-file-improvements">Events File Improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bug-fixes">Bug Fixes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#documentation-updates">Documentation Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bids-inspired-layout">BIDS-Inspired Layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">dnndatasets</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">dnndatasets.naming</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for dnndatasets.naming</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">BIDS-like naming utilities for dataset organization.</span>
+
+<span class="sd">This module provides functions for generating and parsing BIDS-inspired</span>
+<span class="sd">dataset names that encode subset information in the directory structure.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="c1">#: What a key and a value are joined with, and what joins the parts.</span>
+<span class="c1">#: A value holding either of them makes the name say something it did</span>
+<span class="c1">#: not mean, so they are removed from values.</span>
+<span class="n">_SEPARATORS</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[^A-Za-z0-9]&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="entity_value">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.entity_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">entity_value</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One value, as a directory name can carry it.</span>
+
+<span class="sd">    A constructed dataset&#39;s directory name is a run of ``key-value``</span>
+<span class="sd">    parts joined by underscores, so it reads back only if no value</span>
+<span class="sd">    holds either separator: ``node-living_thing`` splits into</span>
+<span class="sd">    ``node-living`` and a stray ``thing``, and the query that chose</span>
+<span class="sd">    the classes is no longer recoverable from the path. BIDS</span>
+<span class="sd">    restricts entity values to alphanumerics for the same reason.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If nothing is left.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">_SEPARATORS</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">kept</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> holds no characters a directory name can &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;carry. Pass a value with at least one letter or digit.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">kept</span></div>
+
+
+
+<div class="viewcode-block" id="split_entity">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.split_entity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_entity</span><span class="p">(</span><span class="n">splits</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``split-`` part naming the splits a set holds.</span>
+
+<span class="sd">    Each split is written in full, and several are joined with ``+``</span>
+<span class="sd">    in the order they were requested, as ``cat-`` joins categories.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    splits : str or sequence of str</span>
+<span class="sd">        One split name, or several.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The part, e.g. ``split-train+validation``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If no split is given.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">splits</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">splits</span> <span class="o">=</span> <span class="p">[</span><span class="n">splits</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">splits</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;a split- part needs at least one split to name.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">&quot;split-&quot;</span> <span class="o">+</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">entity_value</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">splits</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="category_entity">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.category_entity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">category_entity</span><span class="p">(</span><span class="n">categories</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">named</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``cat-`` part naming the categories a set keeps.</span>
+
+<span class="sd">    The first ``named`` categories are written, joined with ``+`` in</span>
+<span class="sd">    the order given, and any past them are counted as ``+Nmore``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    categories : sequence</span>
+<span class="sd">        The category names or identifiers, at least one.</span>
+<span class="sd">    named : int, optional</span>
+<span class="sd">        How many categories are written out.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The part, e.g. ``cat-dog+rooster`` or ``cat-a+b+c+2more``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">joined</span> <span class="o">=</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">entity_value</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">[:</span><span class="n">named</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">named</span><span class="p">:</span>
+        <span class="n">joined</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">named</span><span class="si">}</span><span class="s2">more&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;cat-</span><span class="si">{</span><span class="n">joined</span><span class="si">}</span><span class="s2">&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="fraction_entity">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.fraction_entity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fraction_entity</span><span class="p">(</span><span class="n">fraction</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``frac-`` part naming a sample fraction in whole percent.</span>
+
+<span class="sd">    The percent is the fraction times 100, rounded to the nearest</span>
+<span class="sd">    whole number, so 0.29 is named ``frac-29pct``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The part, e.g. ``frac-10pct`` for 0.1.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the fraction is not a whole percent, such as 0.005 or</span>
+<span class="sd">        0.125: its name would be that of the whole percent nearest it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">percent</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">fraction</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">fraction</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">percent</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;sample_fraction=</span><span class="si">{</span><span class="n">fraction</span><span class="si">}</span><span class="s2"> is not a whole percent, and a &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;set is named by the whole percent it takes; give a &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;fraction in hundredths, such as 0.01 or 0.29&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;frac-</span><span class="si">{</span><span class="n">percent</span><span class="si">}</span><span class="s2">pct&quot;</span></div>
+
+
+
+<div class="viewcode-block" id="group_entity">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.group_entity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">group_entity</span><span class="p">(</span><span class="n">groups</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``group-`` part naming the semantic groups a set drew from.</span>
+
+<span class="sd">    The groups are sorted, so one selection is named one way whatever</span>
+<span class="sd">    order it was given in, and joined with ``+``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    groups : str or sequence of str</span>
+<span class="sd">        One group name, or several.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The part, e.g. ``group-birds+fish``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If no group is given.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">groups</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">groups</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">groups</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;a group- part needs at least one group to name.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">&quot;group-&quot;</span> <span class="o">+</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">entity_value</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="create_dataset_name">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.create_dataset_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_dataset_name</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">subset_start</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">subset_end</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_identities</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;ds&quot;</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a BIDS-like dataset name with subset information.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dataset : str</span>
+<span class="sd">        Base dataset name (e.g., &#39;digiface1m&#39;, &#39;cifar100&#39;).</span>
+<span class="sd">    subset_start, subset_end : int, optional</span>
+<span class="sd">        Starting and ending identity/sample ID.</span>
+<span class="sd">    num_identities : int, optional</span>
+<span class="sd">        Number of identities (alternative to start/end).</span>
+<span class="sd">    categories : List[str], optional</span>
+<span class="sd">        List of category names.</span>
+<span class="sd">    split : str or list of str, optional</span>
+<span class="sd">        Split name, or several in the order requested (e.g., &#39;train&#39;,</span>
+<span class="sd">        or [&#39;train&#39;, &#39;test&#39;]).</span>
+<span class="sd">    prefix : str, optional</span>
+<span class="sd">        Dataset prefix (default: &#39;ds&#39;).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        BIDS-like dataset name string.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;digiface1m&#39;)</span>
+<span class="sd">        &#39;ds-digiface1m&#39;</span>
+
+<span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;digiface1m&#39;, num_identities=2000)</span>
+<span class="sd">        &#39;ds-digiface1m_subset-0to2000&#39;</span>
+
+<span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;digiface1m&#39;, subset_start=1000,</span>
+<span class="sd">        ...                      subset_end=3000)</span>
+<span class="sd">        &#39;ds-digiface1m_subset-1000to3000&#39;</span>
+
+<span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;cifar100&#39;,</span>
+<span class="sd">        ...                      categories=[&#39;vehicles&#39;, &#39;animals&#39;])</span>
+<span class="sd">        &#39;ds-cifar100_cat-vehicles+animals&#39;</span>
+
+<span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;imagenet&#39;, split=&#39;train&#39;,</span>
+<span class="sd">        ...                      num_identities=1000)</span>
+<span class="sd">        &#39;ds-imagenet_split-train_subset-0to1000&#39;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">dataset</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">split</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">split_entity</span><span class="p">(</span><span class="n">split</span><span class="p">))</span>
+    <span class="n">subset</span> <span class="o">=</span> <span class="n">_subset_part</span><span class="p">(</span><span class="n">subset_start</span><span class="p">,</span> <span class="n">subset_end</span><span class="p">,</span> <span class="n">num_identities</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">subset</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">subset</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">categories</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_category_part</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_subset_part</span><span class="p">(</span>
+    <span class="n">subset_start</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">subset_end</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">num_identities</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the ``subset-`` part of a dataset name, or None.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    subset_start, subset_end : int or None</span>
+<span class="sd">        Bounds of the range; both must be given to be used.</span>
+<span class="sd">    num_identities : int or None</span>
+<span class="sd">        Size of a range starting at 0, used without both bounds.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or None</span>
+<span class="sd">        The part, or None when no range is given.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">subset_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">subset_end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;subset-</span><span class="si">{</span><span class="n">subset_start</span><span class="si">}</span><span class="s2">to</span><span class="si">{</span><span class="n">subset_end</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">elif</span> <span class="n">num_identities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Default to starting from 0</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;subset-0to</span><span class="si">{</span><span class="n">num_identities</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_category_part</span><span class="p">(</span><span class="n">categories</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the ``cat-`` part naming up to five categories.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    categories : List[str]</span>
+<span class="sd">        Category names; any past the fifth are counted, not named.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The part, e.g. ``cat-vehicles+animals``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cat_str</span> <span class="o">=</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">categories</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="n">cat_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="o">-</span><span class="mi">5</span><span class="si">}</span><span class="s2">more&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;cat-</span><span class="si">{</span><span class="n">cat_str</span><span class="si">}</span><span class="s2">&quot;</span>
+
+
+<div class="viewcode-block" id="structural_problem">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.structural_problem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">structural_problem</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describe what stops ``name`` being read back, or return None.</span>
+
+<span class="sd">    :func:`parse_dataset_name` raises this and</span>
+<span class="sd">    :func:`validate_dataset_name` returns it, so a caller asking</span>
+<span class="sd">    either way is told the same thing about their name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s2">&quot;-&quot;</span> <span class="ow">in</span> <span class="n">name</span> <span class="ow">and</span> <span class="s2">&quot;-&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> carries components but no &#39;ds-&#39; or &#39;dataset-&#39; &quot;</span>
+            <span class="s2">&quot;prefix, so there is no dataset name to read&quot;</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">span</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">)</span> <span class="p">:]</span>
+        <span class="k">if</span> <span class="s2">&quot;to&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">span</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">span</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="n">end</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()):</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;subset range </span><span class="si">{</span><span class="n">span</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not two whole &quot;</span>
+                <span class="s2">&quot;numbers separated by &#39;to&#39;&quot;</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="parse_dataset_name">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.parse_dataset_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_dataset_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Parse a BIDS-like dataset name into components.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        BIDS-like dataset name.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dict[str, Any]</span>
+<span class="sd">        Dictionary with parsed components.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; parse_dataset_name(&#39;ds-digiface1m_subset-0to2000&#39;)</span>
+<span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;digiface1m&#39;,</span>
+<span class="sd">     &#39;subset_start&#39;: 0, &#39;subset_end&#39;: 2000}</span>
+
+<span class="sd">    &gt;&gt;&gt; parse_dataset_name(&#39;ds-cifar100_cat-vehicles+animals&#39;)</span>
+<span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;cifar100&#39;,</span>
+<span class="sd">     &#39;categories&#39;: [&#39;vehicles&#39;, &#39;animals&#39;]}</span>
+
+<span class="sd">    &gt;&gt;&gt; parse_dataset_name(&#39;ds-food101_split-train+test&#39;)</span>
+<span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;food101&#39;, &#39;splits&#39;: [&#39;train&#39;, &#39;test&#39;]}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">problem</span> <span class="o">=</span> <span class="n">structural_problem</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">problem</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># Extract prefix (ds, dataset) and base dataset name</span>
+    <span class="k">if</span> <span class="s2">&quot;-&quot;</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+        <span class="n">prefix_dataset</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">prefix</span><span class="p">,</span> <span class="n">dataset</span> <span class="o">=</span> <span class="n">prefix_dataset</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;prefix&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">prefix</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;dataset&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dataset</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># No prefix, just dataset name</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;dataset&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="c1"># Parse remaining underscore-separated components</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="n">_parse_component</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_component</span><span class="p">(</span><span class="n">part</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read one ``key-value`` part of a dataset name into ``result``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    part : str</span>
+<span class="sd">        One underscore-separated part after the dataset name.</span>
+<span class="sd">    result : Dict[str, Any]</span>
+<span class="sd">        Parsed components, updated in place. Unknown keys are ignored.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Parse subset range (e.g., subset-0to2000)</span>
+    <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">):</span>
+        <span class="n">range_str</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">&quot;to&quot;</span> <span class="ow">in</span> <span class="n">range_str</span><span class="p">:</span>
+            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">range_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;subset_start&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;subset_end&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
+
+    <span class="c1"># Parse categories (e.g., cat-vehicles+animals)</span>
+    <span class="k">elif</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;cat-&quot;</span><span class="p">):</span>
+        <span class="n">cat_str</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;cat-&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="c1"># Remove &quot;Xmore&quot; suffix if present</span>
+        <span class="n">cat_str</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\+\d+more$&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">cat_str</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;categories&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cat_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;+&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Parse split names (e.g., split-train+validation)</span>
+    <span class="k">elif</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;split-&quot;</span><span class="p">):</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;splits&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;split-&quot;</span><span class="p">)</span> <span class="p">:]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;+&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Parse sample fraction (e.g., frac-10pct)</span>
+    <span class="k">elif</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;frac-&quot;</span><span class="p">):</span>
+        <span class="n">frac_str</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;frac-&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;pct&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;sample_fraction&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">frac_str</span><span class="p">)</span> <span class="o">/</span> <span class="mf">100.0</span>
+
+    <span class="c1"># Parse sample count (e.g., samples-5000)</span>
+    <span class="k">elif</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;samples-&quot;</span><span class="p">):</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;num_samples&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">part</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;samples-&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="validate_dataset_name">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.validate_dataset_name">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_dataset_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Validate a BIDS-like dataset name.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Dataset name to validate.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tuple[bool, Optional[str]]</span>
+<span class="sd">        Tuple of (is_valid, error_message).</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; validate_dataset_name(&#39;ds-digiface1m_subset-0to2000&#39;)</span>
+<span class="sd">        (True, None)</span>
+
+<span class="sd">        &gt;&gt;&gt; validate_dataset_name(&#39;invalid name with spaces&#39;)</span>
+<span class="sd">        (False, &#39;Dataset name cannot contain spaces&#39;)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Check for spaces (not allowed in filenames)</span>
+    <span class="k">if</span> <span class="s2">&quot; &quot;</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;Dataset name cannot contain spaces&quot;</span>
+
+    <span class="c1"># Check for invalid characters (only alphanumeric, underscore, dash, plus)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^[a-zA-Z0-9_\-+]+$&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;Dataset name contains invalid characters&quot;</span>
+
+    <span class="c1"># Check if it starts with valid BIDS-style prefix</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">&quot;ds-&quot;</span><span class="p">,</span> <span class="s2">&quot;dataset-&quot;</span><span class="p">))</span> <span class="ow">and</span> <span class="s2">&quot;_&quot;</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;Dataset name should start with &#39;ds-&#39; or &#39;dataset-&#39;&quot;</span>
+
+    <span class="c1"># Verify the structure is one the parser can read</span>
+    <span class="n">problem</span> <span class="o">=</span> <span class="n">structural_problem</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">problem</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">problem</span>
+
+    <span class="k">if</span> <span class="s2">&quot;dataset&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">parse_dataset_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;Could not extract dataset name&quot;</span>
+
+    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="get_dataset_summary">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.get_dataset_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_dataset_summary</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get summary information from a dataset directory name.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : Path</span>
+<span class="sd">        Path to dataset directory.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dict[str, Any]</span>
+<span class="sd">        Dictionary with dataset summary.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; get_dataset_summary(</span>
+<span class="sd">    ...     Path(&#39;data/ds-digiface1m_subset-0to2000&#39;)</span>
+<span class="sd">    ... )</span>
+<span class="sd">    {&#39;name&#39;: &#39;digiface1m&#39;, &#39;has_subset&#39;: True,</span>
+<span class="sd">     &#39;subset_size&#39;: 2000,</span>
+<span class="sd">     &#39;path&#39;: Path(&#39;data/ds-digiface1m_subset-0to2000&#39;)}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_dataset_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="c1"># Build base summary with common fields</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">parsed</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dataset&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span>
+        <span class="c1"># Check if any subset indicators are present</span>
+        <span class="s2">&quot;has_subset&quot;</span><span class="p">:</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="n">k</span> <span class="ow">in</span> <span class="n">parsed</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span>
+                <span class="s2">&quot;subset_start&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;subset_end&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;categories&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;num_samples&quot;</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+
+    <span class="c1"># Calculate subset size if range is available</span>
+    <span class="k">if</span> <span class="s2">&quot;subset_start&quot;</span> <span class="ow">in</span> <span class="n">parsed</span> <span class="ow">and</span> <span class="s2">&quot;subset_end&quot;</span> <span class="ow">in</span> <span class="n">parsed</span><span class="p">:</span>
+        <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;subset_size&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed</span><span class="p">[</span><span class="s2">&quot;subset_end&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">parsed</span><span class="p">[</span><span class="s2">&quot;subset_start&quot;</span><span class="p">]</span>
+
+    <span class="c1"># Copy additional parsed fields to summary</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;categories&quot;</span><span class="p">,</span> <span class="s2">&quot;splits&quot;</span><span class="p">,</span> <span class="s2">&quot;sample_fraction&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">parsed</span><span class="p">:</span>
+            <span class="n">summary</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">summary</span></div>
+
+
+
+<div class="viewcode-block" id="list_dataset_variants">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.list_dataset_variants">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_dataset_variants</span><span class="p">(</span><span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    List all variants (subsets) of a dataset in a directory.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    base_dir : Path</span>
+<span class="sd">        Base directory containing datasets.</span>
+<span class="sd">    dataset : str</span>
+<span class="sd">        Dataset name to search for.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    List[Dict]</span>
+<span class="sd">        List of dictionaries with variant information.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; list_dataset_variants(Path(&#39;data&#39;), &#39;digiface1m&#39;)</span>
+<span class="sd">    [</span>
+<span class="sd">        {&#39;path&#39;: Path(&#39;data/ds-digiface1m&#39;), &#39;type&#39;: &#39;full&#39;},</span>
+<span class="sd">        {&#39;path&#39;: Path(&#39;data/ds-digiface1m_subset-0to2000&#39;),</span>
+<span class="sd">         &#39;type&#39;: &#39;subset&#39;, &#39;subset_size&#39;: 2000}</span>
+<span class="sd">    ]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">variants</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Return empty list if directory doesn&#39;t exist</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">base_dir</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">variants</span>
+
+    <span class="c1"># Search for directories matching the dataset name</span>
+    <span class="n">pattern</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;*</span><span class="si">{</span><span class="n">dataset</span><span class="si">}</span><span class="s2">*&quot;</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">base_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">pattern</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">or</span> <span class="n">structural_problem</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="n">get_dataset_summary</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="c1"># The pattern matches anywhere in the name, so a directory of</span>
+        <span class="c1"># another dataset can match: &#39;imagenet1k-scratch_notes&#39; reads</span>
+        <span class="c1"># as the dataset &#39;scratch&#39;.</span>
+        <span class="k">if</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">dataset</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">variant_type</span> <span class="o">=</span> <span class="s2">&quot;subset&quot;</span> <span class="k">if</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;has_subset&quot;</span><span class="p">]</span> <span class="k">else</span> <span class="s2">&quot;full&quot;</span>
+        <span class="n">variants</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">variant_type</span><span class="p">,</span> <span class="o">**</span><span class="n">summary</span><span class="p">})</span>
+
+    <span class="c1"># Sort by path for consistent ordering</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">variants</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">]))</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, VCCN-Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

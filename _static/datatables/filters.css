@@ -1,0 +1,247 @@
+/* Adapted from cafenap's docs/source/_static/datatables/filters.css,
+ * same authors, with the element ids renamed for this project. */
+/* Filter panel above the dnndatasets model overview table. */
+
+#dnndatasets-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1em;
+    align-items: end;
+    margin: 1em 0 1.5em;
+    padding: 1em;
+    border: 1px solid #e1e4e5;
+    border-radius: 4px;
+    background-color: #fafafa;
+}
+
+#dnndatasets-filters .dnndatasets-filter {
+    display: flex;
+    flex-direction: column;
+}
+
+#dnndatasets-filters .dnndatasets-filter label {
+    font-weight: 600;
+    font-size: 0.85em;
+    margin-bottom: 0.3em;
+    color: #404040;
+}
+
+#dnndatasets-filters select[multiple] {
+    width: 100%;
+    min-height: 5em;
+    padding: 0.3em;
+    font-size: 0.85em;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background-color: #ffffff;
+}
+
+#dnndatasets-filters .dnndatasets-numeric-range {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+#dnndatasets-filters .dnndatasets-numeric-range input[type="number"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.35em 0.5em;
+    font-size: 0.85em;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+}
+
+#dnndatasets-filters .dnndatasets-numeric-separator {
+    color: #888888;
+    font-size: 0.85em;
+}
+
+#dnndatasets-filters .dnndatasets-filter-toolbar {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#dnndatasets-filters .dnndatasets-filter-reset {
+    padding: 0.35em 0.8em;
+    font-size: 0.85em;
+    cursor: pointer;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background-color: #ffffff;
+    color: #404040;
+}
+
+#dnndatasets-filters .dnndatasets-filter-reset:hover {
+    background-color: #f0f0f0;
+}
+
+/* DataTables table fits the RTD theme's content column width. */
+
+#dnndatasets-table {
+    width: 100% !important;
+    table-layout: fixed;
+}
+
+#dnndatasets-table_wrapper {
+    margin-bottom: 2em;
+}
+
+#dnndatasets-table thead th,
+#dnndatasets-table tbody td {
+    vertical-align: top;
+    padding: 0.5em 0.6em;
+    font-size: 0.85em;
+}
+
+/* Headers: wrap between words only, never break single words
+   mid-character (otherwise "Docs" reads as "Do / cs"). */
+#dnndatasets-table thead th {
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+
+/* Body cells: wrap between words / hyphens but don't break
+   single words mid-character (otherwise short labels like
+   "Docs", "pretrained", or "cochleagram" get split into two
+   lines whenever the column is anywhere close to the boundary).
+   Long hyphenated values (e.g. tacotron2-wavernn-phone) wrap on
+   the hyphens naturally; truly oversized inline content can
+   break via the explicit override on the Name column below. */
+#dnndatasets-table tbody td {
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* Dataset column: names such as natural-sounds-165 break at any
+   character where the column is narrower than the name. */
+#dnndatasets-table tbody td:nth-child(1) {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Column widths, by position: 1 Dataset, 2 Modality, 3 Tasks,
+   4 Classes, 5 Size (GB), 6 Splits, 7 License, 8 License type,
+   9 Access, 10 Retrieval. table-layout: fixed applies them as fixed
+   widths, and the wrapper below scrolls where they exceed the
+   content column. */
+
+#dnndatasets-table th:nth-child(1),
+#dnndatasets-table td:nth-child(1) { width: 13ch; }
+#dnndatasets-table th:nth-child(2),
+#dnndatasets-table td:nth-child(2) { width: 8ch; }
+#dnndatasets-table th:nth-child(3),
+#dnndatasets-table td:nth-child(3) { width: 17ch; }
+#dnndatasets-table th:nth-child(4),
+#dnndatasets-table td:nth-child(4) {
+    width: 8ch;
+    text-align: right;
+}
+#dnndatasets-table th:nth-child(5),
+#dnndatasets-table td:nth-child(5) {
+    width: 8ch;
+    text-align: right;
+}
+#dnndatasets-table th:nth-child(6),
+#dnndatasets-table td:nth-child(6) { width: 13ch; }
+#dnndatasets-table th:nth-child(7),
+#dnndatasets-table td:nth-child(7) { width: 22ch; }
+#dnndatasets-table th:nth-child(8),
+#dnndatasets-table td:nth-child(8) { width: 12ch; }
+#dnndatasets-table th:nth-child(9),
+#dnndatasets-table td:nth-child(9) { width: 10ch; }
+#dnndatasets-table th:nth-child(10),
+#dnndatasets-table td:nth-child(10) { width: 10ch; }
+
+/* The table scrolls sideways inside the page where the columns are
+   wider than the content column, so no column is cut off. */
+.dnndatasets-overview {
+    overflow-x: auto;
+}
+
+/* Notes column: line-clamp to two lines, ellipsis after, full
+   text on hover via the title attribute set in build script. */
+#dnndatasets-table .dnndatasets-notes {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: help;
+}
+
+/* Weights badges. */
+.dnndatasets-weights {
+    display: inline-block;
+    padding: 0.15em 0.6em;
+    border-radius: 3px;
+    font-size: 0.85em;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dnndatasets-weights-pretrained {
+    background-color: #0d4f4c;
+    color: #ffffff;
+}
+
+.dnndatasets-weights-pretrained:hover {
+    background-color: #073634;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.dnndatasets-weights-random {
+    background-color: #e0e0e0;
+    color: #404040;
+    cursor: default;
+}
+
+/* Docs link. */
+.dnndatasets-docs-link {
+    display: inline-block;
+    padding: 0.15em 0.5em;
+    border: 1px solid #0d4f4c;
+    border-radius: 3px;
+    font-size: 0.85em;
+    color: #0d4f4c;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dnndatasets-docs-link:hover {
+    background-color: #0d4f4c;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Paper citation link in the Paper column. */
+.dnndatasets-paper-link {
+    color: #0d4f4c;
+    text-decoration: none;
+    border-bottom: 1px dotted #0d4f4c;
+}
+
+.dnndatasets-paper-link:hover {
+    color: #073634;
+    border-bottom-style: solid;
+    text-decoration: none;
+}
+
+/* Dataset link(s) in the Training Data column. */
+.dnndatasets-dataset-link {
+    color: #0d4f4c;
+    text-decoration: none;
+    border-bottom: 1px dotted #0d4f4c;
+}
+
+.dnndatasets-dataset-link:hover {
+    color: #073634;
+    border-bottom-style: solid;
+    text-decoration: none;
+}

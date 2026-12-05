@@ -1,0 +1,2062 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contributing to dnndatasets &mdash; dnndatasets 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom_rtd.css?v=c8427124" />
+      <link rel="stylesheet" type="text/css" href="_static/datatables/datatables.min.css?v=d1676c10" />
+      <link rel="stylesheet" type="text/css" href="_static/datatables/filters.css?v=2a61ebb6" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f86456c9"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="_static/datatables/datatables.min.js?v=ad2e2be3"></script>
+      <script src="_static/datatables/init.js?v=88d331a3"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Changes" href="release-history.html" />
+    <link rel="prev" title="API reference" href="api_ref.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            dnndatasets
+              <img src="_static/dnndatasets_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#development-installation">Development installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#software-containers">Software containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#docker">Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#apptainer-and-singularity">Apptainer and Singularity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="installation.html#container-runs">Container runs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="installation.html#container-licenses">Container licenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage/datasets.html">Datasets and downloaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/datasets.html#datasets">Datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/datasets.html#downloader-creation">Downloader creation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/configuration.html#download-configuration">Download configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/configuration.html#subset-configuration">Subset configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/configuration.html#files-per-category-with-multiple-splits">Files per category with multiple splits</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/downloading.html">Download behavior</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/downloading.html#data-directory">Data directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/downloading.html#cache-directory">Cache directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/downloading.html#existing-sets">Existing sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/downloading.html#integrity-verification">Integrity verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/downloading.html#progress-output">Progress output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/downloading.html#streaming-and-bulk-retrieval">Streaming and bulk retrieval</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/selection.html">Item selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/selection.html#item-references">Item references</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/selection.html#item-exclusion">Item exclusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/selection.html#item-selection-within-a-class">Item selection within a class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/selection.html#wordnet-class-selection">WordNet class selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/selection.html#ratio-partitioning">Ratio partitioning</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/layout.html">Directory layout</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/layout.html#directory-names">Directory names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/layout.html#set-contents">Set contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/layout.html#metadata-files">Metadata files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/layout.html#events-files">Events files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/provenance.html">Subset information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/provenance.html#split-origin">Split origin</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/provenance.html#generator-record">Generator record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/provenance.html#source-revision">Source revision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/provenance.html#version-control">Version control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html">Quick start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html#dataset-information">Dataset information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html#events-data">Events data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html#pytorch-integration">PyTorch integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html#tensorflow-integration">TensorFlow integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html#framework-agnostic-loading">Framework-agnostic loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/loading.html#multi-split-sets">Multi-split sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage/comparison.html">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/comparison.html#stimulus-features">Stimulus features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/comparison.html#shared-items">Shared items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/comparison.html#image-diagnostics">Image diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/citation.html">Citation files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/citation.html#created-files">Created files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/citation.html#citation-file-access">Citation file access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/citation.html#methods-section-text">Methods-section text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/citation.html#citation-references">Citation references</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="usage/troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="usage/troubleshooting.html#common-issues">Common issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/troubleshooting.html#download-status">Download status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/troubleshooting.html#best-practices">Best practices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="usage/troubleshooting.html#help">Help</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#dataset-specific-examples">Dataset-specific examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#core-components">Core components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#downloadconfig">DownloadConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#bids-utilities">BIDS utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#new-downloaders">New downloaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#downloader-class">Downloader class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#tests">Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#common-patterns">Common patterns</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#multi-part-downloads">Multi-part downloads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#hugging-face-streaming">Hugging Face streaming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#best-practices">Best practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="datasets/overview.html">Datasets overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#available-datasets">Available datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#registry-queries">Registry queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#datasets-by-modality">Datasets by modality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#shared-features">Shared features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#new-datasets">New datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="datasets/vision.html">Vision datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision/imagenet1k.html">ImageNet-1K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/imagenet1k.html#configuration-helpers">Configuration helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/imagenet1k.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/imagenet1k.html#wordnet-node-selection">WordNet node selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/imagenet1k.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/imagenet1k.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/imagenet1k.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/imagenet1k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision/food101.html">Food-101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/food101.html#configuration-helper">Configuration helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/food101.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/food101.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/food101.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/food101.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/food101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision/ecoset.html">ecoset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/ecoset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision/digiface1m72.html">DigiFace-1M (72 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/digiface1m72.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/digiface1m72.html#splits-and-split-ratios">Splits and split ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/digiface1m72.html#held-out-identities">Held-out identities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m72.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision/digiface1m5.html">DigiFace-1M (5 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/digiface1m5.html#subsets-and-counts">Subsets and counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/digiface1m5.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/vision/digiface1m5.html#class-indices">Class indices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/digiface1m5.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision/things.html">THINGS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/vision/things.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/vision.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="datasets/audition.html">Audition datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition/esc50.html">ESC-50</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/esc50.html#folds">Folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/esc50.html#clips-per-fold">Clips per fold</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/esc50.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition/fsd50k.html">FSD50K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/fsd50k.html#multi-label-selection">Multi-label selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/fsd50k.html#counting">Counting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/fsd50k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition/natural_sounds_165.html">Natural-Sounds-165</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#supercategories">Supercategories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/natural_sounds_165.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition/audioset.html">AudioSet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/audioset.html#class-quotas">Class quotas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/audioset.html#embeddings">Embeddings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/audioset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition/vggsound.html">VGGSound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets/audition/vggsound.html#counts-and-shares">Counts and shares</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/audition/vggsound.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition.html#audio-dataset-contributions">Audio dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/audition.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="datasets/video.html">Video datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video/hmdb51.html">HMDB51</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/hmdb51.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video/ucf101.html">UCF101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datasets/video/ucf101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video.html#video-dataset-contributions">Video dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets/video.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dataset Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#download-location">Download location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#access-tokens-and-caches">Access tokens and caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#vision">Vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#audition">Audition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#video">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#records-and-comparison">Records and comparison</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/vision/index.html">Vision</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_digiface_basic.html">DigiFace-1M: identity subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_digiface_fewshot.html">DigiFace-1M: 1-, 3- and 5-shot support sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_digiface_imbalanced.html">DigiFace-1M: balanced and imbalanced identity pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_digiface_verification.html">DigiFace-1M: non-overlapping train and test identities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_digiface5_identities.html">DigiFace-1M5: identities drawn from one archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_food101_basic.html">Food-101: category subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_food101_multisplit.html">Food-101: both published splits in one download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_food101_imbalanced.html">Food-101: imbalanced and balanced category pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_food101_heldout.html">Food-101: held-out cuisines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_imagenet1k_basic.html">ImageNet-1K: categories by WordNet ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_imagenet1k_multisplit.html">ImageNet-1K: train and validation by streaming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_imagenet1k_heldout.html">ImageNet-1K: held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_imagenet1k_semantic.html">ImageNet-1K: semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_ecoset_gated.html">ecoset: license-gated access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/vision/plot_things_concepts.html">THINGS: concepts from the CC0 edition</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/audition/index.html">Audition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/video/index.html">Video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/video/plot_video_comparison.html">Video: stimulus set comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/video/plot_ucf101_classes.html">UCF101: class subset by byte range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/video/plot_hmdb51_classes.html">HMDB51: class subset by byte range</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/records/index.html">Records and comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/records/plot_diagnostics_comparison.html">Diagnostics: two-dataset comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="auto_examples/records/plot_provenance_version_control.html">Provenance and version control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-base-base-classes-and-configuration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.base</span></code> - Base classes and configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#basedatasetinfo">BaseDatasetInfo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.base.BaseDatasetInfo"><code class="docutils literal notranslate"><span class="pre">BaseDatasetInfo</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#datasetinfo">DatasetInfo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.base.DatasetInfo"><code class="docutils literal notranslate"><span class="pre">DatasetInfo</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#subsetconfig">SubsetConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.base.SubsetConfig"><code class="docutils literal notranslate"><span class="pre">SubsetConfig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#downloadconfig">DownloadConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.base.DownloadConfig"><code class="docutils literal notranslate"><span class="pre">DownloadConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-naming-bids-like-naming-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.naming</span></code> - BIDS-like naming utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#naming-functions">Naming functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.naming.create_dataset_name"><code class="docutils literal notranslate"><span class="pre">create_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.naming.parse_dataset_name"><code class="docutils literal notranslate"><span class="pre">parse_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.naming.validate_dataset_name"><code class="docutils literal notranslate"><span class="pre">validate_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.naming.get_dataset_summary"><code class="docutils literal notranslate"><span class="pre">get_dataset_summary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.naming.list_dataset_variants"><code class="docutils literal notranslate"><span class="pre">list_dataset_variants()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-bids-bids-structure-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.bids</span></code> - BIDS structure utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#bids-functions">BIDS functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.create_bids_structure"><code class="docutils literal notranslate"><span class="pre">create_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.create_dataset_description"><code class="docutils literal notranslate"><span class="pre">create_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.write_dataset_description"><code class="docutils literal notranslate"><span class="pre">write_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.create_events_files"><code class="docutils literal notranslate"><span class="pre">create_events_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.create_participants_file"><code class="docutils literal notranslate"><span class="pre">create_participants_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.create_readme"><code class="docutils literal notranslate"><span class="pre">create_readme()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.validate_bids_structure"><code class="docutils literal notranslate"><span class="pre">validate_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_ref.html#dnndatasets.bids.get_bids_summary"><code class="docutils literal notranslate"><span class="pre">get_bids_summary()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-registry-dataset-registry-system"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.registry</span></code> - Dataset registry system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#dnndatasets.registry.register_dataset"><code class="docutils literal notranslate"><span class="pre">register_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#dnndatasets.registry.list_available_datasets"><code class="docutils literal notranslate"><span class="pre">list_available_datasets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#dnndatasets.registry.create_dataset_downloader"><code class="docutils literal notranslate"><span class="pre">create_dataset_downloader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#dnndatasets.registry.print_available_datasets"><code class="docutils literal notranslate"><span class="pre">print_available_datasets()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dataset-downloaders">Dataset downloaders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-diagnostics-duplicates-shared-items-between-sets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.diagnostics.duplicates</span></code> - Shared items between sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-utils-utility-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.utils</span></code> - Utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_ref.html#dnndatasets-cli-command-line-interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.cli</span></code> - Command-line interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#main-commands">Main commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#command-failures">Command failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_ref.html#usage-examples">Usage examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing to dnndatasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ways-to-contribute">Ways to contribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setup">Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#development-environment">Development environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fork-synchronization">Fork synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#new-datasets">New datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#feasibility">Feasibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#downloader-module">Downloader module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#template-structure">Template structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-helper-optional">Configuration helper (optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dataset-documentation">Dataset documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changelog-entry">Changelog entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#code-style">Code style</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#python-style">Python style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#code-organization">Code organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#docstring-style">Docstring style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#naming-conventions">Naming conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#test-layout">Test layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-guidelines">Test guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#running-tests">Running tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-markers">Test markers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#documentation">Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#documentation-layout">Documentation layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#documentation-build">Documentation build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#documentation-format">Documentation format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pull-request-process">Pull request process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#branch">Branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changes">Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#commit-messages">Commit messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#push-and-pull-request">Push and pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#code-review">Code review</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#help">Help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#resources">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#questions">Questions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#community-guidelines">Community guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="release-history.html">Changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line-interface">Command-line interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#directory-names">Directory Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#refused-requests">Refused Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#download-fixes">Download Fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#reading-and-checking-sets">Reading and Checking Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#dependencies">Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#audition-datasets">Audition Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#download-integrity">Download Integrity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#video-datasets">Video Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#vision-datasets">Vision Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#download-access">Download Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#events-file-improvements">Events File Improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#bug-fixes">Bug Fixes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#documentation-updates">Documentation Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#bids-inspired-layout">BIDS-Inspired Layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">dnndatasets</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Contributing to dnndatasets</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/VCCN-Lab/dnndatasets/blob/main/docs/source/contributing.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="api_ref.html" class="btn btn-neutral float-left" title="API reference" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="release-history.html" class="btn btn-neutral float-right" title="Changes" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="contributing-to-dnndatasets">
+<h1>Contributing to dnndatasets<a class="headerlink" href="#contributing-to-dnndatasets" title="Link to this heading"></a></h1>
+<p>Thank you for considering contributing to <code class="docutils literal notranslate"><span class="pre">dnndatasets</span></code>! This guide
+shows you how to add a dataset, a feature or a fix, from setting up your
+environment to opening a pull request.</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ways-to-contribute" id="id1">Ways to contribute</a></p></li>
+<li><p><a class="reference internal" href="#setup" id="id2">Setup</a></p>
+<ul>
+<li><p><a class="reference internal" href="#prerequisites" id="id3">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#development-environment" id="id4">Development environment</a></p></li>
+<li><p><a class="reference internal" href="#fork-synchronization" id="id5">Fork synchronization</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#new-datasets" id="id6">New datasets</a></p>
+<ul>
+<li><p><a class="reference internal" href="#feasibility" id="id7">Feasibility</a></p></li>
+<li><p><a class="reference internal" href="#architecture" id="id8">Architecture</a></p></li>
+<li><p><a class="reference internal" href="#downloader-module" id="id9">Downloader module</a></p></li>
+<li><p><a class="reference internal" href="#registration" id="id10">Registration</a></p></li>
+<li><p><a class="reference internal" href="#tests" id="id11">Tests</a></p></li>
+<li><p><a class="reference internal" href="#dataset-documentation" id="id12">Dataset documentation</a></p></li>
+<li><p><a class="reference internal" href="#changelog-entry" id="id13">Changelog entry</a></p></li>
+<li><p><a class="reference internal" href="#submission-checklist" id="id14">Submission checklist</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#code-style" id="id15">Code style</a></p>
+<ul>
+<li><p><a class="reference internal" href="#python-style" id="id16">Python style</a></p></li>
+<li><p><a class="reference internal" href="#code-organization" id="id17">Code organization</a></p></li>
+<li><p><a class="reference internal" href="#docstring-style" id="id18">Docstring style</a></p></li>
+<li><p><a class="reference internal" href="#naming-conventions" id="id19">Naming conventions</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#testing" id="id20">Testing</a></p>
+<ul>
+<li><p><a class="reference internal" href="#test-layout" id="id21">Test layout</a></p></li>
+<li><p><a class="reference internal" href="#test-guidelines" id="id22">Test guidelines</a></p></li>
+<li><p><a class="reference internal" href="#running-tests" id="id23">Running tests</a></p></li>
+<li><p><a class="reference internal" href="#test-markers" id="id24">Test markers</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#documentation" id="id25">Documentation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#documentation-layout" id="id26">Documentation layout</a></p></li>
+<li><p><a class="reference internal" href="#documentation-build" id="id27">Documentation build</a></p></li>
+<li><p><a class="reference internal" href="#documentation-format" id="id28">Documentation format</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#pull-request-process" id="id29">Pull request process</a></p>
+<ul>
+<li><p><a class="reference internal" href="#branch" id="id30">Branch</a></p></li>
+<li><p><a class="reference internal" href="#changes" id="id31">Changes</a></p></li>
+<li><p><a class="reference internal" href="#commit-messages" id="id32">Commit messages</a></p></li>
+<li><p><a class="reference internal" href="#push-and-pull-request" id="id33">Push and pull request</a></p></li>
+<li><p><a class="reference internal" href="#code-review" id="id34">Code review</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#help" id="id35">Help</a></p>
+<ul>
+<li><p><a class="reference internal" href="#resources" id="id36">Resources</a></p></li>
+<li><p><a class="reference internal" href="#questions" id="id37">Questions</a></p></li>
+<li><p><a class="reference internal" href="#community-guidelines" id="id38">Community guidelines</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#license" id="id39">License</a></p></li>
+</ul>
+</nav>
+<section id="ways-to-contribute">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Ways to contribute</a><a class="headerlink" href="#ways-to-contribute" title="Link to this heading"></a></h2>
+<p>You can contribute in several ways:</p>
+<dl class="simple">
+<dt><strong>Add new datasets</strong></dt><dd><p>Implement downloaders for datasets in computer vision, audio, video or
+other domains. A dataset used by one research community is in scope.</p>
+</dd>
+<dt><strong>Fix bugs</strong></dt><dd><p>Report issues you run into or submit fixes for existing bugs. A bug
+report with a short reproducible example helps even without a fix. If
+you send a fix, add a test that fails before it and passes after it.</p>
+</dd>
+<dt><strong>Improve documentation</strong></dt><dd><p>Fix typos, add examples, clarify explanations or write tutorials. This
+covers code comments, docstrings, user guides and examples.</p>
+</dd>
+<dt><strong>Add features</strong></dt><dd><p>Implement new functionality such as additional dataset formats, new
+loading utilities or improved download strategies. For a major
+feature, please open an issue first. We can then discuss it with you
+and check that it fits the project’s goals before you invest
+significant time.</p>
+</dd>
+<dt><strong>Write tests</strong></dt><dd><p>Improve test coverage for existing code or add tests for edge cases.</p>
+</dd>
+<dt><strong>Suggest improvements</strong></dt><dd><p>Open an issue with your idea for an enhancement, a better API or an
+architectural improvement. A feature request with a clear use case
+helps guide the project’s development. Include an example of how you
+would use the improvement.</p>
+</dd>
+</dl>
+</section>
+<section id="setup">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Setup</a><a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
+<section id="prerequisites">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h3>
+<p>Before you start, check that you have the following background.</p>
+<dl>
+<dt><strong>Python experience</strong></dt><dd><p>You should be comfortable with Python 3.11+, including object-oriented
+programming, type hints and common standard library modules
+(<code class="docutils literal notranslate"><span class="pre">pathlib</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code>, <code class="docutils literal notranslate"><span class="pre">dataclasses</span></code>). Knowing decorators (like
+<code class="docutils literal notranslate"><span class="pre">&#64;property</span></code>) and context managers helps. If you are new to Python,
+we recommend working through the
+<a class="reference external" href="https://docs.python.org/3/tutorial/">Official Python Tutorial</a>
+first.</p>
+</dd>
+<dt><strong>Git and GitHub knowledge</strong></dt><dd><p>You need to know how to clone repositories, create branches, commit
+changes and open pull requests. Merge conflicts and rebasing are
+helpful to know but not required, and we can guide you through them.
+GitHub’s
+<a class="reference external" href="https://guides.github.com/introduction/git-handbook/">Git Handbook</a>
+covers the basics.</p>
+</dd>
+<dt><strong>Familiarity with pytest</strong></dt><dd><p>We will guide you through writing tests, but basic <code class="docutils literal notranslate"><span class="pre">pytest</span></code>
+knowledge helps: test functions, assertions and fixtures. The
+<a class="reference external" href="https://docs.pytest.org/">pytest documentation</a> has a getting
+started guide, and the tests for existing datasets are good examples
+to follow.</p>
+</dd>
+<dt><strong>Basic understanding of BIDS</strong></dt><dd><p>The Brain Imaging Data Structure (BIDS) is a standard for organizing
+scientific datasets. <code class="docutils literal notranslate"><span class="pre">dnndatasets</span></code> uses a BIDS-inspired layout for
+its directories and metadata files. The key concepts are:</p>
+<ul class="simple">
+<li><p>Datasets have descriptive directory names (<code class="docutils literal notranslate"><span class="pre">ds-mydataset</span></code>)</p></li>
+<li><p>Metadata is stored in JSON and TSV files</p></li>
+<li><p>Images/data go in a <code class="docutils literal notranslate"><span class="pre">stimuli/</span></code> directory</p></li>
+<li><p>Each dataset has a <code class="docutils literal notranslate"><span class="pre">dataset_description.json</span></code> file</p></li>
+</ul>
+<p>See the <a class="reference internal" href="usage.html"><span class="doc">Usage guide</span></a> guide and the
+<a class="reference external" href="https://bids-specification.readthedocs.io/">BIDS specification</a>
+for more details.</p>
+</dd>
+<dt><strong>Familiarity with deep learning frameworks (PyTorch, TensorFlow)</strong></dt><dd><p>Knowing how researchers use datasets with PyTorch’s <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> or TensorFlow’s <code class="docutils literal notranslate"><span class="pre">tf.data.Dataset</span></code> helps you design
+better downloaders. You do not need to be an expert: basic
+familiarity with loading images and creating batches is enough.
+Experience with
+<a class="reference external" href="https://pytorch.org/vision/stable/datasets.html">torchvision.datasets</a>
+or <a class="reference external" href="https://www.tensorflow.org/datasets">tensorflow_datasets</a> gives
+you useful context.</p>
+</dd>
+<dt><strong>Basic understanding of datasets</strong></dt><dd><p>You should know common dataset concepts:</p>
+<ul class="simple">
+<li><p><strong>Splits</strong>: train/validation/test divisions</p></li>
+<li><p><strong>Labels/classes</strong>: How samples are categorized</p></li>
+<li><p><strong>Metadata</strong>: Information about samples (image dimensions, file paths, labels)</p></li>
+<li><p><strong>Common formats</strong>: Images (JPEG, PNG), archives (ZIP, TAR), tabular data (CSV, TSV)</p></li>
+<li><p><strong>Dataset types</strong>: Classification, detection, segmentation, face recognition</p></li>
+</ul>
+<p>If you use datasets regularly for research or development, you
+already have this background.</p>
+</dd>
+</dl>
+<p><strong>Recommended but optional:</strong></p>
+<ul class="simple">
+<li><p>Experience with dataset downloading and organization</p></li>
+<li><p>Knowledge of data formats (JSON, TSV, YAML)</p></li>
+<li><p>Understanding of file checksums and integrity verification</p></li>
+<li><p>Familiarity with continuous integration (CI/CD)</p></li>
+</ul>
+</section>
+<section id="development-environment">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Development environment</a><a class="headerlink" href="#development-environment" title="Link to this heading"></a></h3>
+<p>Follow these steps to set up your own copy of the repository.</p>
+<ol class="arabic">
+<li><p><strong>Fork the repository</strong> on GitHub</p></li>
+<li><p><strong>Clone your fork</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/YOUR-USERNAME/dnndatasets.git
+<span class="nb">cd</span><span class="w"> </span>dnndatasets
+</pre></div>
+</div>
+</li>
+<li><p><strong>Add upstream remote</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>upstream<span class="w"> </span>https://github.com/VCCN-lab/dnndatasets.git
+</pre></div>
+</div>
+</li>
+<li><p><strong>Install in development mode</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>docs
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> creates the environment in <code class="docutils literal notranslate"><span class="pre">.venv</span></code> and installs what
+<code class="docutils literal notranslate"><span class="pre">uv.lock</span></code> resolves, the same install CI performs. You get:</p>
+<ul class="simple">
+<li><p>Base dependencies</p></li>
+<li><p>Development tools (pytest, black, flake8, mypy)</p></li>
+<li><p>Documentation tools (sphinx, etc.)</p></li>
+</ul>
+<p>For PyTorch, add the <code class="docutils literal notranslate"><span class="pre">torch</span></code> extra (<code class="docutils literal notranslate"><span class="pre">--extra</span> <span class="pre">torch</span></code>). It is
+resolved from the PyTorch CPU index, and the tests of the PyTorch
+loaders need it. For <code class="docutils literal notranslate"><span class="pre">get_tensorflow_dataset()</span></code> and the AudioSet
+embeddings, add the <code class="docutils literal notranslate"><span class="pre">tensorflow</span></code> extra.</p>
+</li>
+<li><p><strong>Verify the installation</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;from importlib.metadata import version; print(version(&#39;dnndatasets&#39;))&quot;</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not integration&quot;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="fork-synchronization">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Fork synchronization</a><a class="headerlink" href="#fork-synchronization" title="Link to this heading"></a></h3>
+<p>To bring your fork up to date with the upstream repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>main
+git<span class="w"> </span>fetch<span class="w"> </span>upstream
+git<span class="w"> </span>merge<span class="w"> </span>upstream/main
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</pre></div>
+</div>
+</section>
+</section>
+<section id="new-datasets">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">New datasets</a><a class="headerlink" href="#new-datasets" title="Link to this heading"></a></h2>
+<p>This section walks you through adding a dataset downloader.</p>
+<section id="feasibility">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Feasibility</a><a class="headerlink" href="#feasibility" title="Link to this heading"></a></h3>
+<p>Before you start, check that the dataset meets these requirements.</p>
+<dl class="simple">
+<dt><strong>Dataset is publicly available</strong></dt><dd><p>The dataset must be freely accessible, or available with credentials
+that users can obtain (e.g., academic licenses, registration forms).
+Datasets behind paywalls or that require institutional access are
+generally not suitable. If the dataset requires authentication, your
+downloader should explain clearly how to obtain and configure
+credentials.</p>
+</dd>
+<dt><strong>Dataset has clear licensing terms</strong></dt><dd><p>Check the dataset’s license to make sure redistribution or automated
+downloading is permitted. Common acceptable licenses include MIT,
+Apache, CC-BY and CC0. “Academic use only” or “non-commercial”
+licenses are fine if they are clearly documented. If the licensing is
+unclear, contact the dataset authors before you go further. Document
+the license prominently in your code and documentation.</p>
+</dd>
+<dt><strong>Dataset size is reasonable</strong></dt><dd><p>Think about the bandwidth and storage of typical users. Datasets under
+100 GB suit most users; those under 1 TB need subset support. For very
+large datasets (&gt;1 TB), implement subset selection so users can
+download only what they need, and consider offering several download
+options (e.g., low-resolution versions, subset by category).</p>
+</dd>
+<dt><strong>Dataset has documented structure</strong></dt><dd><p>You need to know how files are organized, named and formatted. Look
+for official documentation, README files or published papers that
+describe the dataset structure. If the documentation is poor, consider
+contacting the dataset authors or examining sample downloads to work
+out the structure.</p>
+</dd>
+<dt><strong>You can legally redistribute or provide download instructions</strong></dt><dd><p>Make sure the dataset license permits either (a) direct
+redistribution or (b) automated download tools. Most academic
+datasets allow the latter. If you are unsure, ask the dataset
+maintainers for permission first. Never include proprietary data or
+copyrighted material in your contribution.</p>
+</dd>
+</dl>
+</section>
+<section id="architecture">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Architecture</a><a class="headerlink" href="#architecture" title="Link to this heading"></a></h3>
+<p>Your downloader works with four core classes:</p>
+<ol class="arabic simple">
+<li><p><strong>BaseDatasetDownloader</strong>: Abstract base class that all dataset
+downloaders inherit from. It provides common functionality such as
+directory management, BIDS metadata generation and download
+coordination. You implement the dataset-specific parts and inherit
+the rest.</p></li>
+<li><p><strong>DatasetInfo</strong>: A dataclass that holds metadata about your dataset
+(name, size, license, etc.). The registry uses it, users see it, and
+it is written to the BIDS <code class="docutils literal notranslate"><span class="pre">dataset_description.json</span></code> file.</p></li>
+<li><p><strong>DownloadConfig</strong>: Controls how downloads behave (output directory,
+integrity verification, progress bars, etc.). Users can customize it,
+and your downloader should respect these settings.</p></li>
+<li><p><strong>SubsetConfig</strong>: Defines which part of a dataset to download
+(specific categories, splits, sample fractions). Your downloader
+should implement subsetting logic that respects this configuration.</p></li>
+</ol>
+<p><strong>Shared steps:</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">BaseDatasetDownloader</span></code> wraps the <code class="docutils literal notranslate"><span class="pre">download()</span></code> of every subclass.
+When your <code class="docutils literal notranslate"><span class="pre">download()</span></code> returns a result with a <code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code>, the
+base class counts the stimuli (<code class="docutils literal notranslate"><span class="pre">num_stimuli</span></code>), writes the README and
+the citation files (<code class="docutils literal notranslate"><span class="pre">citation_files</span></code>) and writes <code class="docutils literal notranslate"><span class="pre">checksums.tsv</span></code>.
+When <code class="docutils literal notranslate"><span class="pre">version_control=True</span></code>, it also places the set under version
+control.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDatasetDownloader</span><span class="p">,</span> <span class="n">DatasetInfo</span><span class="p">,</span> <span class="n">DownloadConfig</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyDatasetDownloader</span><span class="p">(</span><span class="n">BaseDatasetDownloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloader for MyDataset.&quot;&quot;&quot;</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DatasetInfo</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return dataset metadata.</span>
+
+<span class="sd">        This property is called whenever metadata is needed (by the registry,</span>
+<span class="sd">        during downloads, when generating BIDS files). It should return a</span>
+<span class="sd">        DatasetInfo object with accurate information about your dataset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">DatasetInfo</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;mydataset&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Brief description&quot;</span><span class="p">,</span>
+            <span class="n">homepage</span><span class="o">=</span><span class="s2">&quot;https://...&quot;</span><span class="p">,</span>
+            <span class="n">license</span><span class="o">=</span><span class="s2">&quot;License info&quot;</span><span class="p">,</span>
+            <span class="n">size_gb</span><span class="o">=</span><span class="mf">10.5</span><span class="p">,</span>
+            <span class="n">num_samples</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
+            <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+            <span class="n">modality</span><span class="o">=</span><span class="s2">&quot;image&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;audio&quot;, &quot;video&quot;, &quot;text&quot;, &quot;multimodal&quot;</span>
+            <span class="n">has_predefined_splits</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">available_splits</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">],</span>
+            <span class="c1"># Required: how the source can be read (&quot;bulk&quot;, &quot;stream&quot;</span>
+            <span class="c1"># or both); a download raises ValueError without it</span>
+            <span class="n">retrieval_modes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;bulk&quot;</span><span class="p">,),</span>
+            <span class="c1"># How an events row&#39;s source_ref addresses an item:</span>
+            <span class="c1"># &quot;split-position&quot;, &quot;archive-path&quot;, &quot;published-filename&quot;,</span>
+            <span class="c1"># &quot;identity-path&quot; or &quot;segment-reference&quot;</span>
+            <span class="n">source_ref_form</span><span class="o">=</span><span class="s2">&quot;archive-path&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Download and organize the dataset.</span>
+
+<span class="sd">        This is the main entry point. It should:</span>
+<span class="sd">        1. Check if dataset already exists (unless force_download=True)</span>
+<span class="sd">        2. Download files from source URLs</span>
+<span class="sd">        3. Verify integrity (checksums)</span>
+<span class="sd">        4. Extract archives</span>
+<span class="sd">        5. Organize into BIDS structure</span>
+<span class="sd">        6. Generate metadata files (dataset_description.json, events_*.tsv)</span>
+<span class="sd">        7. Return a results dictionary with a ``dataset_dir`` key</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Implementation here</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+<p><strong>Required parts:</strong></p>
+<p>Your downloader implements:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">info</span></code> property: Return <code class="docutils literal notranslate"><span class="pre">DatasetInfo</span></code> with accurate metadata</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">download()</span></code> method: Download and organize the dataset, writing
+<code class="docutils literal notranslate"><span class="pre">dataset_description.json</span></code> and the events files</p></li>
+</ul>
+<p>You do not need to write <code class="docutils literal notranslate"><span class="pre">verify()</span></code>. The base class provides a
+default that checks for <code class="docutils literal notranslate"><span class="pre">dataset_description.json</span></code> and at least one
+events file.</p>
+<p>Optional:</p>
+<ul class="simple">
+<li><p>Configuration helper function (<code class="docutils literal notranslate"><span class="pre">get_mydataset_config()</span></code>)</p></li>
+<li><p>Custom subset configuration class (if dataset has unique subsetting needs)</p></li>
+<li><p>Validation methods to check downloaded data integrity</p></li>
+</ul>
+</section>
+<section id="downloader-module">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Downloader module</a><a class="headerlink" href="#downloader-module" title="Link to this heading"></a></h3>
+<p>Create a new file in the matching modality directory:</p>
+<ul class="simple">
+<li><p>Vision datasets: <code class="docutils literal notranslate"><span class="pre">dnndatasets/vision/mydataset.py</span></code></p></li>
+<li><p>Audio datasets: <code class="docutils literal notranslate"><span class="pre">dnndatasets/audition/mydataset.py</span></code></p></li>
+<li><p>Video datasets: <code class="docutils literal notranslate"><span class="pre">dnndatasets/video/mydataset.py</span></code></p></li>
+</ul>
+<section id="template-structure">
+<h4>Template structure<a class="headerlink" href="#template-structure" title="Link to this heading"></a></h4>
+<p>Start from this template and fill in the parts specific to your
+dataset:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">MyDataset downloader.</span>
+
+<span class="sd">Dataset description and key details.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDatasetDownloader</span><span class="p">,</span> <span class="n">DatasetInfo</span><span class="p">,</span> <span class="n">DownloadConfig</span><span class="p">,</span> <span class="n">SubsetConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_file_with_progress</span><span class="p">,</span> <span class="n">extract_archive</span><span class="p">,</span> <span class="n">verify_file_integrity</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyDatasetDownloader</span><span class="p">(</span><span class="n">BaseDatasetDownloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Downloader for MyDataset.</span>
+
+<span class="sd">    MyDataset contains X samples across Y classes...</span>
+
+<span class="sd">    Homepage: https://...</span>
+<span class="sd">    Paper: https://...</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; from dnndatasets.api import MyDatasetDownloader</span>
+<span class="sd">        &gt;&gt;&gt; downloader = MyDatasetDownloader()</span>
+<span class="sd">        &gt;&gt;&gt; result = downloader.download()</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Dataset URLs and checksums</span>
+    <span class="n">URLS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;train&#39;</span><span class="p">:</span> <span class="s1">&#39;https://example.com/train.zip&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;val&#39;</span><span class="p">:</span> <span class="s1">&#39;https://example.com/val.zip&#39;</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">CHECKSUMS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="c1"># Bare hex digests, as verify_file_integrity compares them</span>
+        <span class="s1">&#39;train&#39;</span><span class="p">:</span> <span class="s1">&#39;9f2c4ab17c55e03d...&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;val&#39;</span><span class="p">:</span> <span class="s1">&#39;4ab19f2ce03d7c55...&#39;</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DatasetInfo</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get dataset information.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">DatasetInfo</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;mydataset&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Detailed description of the dataset&quot;</span><span class="p">,</span>
+            <span class="n">homepage</span><span class="o">=</span><span class="s2">&quot;https://dataset-homepage.com&quot;</span><span class="p">,</span>
+            <span class="n">license</span><span class="o">=</span><span class="s2">&quot;MIT&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;CC-BY-4.0&quot;, &quot;Research Use Only&quot;, etc.</span>
+            <span class="n">citation</span><span class="o">=</span><span class="s2">&quot;@article{...}&quot;</span><span class="p">,</span>
+            <span class="n">version</span><span class="o">=</span><span class="s2">&quot;1.0&quot;</span><span class="p">,</span>
+            <span class="n">size_gb</span><span class="o">=</span><span class="mf">15.0</span><span class="p">,</span>
+            <span class="n">num_samples</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
+            <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+            <span class="n">modality</span><span class="o">=</span><span class="s2">&quot;image&quot;</span><span class="p">,</span>
+            <span class="n">tasks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;image-classification&quot;</span><span class="p">],</span>  <span class="c1"># From dnndatasets.vocabulary.TASKS</span>
+            <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;natural-images&quot;</span><span class="p">,</span> <span class="s2">&quot;indoor&quot;</span><span class="p">],</span>  <span class="c1"># Optional</span>
+            <span class="n">has_predefined_splits</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">available_splits</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">,</span> <span class="s2">&quot;val&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">],</span>
+            <span class="n">retrieval_modes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;bulk&quot;</span><span class="p">,),</span>
+            <span class="n">source_ref_form</span><span class="o">=</span><span class="s2">&quot;archive-path&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Download and organize MyDataset.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Dictionary with download results:</span>
+<span class="sd">                - dataset_dir: Path to organized dataset</span>
+<span class="sd">                - num_samples: Number of downloaded samples</span>
+<span class="sd">                - splits: List of downloaded splits</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">dataset_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_dataset_dir</span><span class="p">()</span>
+        <span class="n">cache_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_cache_dir</span><span class="p">()</span>
+
+        <span class="c1"># Check if already downloaded</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_downloaded</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">force_download</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dataset already exists at </span><span class="si">{</span><span class="n">dataset_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;dataset_dir&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">),</span> <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;exists&quot;</span><span class="p">}</span>
+
+        <span class="n">dataset_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># Download files</span>
+        <span class="n">downloaded_files</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">url</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">URLS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">split</span><span class="p">:</span>
+                <span class="c1"># Only download requested split</span>
+                <span class="k">if</span> <span class="n">split</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">split</span><span class="p">:</span>
+                    <span class="k">continue</span>
+
+            <span class="n">filename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+            <span class="n">output_path</span> <span class="o">=</span> <span class="n">cache_dir</span> <span class="o">/</span> <span class="n">filename</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">output_path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">force_download</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Downloading </span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s2"> split...&quot;</span><span class="p">)</span>
+                <span class="c1"># Raises if the transfer fails or is rejected</span>
+                <span class="n">download_file_with_progress</span><span class="p">(</span>
+                    <span class="n">url</span><span class="p">,</span>
+                    <span class="n">output_path</span><span class="p">,</span>
+                    <span class="n">show_progress</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">show_progress</span>
+                <span class="p">)</span>
+
+            <span class="c1"># Verify integrity</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">verify_integrity</span><span class="p">:</span>
+                <span class="n">expected_hash</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">CHECKSUMS</span><span class="p">[</span><span class="n">split</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">verify_file_integrity</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">expected_hash</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">&#39;sha256&#39;</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Integrity check failed for </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+            <span class="n">downloaded_files</span><span class="p">[</span><span class="n">split</span><span class="p">]</span> <span class="o">=</span> <span class="n">output_path</span>
+
+        <span class="c1"># Extract and organize</span>
+        <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">archive_path</span> <span class="ow">in</span> <span class="n">downloaded_files</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Extracting </span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s2"> split...&quot;</span><span class="p">)</span>
+            <span class="n">extract_archive</span><span class="p">(</span>
+                <span class="n">archive_path</span><span class="p">,</span>
+                <span class="n">dataset_dir</span><span class="p">,</span>
+                <span class="n">remove_archive</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">cleanup_archives</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Organize into BIDS structure</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_organize_dataset</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span>
+
+        <span class="c1"># Write BIDS metadata</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write_dataset_description</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_write_events_files</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;dataset_dir&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">),</span>
+            <span class="s2">&quot;num_samples&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_count_samples</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">),</span>
+            <span class="s2">&quot;splits&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">downloaded_files</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+            <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;success&quot;</span>
+        <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_organize_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Organize downloaded files into BIDS structure.&quot;&quot;&quot;</span>
+        <span class="c1"># Move images to stimuli/ directory</span>
+        <span class="c1"># Create proper directory structure</span>
+        <span class="c1"># Handle split organization</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_events_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create events TSV files for each split.&quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">available_splits</span><span class="p">:</span>
+            <span class="n">events_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_collect_events_data</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">events_data</span><span class="p">:</span>
+                <span class="n">events_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">events_data</span><span class="p">)</span>
+                <span class="n">events_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+                    <span class="n">dataset_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">&#39;events_</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s1">.tsv&#39;</span><span class="p">,</span>
+                    <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span>
+                    <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+                <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_collect_events_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Collect image metadata for events file.&quot;&quot;&quot;</span>
+        <span class="n">events</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># Scan directory structure</span>
+        <span class="c1"># Create metadata for each image</span>
+        <span class="c1"># Return list of dictionaries</span>
+        <span class="k">return</span> <span class="n">events</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_count_samples</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Count total number of samples.&quot;&quot;&quot;</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="c1"># Count images in stimuli/ directory</span>
+        <span class="k">return</span> <span class="n">count</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-helper-optional">
+<h4>Configuration helper (optional)<a class="headerlink" href="#configuration-helper-optional" title="Link to this heading"></a></h4>
+<p>You can add a helper that builds a <code class="docutils literal notranslate"><span class="pre">DownloadConfig</span></code> with the common
+options for your dataset:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_mydataset_config</span><span class="p">(</span>
+    <span class="n">categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">split</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;train&#39;</span><span class="p">,</span>
+    <span class="n">sample_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DownloadConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Create a DownloadConfig for MyDataset with common options.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        categories: List of category IDs to download</span>
+<span class="sd">        split: Dataset split (&#39;train&#39;, &#39;val&#39;, &#39;test&#39;)</span>
+<span class="sd">        sample_fraction: Share of each category to take. Only</span>
+<span class="sd">            available where a category&#39;s size is known before</span>
+<span class="sd">            retrieval; see honours_sample_fraction below.</span>
+<span class="sd">        **kwargs: Additional arguments for DownloadConfig</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Configured DownloadConfig instance</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; config = get_mydataset_config(</span>
+<span class="sd">        ...     categories=[&#39;cat&#39;, &#39;dog&#39;],</span>
+<span class="sd">        ...     split=&#39;train&#39;,</span>
+<span class="sd">        ...     sample_fraction=0.1</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; downloader = MyDatasetDownloader(config=config)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">split</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;train&#39;</span><span class="p">,</span> <span class="s1">&#39;val&#39;</span><span class="p">,</span> <span class="s1">&#39;test&#39;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;MyDataset has no split </span><span class="si">{</span><span class="n">split</span><span class="si">!r}</span><span class="s2">; use &#39;train&#39;, &#39;val&#39; or &#39;test&#39;.&quot;</span>
+        <span class="p">)</span>
+    <span class="n">subset_config</span> <span class="o">=</span> <span class="n">SubsetConfig</span><span class="p">(</span>
+        <span class="n">categories</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span>
+        <span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">,</span>
+        <span class="n">sample_fraction</span><span class="o">=</span><span class="n">sample_fraction</span> <span class="k">if</span> <span class="n">sample_fraction</span> <span class="o">&lt;</span> <span class="mf">1.0</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">DownloadConfig</span><span class="p">(</span>
+        <span class="n">subset_config</span><span class="o">=</span><span class="n">subset_config</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code class="docutils literal notranslate"><span class="pre">sample_fraction</span></code> is a share of a category’s population. A
+downloader can honor it when it knows how large a category is before
+it retrieves anything, for example from an archive listing. A
+downloader that counts items as it reads them cannot honor it.</p>
+<p>Declare which case applies to your downloader with the class
+attribute <code class="docutils literal notranslate"><span class="pre">honours_sample_fraction</span></code>. It defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and
+the base class then refuses a configuration that sets
+<code class="docutils literal notranslate"><span class="pre">sample_fraction</span></code>.</p>
+<p>If your downloader can honor it, take the count from
+<code class="xref py py-func docutils literal notranslate"><span class="pre">dnndatasets.base.per_category_quota()</span></code>. This function also
+refuses a configuration that sets both a count and a share.</p>
+</div>
+</section>
+</section>
+<section id="registration">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Registration</a><a class="headerlink" href="#registration" title="Link to this heading"></a></h3>
+<p>Add your downloader to <code class="docutils literal notranslate"><span class="pre">BUILTIN_DATASETS</span></code> in
+<code class="docutils literal notranslate"><span class="pre">dnndatasets/builtin.py</span></code>. <code class="docutils literal notranslate"><span class="pre">register_builtin_datasets()</span></code> registers
+every entry in it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># dnndatasets/builtin.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.vision.mydataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyDatasetDownloader</span>
+
+<span class="n">BUILTIN_DATASETS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="c1"># ... existing entries ...</span>
+    <span class="p">(</span><span class="s2">&quot;mydataset&quot;</span><span class="p">,</span> <span class="n">MyDatasetDownloader</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Then export the public names from the modality’s <code class="docutils literal notranslate"><span class="pre">api.py</span></code>
+(<code class="docutils literal notranslate"><span class="pre">dnndatasets/vision/api.py</span></code> for a vision dataset) and from
+<code class="docutils literal notranslate"><span class="pre">dnndatasets/api.py</span></code>, and list them in its <code class="docutils literal notranslate"><span class="pre">__all__</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># dnndatasets/vision/api.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.vision.mydataset</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MyDatasetDownloader</span><span class="p">,</span>
+    <span class="n">get_mydataset_config</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Leave the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> files empty.</p>
+</section>
+<section id="tests">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Tests</a><a class="headerlink" href="#tests" title="Link to this heading"></a></h3>
+<p>Create <code class="docutils literal notranslate"><span class="pre">tests/test_mydataset.py</span></code>. Write your tests as functions, and
+use fixtures for objects that several tests share:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;Tests for MyDataset downloader.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MyDatasetDownloader</span><span class="p">,</span>
+    <span class="n">get_dataset_info</span><span class="p">,</span>
+    <span class="n">get_mydataset_config</span><span class="p">,</span>
+    <span class="n">list_available_datasets</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.builtin</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_builtin_datasets</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">downloader</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A downloader with the default configuration.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">MyDatasetDownloader</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_info</span><span class="p">(</span><span class="n">downloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The metadata names the dataset and its splits.&quot;&quot;&quot;</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">downloader</span><span class="o">.</span><span class="n">info</span>
+
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;mydataset&quot;</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">num_samples</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">num_classes</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="s2">&quot;train&quot;</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">available_splits</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_get_dataset_dir</span><span class="p">(</span><span class="n">downloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The directory name carries the dataset entity.&quot;&quot;&quot;</span>
+    <span class="k">assert</span> <span class="s2">&quot;ds-mydataset&quot;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">downloader</span><span class="o">.</span><span class="n">get_dataset_dir</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_config_helper</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The helper places the selection on the subset config.&quot;&quot;&quot;</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">get_mydataset_config</span><span class="p">(</span><span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">],</span> <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">categories</span> <span class="o">==</span> <span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">split</span> <span class="o">==</span> <span class="s1">&#39;train&#39;</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">integration</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_download_subset</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A one-category download writes the layout.&quot;&quot;&quot;</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">get_mydataset_config</span><span class="p">(</span>
+        <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">],</span> <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="n">tmp_path</span>
+    <span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">MyDatasetDownloader</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+
+    <span class="n">dataset_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;dataset_dir&#39;</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="s1">&#39;dataset_description.json&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="s1">&#39;events_train.tsv&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="s1">&#39;stimuli&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_registry_registration</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The dataset resolves by name once the built-ins register.&quot;&quot;&quot;</span>
+    <span class="n">register_builtin_datasets</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="s1">&#39;mydataset&#39;</span> <span class="ow">in</span> <span class="n">list_available_datasets</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">get_dataset_info</span><span class="p">(</span><span class="s1">&#39;mydataset&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;mydataset&#39;</span>
+</pre></div>
+</div>
+<p>Run the tests with <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. The <code class="docutils literal notranslate"><span class="pre">integration</span></code> marker selects the
+tests that download:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run all tests in the file</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_mydataset.py<span class="w"> </span>-v
+
+<span class="c1"># Skip the tests that download</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_mydataset.py<span class="w"> </span>-v<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not integration&quot;</span>
+
+<span class="c1"># Run only the tests that download (requires internet)</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_mydataset.py<span class="w"> </span>-v<span class="w"> </span>-m<span class="w"> </span>integration
+</pre></div>
+</div>
+</section>
+<section id="dataset-documentation">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Dataset documentation</a><a class="headerlink" href="#dataset-documentation" title="Link to this heading"></a></h3>
+<p>Document your dataset in <code class="docutils literal notranslate"><span class="pre">docs/source/datasets/vision/mydataset.rst</span></code>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">MyDataset</span>
+<span class="gh">=========</span>
+
+<span class="gh">Overview</span>
+<span class="gh">--------</span>
+
+MyDataset is a dataset for...
+
+<span class="gs">**Statistics:**</span>
+
+<span class="m">-</span> <span class="gs">**Size**</span>: 15 GB
+<span class="m">-</span> <span class="gs">**Samples**</span>: 100,000 images
+<span class="m">-</span> <span class="gs">**Classes**</span>: 1,000 categories
+<span class="m">-</span> <span class="gs">**Format**</span>: PNG/JPEG
+<span class="m">-</span> <span class="gs">**License**</span>: MIT
+
+<span class="gs">**Key Features:**</span>
+
+<span class="m">-</span> High-quality images
+<span class="m">-</span> Diverse categories
+<span class="m">-</span> Predefined splits
+
+<span class="gh">Citation</span>
+<span class="gh">--------</span>
+
+<span class="p">..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">bibtex</span>
+
+   <span class="nc">@article</span><span class="p">{</span><span class="nl">author2024mydataset</span><span class="p">,</span>
+   <span class="w">  </span><span class="na">title</span><span class="p">=</span><span class="s">{MyDataset: A Dataset for...}</span><span class="p">,</span>
+   <span class="w">  </span><span class="na">author</span><span class="p">=</span><span class="s">{Author, First and Author, Second}</span><span class="p">,</span>
+   <span class="w">  </span><span class="na">journal</span><span class="p">=</span><span class="s">{Conference}</span><span class="p">,</span>
+   <span class="w">  </span><span class="na">year</span><span class="p">=</span><span class="s">{2024}</span>
+   <span class="p">}</span>
+
+<span class="gs">**Links:**</span>
+
+<span class="m">-</span> <span class="s">`Homepage </span><span class="si">&lt;https://mydataset.com&gt;</span><span class="s">`_</span>
+<span class="m">-</span> <span class="s">`Paper </span><span class="si">&lt;https://arxiv.org/abs/...&gt;</span><span class="s">`_</span>
+<span class="m">-</span> <span class="s">`Source </span><span class="si">&lt;https://github.com/author/mydataset&gt;</span><span class="s">`_</span>
+
+<span class="gh">Download Options</span>
+<span class="gh">----------------</span>
+
+<span class="gh">Basic Download</span>
+<span class="gh">^^^^^^^^^^^^^^</span>
+
+<span class="p">..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">python</span>
+
+   <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyDatasetDownloader</span>
+
+   <span class="n">downloader</span> <span class="o">=</span> <span class="n">MyDatasetDownloader</span><span class="p">()</span>
+   <span class="n">result</span> <span class="o">=</span> <span class="n">downloader</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+
+<span class="gh">Specific Categories</span>
+<span class="gh">^^^^^^^^^^^^^^^^^^^</span>
+
+<span class="p">..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">python</span>
+
+   <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_mydataset_config</span><span class="p">,</span> <span class="n">MyDatasetDownloader</span>
+
+   <span class="n">config</span> <span class="o">=</span> <span class="n">get_mydataset_config</span><span class="p">(</span>
+       <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">,</span> <span class="s1">&#39;bird&#39;</span><span class="p">],</span>
+       <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span>
+   <span class="p">)</span>
+   <span class="n">downloader</span> <span class="o">=</span> <span class="n">MyDatasetDownloader</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+   <span class="n">result</span> <span class="o">=</span> <span class="n">downloader</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+
+<span class="gh">Dataset Loading</span>
+<span class="gh">---------------</span>
+
+<span class="p">..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">python</span>
+
+   <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">DNNDatasetLoader</span>
+
+   <span class="n">loader</span> <span class="o">=</span> <span class="n">DNNDatasetLoader</span><span class="p">(</span><span class="s1">&#39;./dnndatasets/ds-mydataset&#39;</span><span class="p">)</span>
+   <span class="n">events</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load_events</span><span class="p">(</span><span class="s1">&#39;train&#39;</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total images: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Then add your dataset to the toctree in
+<code class="docutils literal notranslate"><span class="pre">docs/source/datasets/vision.rst</span></code>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">toctree</span><span class="p">::</span>
+   <span class="nc">:maxdepth:</span> 1
+
+   vision/digiface1m72
+   vision/digiface1m5
+   vision/imagenet1k
+   vision/food101
+   vision/mydataset
+</pre></div>
+</div>
+</section>
+<section id="changelog-entry">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Changelog entry</a><a class="headerlink" href="#changelog-entry" title="Link to this heading"></a></h3>
+<p>Add an entry to <code class="docutils literal notranslate"><span class="pre">CHANGES.rst</span></code>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">Version X.Y.Z (Unreleased)</span>
+<span class="gh">--------------------------</span>
+
+<span class="gh">New Features</span>
+<span class="gh">~~~~~~~~~~~~</span>
+
+<span class="m">-</span> Added MyDataset downloader with support for categorical subsets
+</pre></div>
+</div>
+</section>
+<section id="submission-checklist">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Submission checklist</a><a class="headerlink" href="#submission-checklist" title="Link to this heading"></a></h3>
+<p>Before you open a pull request, go through this checklist:</p>
+<ul class="simple">
+<li><p>[ ] Dataset downloader implemented and working</p></li>
+<li><p>[ ] Tests written and passing</p></li>
+<li><p>[ ] Documentation added</p></li>
+<li><p>[ ] Dataset registered in <code class="docutils literal notranslate"><span class="pre">BUILTIN_DATASETS</span></code> in <code class="docutils literal notranslate"><span class="pre">dnndatasets/builtin.py</span></code></p></li>
+<li><p>[ ] Code follows style guide (run <code class="docutils literal notranslate"><span class="pre">black</span></code> and <code class="docutils literal notranslate"><span class="pre">flake8</span></code>)</p></li>
+<li><p>[ ] CHANGES.rst updated</p></li>
+<li><p>[ ] Example usage tested</p></li>
+</ul>
+</section>
+</section>
+<section id="code-style">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Code style</a><a class="headerlink" href="#code-style" title="Link to this heading"></a></h2>
+<p>The code follows common Python conventions, plus the project settings
+below.</p>
+<section id="python-style">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Python style</a><a class="headerlink" href="#python-style" title="Link to this heading"></a></h3>
+<p>Your code should follow <strong>PEP 8</strong>:</p>
+<dl class="simple">
+<dt><strong>Line length: 79 characters</strong></dt><dd><p>Set for black in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>; flake8 checks the same limit.</p>
+</dd>
+<dt><strong>Use Black for formatting</strong></dt><dd><p><a class="reference external" href="https://black.readthedocs.io/">Black</a> formats your code:
+indentation, spacing, quotes and more. Run it before you commit, and
+you do not need to think about formatting.</p>
+</dd>
+<dt><strong>Use flake8 for linting</strong></dt><dd><p><a class="reference external" href="https://flake8.pycqa.org/">flake8</a> catches style violations, unused
+imports, undefined variables and other issues. It also checks things
+Black does not format, such as unused imports or overly complex
+functions.</p>
+</dd>
+<dt><strong>Use type hints for all functions</strong></dt><dd><p>Type hints make code clearer and catch bugs early. Many functions here
+accept several types (<code class="docutils literal notranslate"><span class="pre">Union[str,</span> <span class="pre">Path]</span></code>), and type hints make that
+explicit. They also give your IDE autocomplete and inline
+documentation.</p>
+</dd>
+</dl>
+<p>Format your code with Black:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Format all Python files</span>
+uv<span class="w"> </span>run<span class="w"> </span>black<span class="w"> </span>dnndatasets/<span class="w"> </span>tests/
+
+<span class="c1"># Check what would change (dry run)</span>
+uv<span class="w"> </span>run<span class="w"> </span>black<span class="w"> </span>--check<span class="w"> </span>dnndatasets/<span class="w"> </span>tests/
+</pre></div>
+</div>
+<p>Check the style with flake8:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check for style violations</span>
+uv<span class="w"> </span>run<span class="w"> </span>flake8<span class="w"> </span>dnndatasets/<span class="w"> </span>tests/
+</pre></div>
+</div>
+<p>Check type hints with mypy:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check type hints (optional but recommended)</span>
+uv<span class="w"> </span>run<span class="w"> </span>mypy<span class="w"> </span>dnndatasets/
+
+<span class="c1"># Check specific file</span>
+uv<span class="w"> </span>run<span class="w"> </span>mypy<span class="w"> </span>dnndatasets/vision/mydataset.py
+</pre></div>
+</div>
+</section>
+<section id="code-organization">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Code organization</a><a class="headerlink" href="#code-organization" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt><strong>One class per file for dataset downloaders</strong></dt><dd><p>Each dataset gets its own file (e.g., <code class="docutils literal notranslate"><span class="pre">imagenet1k.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">food101.py</span></code>). Helper classes for a dataset can live in the same
+file. Prefix them with <code class="docutils literal notranslate"><span class="pre">_</span></code> if they are not part of the public API.</p>
+</dd>
+<dt><strong>Group related functionality in modules</strong></dt><dd><p>Vision datasets go in <code class="docutils literal notranslate"><span class="pre">dnndatasets/vision/</span></code>, audio datasets in
+<code class="docutils literal notranslate"><span class="pre">dnndatasets/audition/</span></code>, etc. Shared utilities go in
+<code class="docutils literal notranslate"><span class="pre">dnndatasets/utils.py</span></code>. Each modality has its own subpackage.</p>
+</dd>
+<dt><strong>Use descriptive variable and function names</strong></dt><dd><p>Favor clarity over brevity: <code class="docutils literal notranslate"><span class="pre">calculate_image_checksum()</span></code>, not
+<code class="docutils literal notranslate"><span class="pre">calc_hash()</span></code>. A variable name should say what it holds:
+<code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code>, not <code class="docutils literal notranslate"><span class="pre">dir</span></code>; <code class="docutils literal notranslate"><span class="pre">image_paths</span></code>, not <code class="docutils literal notranslate"><span class="pre">paths</span></code>. Avoid
+abbreviations unless they are standard in the domain (e.g., <code class="docutils literal notranslate"><span class="pre">num</span></code>
+is fine, <code class="docutils literal notranslate"><span class="pre">n</span></code> is not).</p>
+</dd>
+<dt><strong>Add docstrings to all public functions and classes</strong></dt><dd><p>Every public function, class and method needs a docstring that states
+what it does, its parameters, its return value and the exceptions it
+raises. Give a private function (starting with <code class="docutils literal notranslate"><span class="pre">_</span></code>) a docstring too
+when its name and implementation do not make its purpose obvious.</p>
+</dd>
+</dl>
+</section>
+<section id="docstring-style">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Docstring style</a><a class="headerlink" href="#docstring-style" title="Link to this heading"></a></h3>
+<p>Write docstrings in the <strong>numpydoc</strong> format:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">download_subset</span><span class="p">(</span>
+    <span class="n">categories</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">split</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;train&#39;</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Download the given categories of one split.</span>
+
+<span class="sd">    The download follows the DownloadConfig settings for cache</span>
+<span class="sd">    location, integrity verification, and progress display.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    categories : list of str</span>
+<span class="sd">        Category names as the dataset publishes them.</span>
+<span class="sd">    split : str, default=&#39;train&#39;</span>
+<span class="sd">        Dataset split; not every dataset has every split.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``dataset_dir`` (str) and ``num_stimuli`` (int), among</span>
+<span class="sd">        others.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a category is not one the dataset publishes.</span>
+<span class="sd">    RuntimeError</span>
+<span class="sd">        If the download fails after all retry attempts.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; result = download_subset([&#39;cat&#39;, &#39;dog&#39;], split=&#39;train&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; print(result[&#39;dataset_dir&#39;])</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>Docstring sections:</strong></p>
+<ul class="simple">
+<li><p><strong>Summary</strong> (one line): what the function does</p></li>
+<li><p><strong>Extended summary</strong> (optional): how it behaves</p></li>
+<li><p><strong>Parameters</strong>: each parameter with type and description</p></li>
+<li><p><strong>Returns</strong>: the return value, with the structure of a dict or tuple</p></li>
+<li><p><strong>Raises</strong>: each exception and its condition</p></li>
+<li><p><strong>Examples</strong>: typical usage</p></li>
+</ul>
+</section>
+<section id="naming-conventions">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Naming conventions</a><a class="headerlink" href="#naming-conventions" title="Link to this heading"></a></h3>
+<dl>
+<dt><strong>Classes: PascalCase</strong></dt><dd><p><code class="docutils literal notranslate"><span class="pre">ImageNetDownloader</span></code>, <code class="docutils literal notranslate"><span class="pre">DatasetInfo</span></code>, <code class="docutils literal notranslate"><span class="pre">DownloadConfig</span></code></p>
+<p>Classes are nouns for things or concepts. Choose a name that says
+what the class represents or does.</p>
+</dd>
+<dt><strong>Functions and methods: snake_case</strong></dt><dd><p><code class="docutils literal notranslate"><span class="pre">download_file_with_progress</span></code>, <code class="docutils literal notranslate"><span class="pre">verify_integrity</span></code>, <code class="docutils literal notranslate"><span class="pre">get_dataset_dir</span></code></p>
+<p>Functions are usually verbs or verb phrases. A method name should
+tell you what the method does without reading the implementation.</p>
+</dd>
+<dt><strong>Constants: UPPER_SNAKE_CASE</strong></dt><dd><p><code class="docutils literal notranslate"><span class="pre">IMAGENET_URLS</span></code>, <code class="docutils literal notranslate"><span class="pre">DEFAULT_CACHE_DIR</span></code>, <code class="docutils literal notranslate"><span class="pre">MAX_RETRIES</span></code></p>
+<p>Constants are values that never change. Define them at module level,
+group related constants together and add a comment when a purpose is
+not obvious.</p>
+</dd>
+<dt><strong>Private methods: _leading_underscore</strong></dt><dd><p><code class="docutils literal notranslate"><span class="pre">_organize_files</span></code>, <code class="docutils literal notranslate"><span class="pre">_validate_checksum</span></code>, <code class="docutils literal notranslate"><span class="pre">_collect_metadata</span></code></p>
+<p>Private methods are internal implementation details, not meant for
+external use. They are left out of the auto-generated API
+documentation, and the underscore tells users not to call them
+directly.</p>
+</dd>
+<dt><strong>Module-level private variables: _leading_underscore</strong></dt><dd><p><code class="docutils literal notranslate"><span class="pre">_VALID_SPLITS</span></code>, <code class="docutils literal notranslate"><span class="pre">_DEFAULT_CONFIG</span></code></p>
+<p>Like private methods, these are internal to the module and not part
+of the public API.</p>
+</dd>
+</dl>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Constants (module level)</span>
+<span class="n">IMAGENET_NUM_CLASSES</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">SUPPORTED_FORMATS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;png&#39;</span><span class="p">,</span> <span class="s1">&#39;jpeg&#39;</span><span class="p">]</span>
+
+<span class="c1"># Private module variable</span>
+<span class="n">_DOWNLOAD_URLS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;train&#39;</span><span class="p">:</span> <span class="s1">&#39;https://example.com/train.zip&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;val&#39;</span><span class="p">:</span> <span class="s1">&#39;https://example.com/val.zip&#39;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ImageNetDownloader</span><span class="p">(</span><span class="n">BaseDatasetDownloader</span><span class="p">):</span>  <span class="c1"># PascalCase class</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloader for ImageNet-1K.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">download_split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>  <span class="c1"># snake_case method</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Download a specific split.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_archive</span><span class="p">(</span><span class="n">split</span><span class="p">)</span>  <span class="c1"># Private method call</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_extract_archive</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>  <span class="c1"># Private method</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Extract downloaded archive (internal use only).&quot;&quot;&quot;</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="testing">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">Testing</a><a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
+<section id="test-layout">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink">Test layout</a><a class="headerlink" href="#test-layout" title="Link to this heading"></a></h3>
+<p>Tests live in <code class="docutils literal notranslate"><span class="pre">tests/</span></code>, one file per module or behavior, for example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tests/
+├── conftest.py                    # Shared fixtures
+├── test_base.py                   # Base classes and configuration
+├── test_naming.py                 # Directory naming
+├── test_bids.py                   # Layout and metadata files
+├── test_registry.py               # Dataset registry and the shipped datasets
+├── test_audition_esc50.py         # A dataset&#39;s own tests
+├── test_integration_food101.py    # Tests that download
+└── test_data_loaders.py           # Loading constructed sets
+</pre></div>
+</div>
+<p><strong>Naming convention:</strong> Name test files <code class="docutils literal notranslate"><span class="pre">test_&lt;module&gt;.py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">test_&lt;behavior&gt;.py</span></code>.</p>
+<p><strong>Test organization:</strong> Write tests as functions, not classes. Take
+objects that several tests share from pytest fixtures.</p>
+</section>
+<section id="test-guidelines">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">Test guidelines</a><a class="headerlink" href="#test-guidelines" title="Link to this heading"></a></h3>
+<p>Each test:</p>
+<ul class="simple">
+<li><p><strong>Focuses</strong> on one behavior</p></li>
+<li><p><strong>Stands alone</strong>: no reliance on other tests or external state</p></li>
+<li><p><strong>Repeats</strong>: the same result every time</p></li>
+<li><p><strong>Runs fast</strong> where it does not download</p></li>
+<li><p><strong>Checks behavior</strong>: what a function returns or raises</p></li>
+</ul>
+<p>The tests for a downloader can look like this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyDatasetDownloader</span><span class="p">,</span> <span class="n">get_mydataset_config</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">downloader</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A downloader with the default configuration.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">MyDatasetDownloader</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_info_returns_correct_metadata</span><span class="p">(</span><span class="n">downloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The info property carries the dataset&#39;s metadata.&quot;&quot;&quot;</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">downloader</span><span class="o">.</span><span class="n">info</span>
+
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;mydataset&#39;</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">num_samples</span> <span class="o">==</span> <span class="mi">100000</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">num_classes</span> <span class="o">==</span> <span class="mi">1000</span>
+    <span class="k">assert</span> <span class="s1">&#39;train&#39;</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">available_splits</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_dataset_dir_follows_bids_naming</span><span class="p">(</span><span class="n">downloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The directory name starts with the dataset entity.&quot;&quot;&quot;</span>
+    <span class="k">assert</span> <span class="n">downloader</span><span class="o">.</span><span class="n">get_dataset_dir</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;ds-mydataset&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_config_helper_creates_valid_config</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The helper carries the selection to the subset config.&quot;&quot;&quot;</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">get_mydataset_config</span><span class="p">(</span>
+        <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">],</span> <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span><span class="p">,</span> <span class="n">sample_fraction</span><span class="o">=</span><span class="mf">0.5</span>
+    <span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">categories</span> <span class="o">==</span> <span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">split</span> <span class="o">==</span> <span class="s1">&#39;train&#39;</span>
+    <span class="k">assert</span> <span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="o">.</span><span class="n">sample_fraction</span> <span class="o">==</span> <span class="mf">0.5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_invalid_split_raises</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A split the dataset does not publish raises.&quot;&quot;&quot;</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">&quot;split&quot;</span><span class="p">):</span>
+        <span class="n">get_mydataset_config</span><span class="p">(</span><span class="n">split</span><span class="o">=</span><span class="s1">&#39;invalid_split&#39;</span><span class="p">)</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">integration</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_actual_download_small_subset</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A small download writes the layout and its stimuli.&quot;&quot;&quot;</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">get_mydataset_config</span><span class="p">(</span>
+        <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cat&#39;</span><span class="p">],</span> <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="n">tmp_path</span>
+    <span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">MyDatasetDownloader</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+
+    <span class="n">dataset_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;dataset_dir&#39;</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="s1">&#39;dataset_description.json&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="s1">&#39;events_train.tsv&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;num_stimuli&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p><strong>Testing practices:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Test the interface</strong>: what functions return and how they behave.</p></li>
+<li><p><strong>Descriptive test names</strong>: <code class="docutils literal notranslate"><span class="pre">test_download_with_invalid_category_raises_error</span></code>, not <code class="docutils literal notranslate"><span class="pre">test_error</span></code>.</p></li>
+<li><p><strong>One concept per test</strong>: several assertions are fine when they check the same concept.</p></li>
+<li><p><strong>Fixtures for common setup</strong>.</p></li>
+<li><p><strong>Edge cases</strong>: empty lists, None values, negative numbers.</p></li>
+<li><p><strong>Error conditions</strong>: invalid input raises with a message naming the cause.</p></li>
+</ol>
+</section>
+<section id="running-tests">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">Running tests</a><a class="headerlink" href="#running-tests" title="Link to this heading"></a></h3>
+<p>These are the <code class="docutils literal notranslate"><span class="pre">pytest</span></code> commands you will use most often:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run all tests</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest
+
+<span class="c1"># Run tests in a specific file</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_mydataset.py
+
+<span class="c1"># Run a specific test</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_mydataset.py::test_info_returns_correct_metadata
+
+<span class="c1"># Run with coverage report (writes htmlcov/index.html)</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--cov<span class="o">=</span>dnndatasets<span class="w"> </span>--cov-report<span class="o">=</span>html
+
+<span class="c1"># Skip the tests that download</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not integration&quot;</span>
+
+<span class="c1"># Run only the tests that download</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>integration
+
+<span class="c1"># Stop at the first failure</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-x
+
+<span class="c1"># Show print output for passing tests</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-s
+
+<span class="c1"># Rerun the tests that failed in the last run</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--lf
+</pre></div>
+</div>
+</section>
+<section id="test-markers">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">Test markers</a><a class="headerlink" href="#test-markers" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> registers three markers:</p>
+<dl class="simple">
+<dt><strong>&#64;pytest.mark.integration</strong></dt><dd><p>Tests that need internet access and download data. They download
+small subsets into <code class="docutils literal notranslate"><span class="pre">tmp_path</span></code>. CI deselects them with
+<code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">integration&quot;</span></code>.</p>
+</dd>
+<dt><strong>&#64;pytest.mark.slow</strong></dt><dd><p>Tests that take long to run; deselect them with <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">slow&quot;</span></code>.</p>
+</dd>
+<dt><strong>&#64;pytest.mark.serial</strong></dt><dd><p>Tests that run sequentially, not in parallel.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="documentation">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">Documentation</a><a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
+<section id="documentation-layout">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">Documentation layout</a><a class="headerlink" href="#documentation-layout" title="Link to this heading"></a></h3>
+<p>The documentation sources live in <code class="docutils literal notranslate"><span class="pre">docs/source/</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>docs/source/
+├── index.rst                 # Main documentation page
+├── installation.rst          # Installation instructions
+├── usage.rst                 # Usage guide, linking the pages below
+├── usage/                    # One page per topic of the usage guide
+├── architecture.rst          # Architecture and new downloaders
+├── api_ref.rst               # API reference
+├── datasets/
+│   ├── overview.rst          # Queryable table of every dataset
+│   ├── vision.rst            # Vision datasets
+│   ├── audition.rst          # Audition datasets
+│   ├── video.rst             # Video datasets
+│   └── vision/
+│       ├── digiface1m72.rst
+│       └── mydataset.rst     # Your dataset docs
+└── auto_examples/            # Sphinx-Gallery examples, generated
+</pre></div>
+</div>
+</section>
+<section id="documentation-build">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">Documentation build</a><a class="headerlink" href="#documentation-build" title="Link to this heading"></a></h3>
+<p>Build the HTML documentation and open it in your browser:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </span>clean<span class="w"> </span>html
+
+<span class="c1"># View in browser</span>
+open<span class="w"> </span>docs/build/html/index.html<span class="w">  </span><span class="c1"># macOS</span>
+xdg-open<span class="w"> </span>docs/build/html/index.html<span class="w">  </span><span class="c1"># Linux</span>
+</pre></div>
+</div>
+</section>
+<section id="documentation-format">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">Documentation format</a><a class="headerlink" href="#documentation-format" title="Link to this heading"></a></h3>
+<p>Write documentation in <strong>reStructuredText</strong> (.rst):</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">Section Title</span>
+<span class="gh">=============</span>
+
+<span class="gh">Subsection</span>
+<span class="gh">----------</span>
+
+Code example:
+
+<span class="p">..</span> <span class="ow">code-block</span><span class="p">::</span> <span class="k">python</span>
+
+   <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyDatasetDownloader</span>
+
+   <span class="n">downloader</span> <span class="o">=</span> <span class="n">MyDatasetDownloader</span><span class="p">()</span>
+   <span class="n">result</span> <span class="o">=</span> <span class="n">downloader</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
+
+Important note:
+
+<span class="p">..</span> <span class="ow">note</span><span class="p">::</span>
+   This is an important note.
+
+Warning:
+
+<span class="p">..</span> <span class="ow">warning</span><span class="p">::</span>
+   This operation requires 50GB of disk space.
+
+Links:
+
+<span class="m">-</span> External: <span class="s">`PyTorch </span><span class="si">&lt;https://pytorch.org&gt;</span><span class="s">`_</span>
+<span class="m">-</span> Internal: <span class="na">:doc:</span><span class="nv">`usage`</span>
+<span class="m">-</span> Function: <span class="na">:func:</span><span class="nv">`dnndatasets.api.verify_manifest`</span>
+<span class="m">-</span> Class: <span class="na">:class:</span><span class="nv">`dnndatasets.api.ImageNet1KDownloader`</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="pull-request-process">
+<h2><a class="toc-backref" href="#id29" role="doc-backlink">Pull request process</a><a class="headerlink" href="#pull-request-process" title="Link to this heading"></a></h2>
+<section id="branch">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">Branch</a><a class="headerlink" href="#branch" title="Link to this heading"></a></h3>
+<p>Create a branch for your change:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature/add-mydataset
+<span class="c1"># or</span>
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>fix/issue-123
+</pre></div>
+</div>
+<p>Name your branch after the kind of change:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">feature/description</span></code> - New features</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fix/description</span></code> - Bug fixes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/description</span></code> - Documentation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">refactor/description</span></code> - Code refactoring</p></li>
+</ul>
+</section>
+<section id="changes">
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">Changes</a><a class="headerlink" href="#changes" title="Link to this heading"></a></h3>
+<p>On your branch:</p>
+<ul class="simple">
+<li><p>Write code following style guide</p></li>
+<li><p>Add tests</p></li>
+<li><p>Update documentation</p></li>
+<li><p>Commit with clear messages</p></li>
+</ul>
+</section>
+<section id="commit-messages">
+<h3><a class="toc-backref" href="#id32" role="doc-backlink">Commit messages</a><a class="headerlink" href="#commit-messages" title="Link to this heading"></a></h3>
+<p>Use the <strong>conventional commits</strong> format:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+
+&lt;body&gt;
+
+&lt;footer&gt;
+</pre></div>
+</div>
+<p>Types:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">feat</span></code>: New feature</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fix</span></code>: Bug fix</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs</span></code>: Documentation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">style</span></code>: Code style (formatting)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">refactor</span></code>: Code refactoring</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test</span></code>: Adding tests</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">chore</span></code>: Maintenance</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat(vision): add MyDataset downloader&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix(registry): handle missing dataset info&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;docs(usage): add example for subset downloads&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="push-and-pull-request">
+<h3><a class="toc-backref" href="#id33" role="doc-backlink">Push and pull request</a><a class="headerlink" href="#push-and-pull-request" title="Link to this heading"></a></h3>
+<p>Push your branch to your fork:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature/add-mydataset
+</pre></div>
+</div>
+<p>Then go to GitHub and open a pull request with:</p>
+<p><strong>Title</strong>: Clear, concise description</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Add MyDataset downloader with category support
+</pre></div>
+</div>
+<p><strong>Description</strong>: Use the template</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gu">## Description</span>
+Adds downloader for MyDataset with support for categorical subsets.
+
+<span class="gu">## Type of Change</span>
+<span class="k">- [ ]</span> Bug fix
+<span class="k">- [x]</span> New feature
+<span class="k">- [ ]</span> Documentation update
+<span class="k">- [ ]</span> Other (please describe)
+
+<span class="gu">## Checklist</span>
+<span class="k">- [x]</span> Code follows style guide
+<span class="k">- [x]</span> Tests added and passing
+<span class="k">- [x]</span> Documentation updated
+<span class="k">- [x]</span> CHANGES.rst updated
+<span class="k">- [x]</span> All tests pass locally
+
+<span class="gu">## Related Issues</span>
+Closes <span class="ni">#123</span>
+
+<span class="gu">## Testing</span>
+Tested with:
+<span class="k">-</span><span class="w"> </span>Full dataset download
+<span class="k">-</span><span class="w"> </span>Subset by category
+<span class="k">-</span><span class="w"> </span>Multiple splits
+</pre></div>
+</div>
+</section>
+<section id="code-review">
+<h3><a class="toc-backref" href="#id34" role="doc-backlink">Code review</a><a class="headerlink" href="#code-review" title="Link to this heading"></a></h3>
+<p>During review:</p>
+<ul class="simple">
+<li><p>Address reviewer feedback</p></li>
+<li><p>Make requested changes</p></li>
+<li><p>Push updates to your branch</p></li>
+<li><p>We merge the PR once it is approved</p></li>
+</ul>
+</section>
+</section>
+<section id="help">
+<h2><a class="toc-backref" href="#id35" role="doc-backlink">Help</a><a class="headerlink" href="#help" title="Link to this heading"></a></h2>
+<p>If you get stuck, we are happy to help.</p>
+<section id="resources">
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">Resources</a><a class="headerlink" href="#resources" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Documentation</strong>: <a class="reference external" href="https://VCCN-lab.github.io/dnndatasets">https://VCCN-lab.github.io/dnndatasets</a></p></li>
+<li><p><strong>Issues</strong>: <a class="reference external" href="https://github.com/VCCN-lab/dnndatasets/issues">https://github.com/VCCN-lab/dnndatasets/issues</a></p></li>
+<li><p><strong>Discussions</strong>: <a class="reference external" href="https://github.com/VCCN-lab/dnndatasets/discussions">https://github.com/VCCN-lab/dnndatasets/discussions</a></p></li>
+</ul>
+</section>
+<section id="questions">
+<h3><a class="toc-backref" href="#id37" role="doc-backlink">Questions</a><a class="headerlink" href="#questions" title="Link to this heading"></a></h3>
+<p>When you ask a question, please:</p>
+<ol class="arabic simple">
+<li><p><strong>Search existing issues</strong> first</p></li>
+<li><p><strong>Provide context</strong>: What are you trying to do?</p></li>
+<li><p><strong>Include code</strong>: Minimal reproducible example</p></li>
+<li><p><strong>Show what you tried</strong>: What have you already attempted?</p></li>
+<li><p><strong>Include errors</strong>: Full error messages and tracebacks</p></li>
+</ol>
+<p><strong>Example question</strong>:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gu">## Problem</span>
+I&#39;m trying to add a new dataset downloader for XYZ dataset, but I&#39;m not sure
+how to handle the non-standard file structure.
+
+<span class="gu">## What I&#39;ve tried</span>
+I&#39;ve implemented the basic download() method following the ImageNet example,
+but the dataset has a nested directory structure that doesn&#39;t match BIDS.
+
+<span class="gu">## Code</span>
+<span class="sb">```python</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_organize_dataset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">):</span>
+    <span class="c1"># How to handle this structure?</span>
+    <span class="c1"># dataset/</span>
+    <span class="c1">#   category1/</span>
+    <span class="c1">#     subcategory1/</span>
+    <span class="c1">#       images/</span>
+<span class="sb">```</span>
+
+<span class="gu">## Question</span>
+What&#39;s the best way to flatten this into the BIDS stimuli/ structure?
+</pre></div>
+</div>
+</section>
+<section id="community-guidelines">
+<h3><a class="toc-backref" href="#id38" role="doc-backlink">Community guidelines</a><a class="headerlink" href="#community-guidelines" title="Link to this heading"></a></h3>
+<p>We ask everyone in the project to:</p>
+<ul class="simple">
+<li><p>Be respectful and constructive</p></li>
+<li><p>Welcome newcomers</p></li>
+<li><p>Assume good intentions</p></li>
+<li><p>Focus on the code, not the person</p></li>
+<li><p>Give credit where due</p></li>
+</ul>
+</section>
+</section>
+<section id="license">
+<h2><a class="toc-backref" href="#id39" role="doc-backlink">License</a><a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<p>By contributing, you agree that your contributions will be licensed under the same license as the project (check LICENSE file).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="api_ref.html" class="btn btn-neutral float-left" title="API reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="release-history.html" class="btn btn-neutral float-right" title="Changes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, VCCN-Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

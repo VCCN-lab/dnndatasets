@@ -1,0 +1,1251 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directory layout &mdash; dnndatasets 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom_rtd.css?v=c8427124" />
+      <link rel="stylesheet" type="text/css" href="../_static/datatables/datatables.min.css?v=d1676c10" />
+      <link rel="stylesheet" type="text/css" href="../_static/datatables/filters.css?v=2a61ebb6" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f86456c9"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../_static/datatables/datatables.min.js?v=ad2e2be3"></script>
+      <script src="../_static/datatables/init.js?v=88d331a3"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Subset information" href="provenance.html" />
+    <link rel="prev" title="Item selection" href="selection.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            dnndatasets
+              <img src="../_static/dnndatasets_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#development-installation">Development installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#software-containers">Software containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#docker">Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#apptainer-and-singularity">Apptainer and Singularity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../installation.html#container-runs">Container runs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#container-licenses">Container licenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../usage.html">Usage guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../usage.html#guide-pages">Guide pages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="datasets.html">Datasets and downloaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="datasets.html#datasets">Datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="datasets.html#downloader-creation">Downloader creation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="configuration.html#download-configuration">Download configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration.html#subset-configuration">Subset configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration.html#files-per-category-with-multiple-splits">Files per category with multiple splits</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="downloading.html">Download behavior</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="downloading.html#data-directory">Data directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="downloading.html#cache-directory">Cache directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="downloading.html#existing-sets">Existing sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="downloading.html#integrity-verification">Integrity verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="downloading.html#progress-output">Progress output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="downloading.html#streaming-and-bulk-retrieval">Streaming and bulk retrieval</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="selection.html">Item selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="selection.html#item-references">Item references</a></li>
+<li class="toctree-l4"><a class="reference internal" href="selection.html#item-exclusion">Item exclusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="selection.html#item-selection-within-a-class">Item selection within a class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="selection.html#wordnet-class-selection">WordNet class selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="selection.html#ratio-partitioning">Ratio partitioning</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Directory layout</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#directory-names">Directory names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set-contents">Set contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#metadata-files">Metadata files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#events-files">Events files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="provenance.html">Subset information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="provenance.html#split-origin">Split origin</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="provenance.html#generator-record">Generator record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="provenance.html#source-revision">Source revision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="provenance.html#version-control">Version control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html">Quick start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html#dataset-information">Dataset information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html#events-data">Events data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html#pytorch-integration">PyTorch integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html#tensorflow-integration">TensorFlow integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html#framework-agnostic-loading">Framework-agnostic loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loading.html#multi-split-sets">Multi-split sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comparison.html">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html#stimulus-features">Stimulus features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html#shared-items">Shared items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html#image-diagnostics">Image diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="citation.html">Citation files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="citation.html#created-files">Created files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="citation.html#citation-file-access">Citation file access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="citation.html#methods-section-text">Methods-section text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="citation.html#citation-references">Citation references</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="troubleshooting.html#common-issues">Common issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="troubleshooting.html#download-status">Download status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="troubleshooting.html#best-practices">Best practices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="troubleshooting.html#help">Help</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#dataset-specific-examples">Dataset-specific examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#core-components">Core components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#downloadconfig">DownloadConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#bids-utilities">BIDS utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#new-downloaders">New downloaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#downloader-class">Downloader class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#tests">Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#common-patterns">Common patterns</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#multi-part-downloads">Multi-part downloads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../architecture.html#hugging-face-streaming">Hugging Face streaming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#best-practices">Best practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/overview.html">Datasets overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#available-datasets">Available datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#registry-queries">Registry queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#datasets-by-modality">Datasets by modality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#shared-features">Shared features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#new-datasets">New datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/vision.html">Vision datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision/imagenet1k.html">ImageNet-1K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/imagenet1k.html#configuration-helpers">Configuration helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/imagenet1k.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/imagenet1k.html#wordnet-node-selection">WordNet node selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/imagenet1k.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/imagenet1k.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/imagenet1k.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/imagenet1k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision/food101.html">Food-101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/food101.html#configuration-helper">Configuration helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/food101.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/food101.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/food101.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/food101.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/food101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision/ecoset.html">ecoset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/ecoset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision/digiface1m72.html">DigiFace-1M (72 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/digiface1m72.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/digiface1m72.html#splits-and-split-ratios">Splits and split ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/digiface1m72.html#held-out-identities">Held-out identities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m72.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision/digiface1m5.html">DigiFace-1M (5 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/digiface1m5.html#subsets-and-counts">Subsets and counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/digiface1m5.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/vision/digiface1m5.html#class-indices">Class indices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/digiface1m5.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision/things.html">THINGS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/vision/things.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/vision.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/audition.html">Audition datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition/esc50.html">ESC-50</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/esc50.html#folds">Folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/esc50.html#clips-per-fold">Clips per fold</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/esc50.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition/fsd50k.html">FSD50K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/fsd50k.html#multi-label-selection">Multi-label selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/fsd50k.html#counting">Counting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/fsd50k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html">Natural-Sounds-165</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#supercategories">Supercategories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/natural_sounds_165.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition/audioset.html">AudioSet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/audioset.html#class-quotas">Class quotas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/audioset.html#embeddings">Embeddings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/audioset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition/vggsound.html">VGGSound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../datasets/audition/vggsound.html#counts-and-shares">Counts and shares</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/audition/vggsound.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition.html#audio-dataset-contributions">Audio dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/audition.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/video.html">Video datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video/hmdb51.html">HMDB51</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/hmdb51.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video/ucf101.html">UCF101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../datasets/video/ucf101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video.html#video-dataset-contributions">Video dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../datasets/video.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dataset Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/index.html#download-location">Download location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/index.html#access-tokens-and-caches">Access tokens and caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/index.html#vision">Vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/index.html#audition">Audition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/index.html#video">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/index.html#records-and-comparison">Records and comparison</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/vision/index.html">Vision</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_digiface_basic.html">DigiFace-1M: identity subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_digiface_fewshot.html">DigiFace-1M: 1-, 3- and 5-shot support sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_digiface_imbalanced.html">DigiFace-1M: balanced and imbalanced identity pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_digiface_verification.html">DigiFace-1M: non-overlapping train and test identities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_digiface5_identities.html">DigiFace-1M5: identities drawn from one archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_food101_basic.html">Food-101: category subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_food101_multisplit.html">Food-101: both published splits in one download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_food101_imbalanced.html">Food-101: imbalanced and balanced category pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_food101_heldout.html">Food-101: held-out cuisines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_imagenet1k_basic.html">ImageNet-1K: categories by WordNet ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_imagenet1k_multisplit.html">ImageNet-1K: train and validation by streaming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_imagenet1k_heldout.html">ImageNet-1K: held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_imagenet1k_semantic.html">ImageNet-1K: semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_ecoset_gated.html">ecoset: license-gated access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/vision/plot_things_concepts.html">THINGS: concepts from the CC0 edition</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/audition/index.html">Audition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/video/index.html">Video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/video/plot_video_comparison.html">Video: stimulus set comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/video/plot_ucf101_classes.html">UCF101: class subset by byte range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/video/plot_hmdb51_classes.html">HMDB51: class subset by byte range</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/records/index.html">Records and comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/records/plot_diagnostics_comparison.html">Diagnostics: two-dataset comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../auto_examples/records/plot_provenance_version_control.html">Provenance and version control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-base-base-classes-and-configuration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.base</span></code> - Base classes and configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#basedatasetinfo">BaseDatasetInfo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.base.BaseDatasetInfo"><code class="docutils literal notranslate"><span class="pre">BaseDatasetInfo</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#datasetinfo">DatasetInfo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.base.DatasetInfo"><code class="docutils literal notranslate"><span class="pre">DatasetInfo</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#subsetconfig">SubsetConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.base.SubsetConfig"><code class="docutils literal notranslate"><span class="pre">SubsetConfig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#downloadconfig">DownloadConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.base.DownloadConfig"><code class="docutils literal notranslate"><span class="pre">DownloadConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-naming-bids-like-naming-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.naming</span></code> - BIDS-like naming utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#naming-functions">Naming functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.naming.create_dataset_name"><code class="docutils literal notranslate"><span class="pre">create_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.naming.parse_dataset_name"><code class="docutils literal notranslate"><span class="pre">parse_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.naming.validate_dataset_name"><code class="docutils literal notranslate"><span class="pre">validate_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.naming.get_dataset_summary"><code class="docutils literal notranslate"><span class="pre">get_dataset_summary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.naming.list_dataset_variants"><code class="docutils literal notranslate"><span class="pre">list_dataset_variants()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-bids-bids-structure-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.bids</span></code> - BIDS structure utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#bids-functions">BIDS functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.create_bids_structure"><code class="docutils literal notranslate"><span class="pre">create_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.create_dataset_description"><code class="docutils literal notranslate"><span class="pre">create_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.write_dataset_description"><code class="docutils literal notranslate"><span class="pre">write_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.create_events_files"><code class="docutils literal notranslate"><span class="pre">create_events_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.create_participants_file"><code class="docutils literal notranslate"><span class="pre">create_participants_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.create_readme"><code class="docutils literal notranslate"><span class="pre">create_readme()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.validate_bids_structure"><code class="docutils literal notranslate"><span class="pre">validate_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api_ref.html#dnndatasets.bids.get_bids_summary"><code class="docutils literal notranslate"><span class="pre">get_bids_summary()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-registry-dataset-registry-system"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.registry</span></code> - Dataset registry system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#dnndatasets.registry.register_dataset"><code class="docutils literal notranslate"><span class="pre">register_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#dnndatasets.registry.list_available_datasets"><code class="docutils literal notranslate"><span class="pre">list_available_datasets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#dnndatasets.registry.create_dataset_downloader"><code class="docutils literal notranslate"><span class="pre">create_dataset_downloader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#dnndatasets.registry.print_available_datasets"><code class="docutils literal notranslate"><span class="pre">print_available_datasets()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dataset-downloaders">Dataset downloaders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-diagnostics-duplicates-shared-items-between-sets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.diagnostics.duplicates</span></code> - Shared items between sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-utils-utility-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.utils</span></code> - Utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api_ref.html#dnndatasets-cli-command-line-interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.cli</span></code> - Command-line interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#main-commands">Main commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#command-failures">Command failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api_ref.html#usage-examples">Usage examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing to dnndatasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#ways-to-contribute">Ways to contribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#setup">Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#development-environment">Development environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#fork-synchronization">Fork synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#new-datasets">New datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#feasibility">Feasibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#downloader-module">Downloader module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../contributing.html#template-structure">Template structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../contributing.html#configuration-helper-optional">Configuration helper (optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#dataset-documentation">Dataset documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#changelog-entry">Changelog entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#code-style">Code style</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#python-style">Python style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#code-organization">Code organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#docstring-style">Docstring style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#naming-conventions">Naming conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#test-layout">Test layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#test-guidelines">Test guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#running-tests">Running tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#test-markers">Test markers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#documentation">Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#documentation-layout">Documentation layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#documentation-build">Documentation build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#documentation-format">Documentation format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#pull-request-process">Pull request process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#branch">Branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#changes">Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#commit-messages">Commit messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#push-and-pull-request">Push and pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#code-review">Code review</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#help">Help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#resources">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#questions">Questions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing.html#community-guidelines">Community guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing.html#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release-history.html">Changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#command-line-interface">Command-line interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#directory-names">Directory Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#refused-requests">Refused Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#download-fixes">Download Fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#reading-and-checking-sets">Reading and Checking Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#dependencies">Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#audition-datasets">Audition Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#download-integrity">Download Integrity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#video-datasets">Video Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#vision-datasets">Vision Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#download-access">Download Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#events-file-improvements">Events File Improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#bug-fixes">Bug Fixes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#documentation-updates">Documentation Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#bids-inspired-layout">BIDS-Inspired Layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">dnndatasets</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../usage.html">Usage guide</a></li>
+      <li class="breadcrumb-item active">Directory layout</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/VCCN-Lab/dnndatasets/blob/main/docs/source/usage/layout.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="selection.html" class="btn btn-neutral float-left" title="Item selection" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="provenance.html" class="btn btn-neutral float-right" title="Subset information" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="directory-layout">
+<h1>Directory layout<a class="headerlink" href="#directory-layout" title="Link to this heading"></a></h1>
+<p>This page helps you read a set on disk: its directory name, the files
+it holds, and the columns of its events files. Every set the package
+writes follows one layout, modeled on BIDS (the Brain Imaging Data
+Structure): a directory named after the selection, the stimuli under
+<code class="docutils literal notranslate"><span class="pre">stimuli/</span></code>, one events file per split listing every stimulus, and
+metadata files describing the set.</p>
+<p>The layout follows BIDS conventions, but a set is not a BIDS dataset.
+There are no subjects, sessions or runs, <code class="docutils literal notranslate"><span class="pre">SubsetInfo</span></code> is not part of
+the specification, and the package’s own <code class="docutils literal notranslate"><span class="pre">verify()</span></code> checks the
+structure.</p>
+<section id="directory-names">
+<h2>Directory names<a class="headerlink" href="#directory-names" title="Link to this heading"></a></h2>
+<p>A set’s directory name is <code class="docutils literal notranslate"><span class="pre">ds-{dataset}</span></code> followed by the entities
+that describe its selection, each written as <code class="docutils literal notranslate"><span class="pre">_{key}-{value}</span></code>.
+Selections that differ in these entities land in different
+directories under the same data directory, and you can read a set’s
+contents from its name. Some sets written by the gallery examples:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data/
+├── ds-digiface1m72_subset-1_ids-3_fpc-5/                         # 3 identities of archive 1, 5 images each
+├── ds-food101_split-train_cat-3_fpc-5/                           # 3 categories, 5 training images each
+├── ds-food101_split-train+test_cat-5_fpc-3/                      # Two splits, 3 images per category in each
+├── ds-imagenet1k_split-validation_group-fish_cat-16_fpc-2_stream/  # A semantic group, streamed
+├── ds-esc50_fold-1_cat-3_fpc-4/                                  # Fold 1 only
+├── ds-natural-sounds-165_super-2/                                # 2 supercategories
+└── ds-ucf101_cat-4_cpc-2/                                        # 4 classes, 2 clips each
+</pre></div>
+</div>
+<section id="directory-name-components">
+<h3>Directory name components<a class="headerlink" href="#directory-name-components" title="Link to this heading"></a></h3>
+<p>Only the entities a configuration sets appear in its name, in the
+order the dataset writes them. Split, node, group, edition, concept
+and category names are stripped of every character that is not a
+letter or a digit. A name therefore never introduces a separator of
+its own: the node <code class="docutils literal notranslate"><span class="pre">living_thing</span></code> is written <code class="docutils literal notranslate"><span class="pre">node-livingthing</span></code>, and
+the AudioSet split <code class="docutils literal notranslate"><span class="pre">balanced_train</span></code> is written <code class="docutils literal notranslate"><span class="pre">balancedtrain</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 13.0%" />
+<col style="width: 35.0%" />
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entity</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Written by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ds-</span></code></p></td>
+<td><p>Dataset prefix (<code class="docutils literal notranslate"><span class="pre">dataset_prefix</span></code>) and the registered dataset
+name.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ds-food101</span></code></p></td>
+<td><p>every dataset</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split-</span></code></p></td>
+<td><p>The splits the set holds, each in full, joined with <code class="docutils literal notranslate"><span class="pre">+</span></code> in
+the order requested. ImageNet-1K and Food-101 always write it.
+ecoset, FSD50K and VGGSound write it unless the list holds
+every published split in published order, AudioSet unless it
+is <code class="docutils literal notranslate"><span class="pre">eval</span></code> alone, and DigiFace whenever splits are requested,
+one split included.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">split-train+validation</span></code>, <code class="docutils literal notranslate"><span class="pre">split-eval+dev</span></code>,
+<code class="docutils literal notranslate"><span class="pre">split-train</span></code></p></td>
+<td><p>ImageNet-1K, Food-101, ecoset, FSD50K, VGGSound, AudioSet,
+DigiFace-1M72, DigiFace-1M5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subset-</span></code></p></td>
+<td><p>The archives the identities come from, their numbers run
+together; absent where every archive is used. DigiFace-1M5
+writes a part of an archive as <code class="docutils literal notranslate"><span class="pre">&lt;size&gt;of&lt;archive&gt;</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">subset-1</span></code>, <code class="docutils literal notranslate"><span class="pre">subset-135</span></code>, <code class="docutils literal notranslate"><span class="pre">subset-500of2+3</span></code></p></td>
+<td><p>DigiFace-1M72, DigiFace-1M5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ids-</span></code></p></td>
+<td><p>Number of identities.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ids-2000</span></code></p></td>
+<td><p>DigiFace-1M72, DigiFace-1M5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">edition-</span></code></p></td>
+<td><p>The THINGS edition.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">edition-cc0</span></code></p></td>
+<td><p>THINGS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node-</span></code></p></td>
+<td><p>The WordNet node the classes were drawn from.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">node-vehicle</span></code></p></td>
+<td><p>ImageNet-1K</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">group-</span></code></p></td>
+<td><p>The semantic groups the classes were drawn from, sorted and
+joined with <code class="docutils literal notranslate"><span class="pre">+</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">group-fish</span></code>, <code class="docutils literal notranslate"><span class="pre">group-birds+fish</span></code></p></td>
+<td><p>ImageNet-1K, Food-101</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cat-</span></code></p></td>
+<td><p>Number of categories or classes. THINGS, ESC-50 and AudioSet
+write the names where they were given: the first three joined
+with <code class="docutils literal notranslate"><span class="pre">+</span></code> in the order given, followed by <code class="docutils literal notranslate"><span class="pre">+&lt;n&gt;more</span></code> for the
+rest. AudioSet writes only names, the class identifiers in
+<code class="docutils literal notranslate"><span class="pre">categories</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cat-3</span></code>, <code class="docutils literal notranslate"><span class="pre">cat-m09x0r</span></code></p></td>
+<td><p>ImageNet-1K, Food-101, ecoset, THINGS, ESC-50, FSD50K,
+VGGSound, AudioSet, HMDB51, UCF101</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fold-</span></code></p></td>
+<td><p>The ESC-50 folds held, their numbers run together; absent where
+all five are.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fold-1</span></code>, <code class="docutils literal notranslate"><span class="pre">fold-1234</span></code></p></td>
+<td><p>ESC-50</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">super-</span></code></p></td>
+<td><p>Number of supercategories.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">super-2</span></code></p></td>
+<td><p>Natural-Sounds-165</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fpc-</span></code></p></td>
+<td><p>Files per category. DigiFace-1M72 and DigiFace-1M5 write it
+where an identity contributes fewer than its 72 or 5 images.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fpc-5</span></code></p></td>
+<td><p>ImageNet-1K, Food-101, ecoset, THINGS, ESC-50, FSD50K,
+AudioSet, VGGSound, DigiFace-1M72, DigiFace-1M5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frac-</span></code></p></td>
+<td><p>The sample fraction, in whole percent. A fraction that is
+not a whole percent, such as 0.005, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frac-10pct</span></code></p></td>
+<td><p>AudioSet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fps-</span></code></p></td>
+<td><p>Files per supercategory.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fps-5</span></code></p></td>
+<td><p>Natural-Sounds-165</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cpc-</span></code></p></td>
+<td><p>Clips per class.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpc-2</span></code></p></td>
+<td><p>HMDB51, UCF101</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">files-</span></code></p></td>
+<td><p>Total number of files across the set, written when no
+per-category count is set.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">files-500</span></code></p></td>
+<td><p>ImageNet-1K</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">feat</span></code></p></td>
+<td><p>The set includes the VGGish embeddings AudioSet publishes.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">feat</span></code></p></td>
+<td><p>AudioSet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stream</span></code></p></td>
+<td><p>The set was read in streaming mode.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stream</span></code></p></td>
+<td><p>ImageNet-1K, Food-101</p></td>
+</tr>
+</tbody>
+</table>
+<p>A configuration that sets no entity yields <code class="docutils literal notranslate"><span class="pre">ds-{dataset}</span></code> alone, as
+a download of all of ESC-50 does.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only AudioSet writes a sample fraction into the name, and no
+built-in dataset writes a seed. Give sets that differ only in
+<code class="docutils literal notranslate"><span class="pre">random_seed</span></code>, or in <code class="docutils literal notranslate"><span class="pre">sample_fraction</span></code> outside AudioSet, a
+<code class="docutils literal notranslate"><span class="pre">data_dir</span></code> each.</p>
+</div>
+<p>In the gallery,
+<a class="reference internal" href="../auto_examples/audition/plot_esc50_folds.html#sphx-glr-auto-examples-audition-plot-esc50-folds-py"><span class="std std-ref">ESC-50: cross-validation folds</span></a> and
+<a class="reference internal" href="../auto_examples/vision/plot_ecoset_gated.html#sphx-glr-auto-examples-vision-plot-ecoset-gated-py"><span class="std std-ref">ecoset: license-gated access</span></a> print the
+name fragment a configuration writes, with <code class="docutils literal notranslate"><span class="pre">to_suffix()</span></code>, before
+anything is downloaded.</p>
+</section>
+</section>
+<section id="set-contents">
+<h2>Set contents<a class="headerlink" href="#set-contents" title="Link to this heading"></a></h2>
+<p>A set holds the stimuli, the events files describing them, and the
+metadata files. Here is a DigiFace-1M72 set built without splits, as
+<a class="reference internal" href="../auto_examples/vision/plot_digiface_basic.html#sphx-glr-auto-examples-vision-plot-digiface-basic-py"><span class="std std-ref">DigiFace-1M: identity subset</span></a> builds it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ds-digiface1m72_subset-1_ids-3_fpc-5/
+├── sourcedata/
+│   └── citation/                 # Methods-section text and BibTeX
+├── stimuli/
+│   ├── id_000051/
+│   │   ├── 0.png
+│   │   ├── 1.png
+│   │   └── ...
+│   ├── id_000228/
+│   └── id_001309/
+├── checksums.tsv                 # Size and SHA-256 of every file
+├── dataset_description.json      # Metadata and construction record
+├── events.json                   # Column descriptions
+├── events.tsv                    # One row per stimulus (no splits requested)
+└── README                        # Dataset information
+</pre></div>
+</div>
+<p>An ImageNet-1K set with two splits keeps one stimulus directory and one
+events file per split, as
+<a class="reference internal" href="../auto_examples/vision/plot_imagenet1k_multisplit.html#sphx-glr-auto-examples-vision-plot-imagenet1k-multisplit-py"><span class="std std-ref">ImageNet-1K: train and validation by streaming</span></a>
+writes it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ds-imagenet1k_split-train+validation_cat-3_fpc-3_stream/
+├── sourcedata/
+│   └── citation/
+├── stimuli/
+│   ├── train/
+│   │   ├── class_0000/
+│   │   ├── class_0001/
+│   │   └── class_0002/
+│   └── validation/
+│       ├── class_0000/
+│       ├── class_0001/
+│       └── class_0002/
+├── checksums.tsv
+├── dataset_description.json
+├── events_train.json
+├── events_train.tsv
+├── events_validation.json
+├── events_validation.tsv
+└── README
+</pre></div>
+</div>
+<p>To print a set’s layout in this form, call
+<code class="docutils literal notranslate"><span class="pre">dataset_tree(dataset_dir)</span></code> from <code class="docutils literal notranslate"><span class="pre">dnndatasets.api</span></code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The events files are named after the unit a set is divided by. A set
+with splits has one <code class="docutils literal notranslate"><span class="pre">events_&lt;split&gt;.tsv</span></code> per split. THINGS, and a
+DigiFace set cut into no splits, write <code class="docutils literal notranslate"><span class="pre">events.tsv</span></code>;
+Natural-Sounds-165, HMDB51 and UCF101 write <code class="docutils literal notranslate"><span class="pre">events_all.tsv</span></code>;
+ESC-50 writes one per fold, <code class="docutils literal notranslate"><span class="pre">events_fold-&lt;n&gt;.tsv</span></code>. AudioSet and
+VGGSound, whose publishers distribute labels and no audio, write no
+<code class="docutils literal notranslate"><span class="pre">stimuli/</span></code> and keep the published index under <code class="docutils literal notranslate"><span class="pre">sourcedata/</span></code>.</p>
+</div>
+</section>
+<section id="metadata-files">
+<h2>Metadata files<a class="headerlink" href="#metadata-files" title="Link to this heading"></a></h2>
+<section id="dataset-description-json">
+<h3>dataset_description.json<a class="headerlink" href="#dataset-description-json" title="Link to this heading"></a></h3>
+<p>This file holds the dataset-level metadata and the record of how the
+set was built. Below is the record written for the DigiFace-1M72 set
+above. The author list and <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> are shortened here; the
+written <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> holds every field of the subset
+configuration.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;digiface1m72&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DigiFace1M72: 72 images per identity, 10k identities&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;GeneratedBy&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nt">&quot;Name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DNNDatasets&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.1.dev423+ge08765767.d20261204&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;CodeURL&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://github.com/VCCN-lab/dnndatasets&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;ConfigurationClass&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;DigiFace1M72SubsetConfig&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Configuration&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;num_identities&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                      </span><span class="nt">&quot;files_per_category&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">                      </span><span class="nt">&quot;random_seed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<span class="w">                      </span><span class="nt">&quot;digiface72_subsets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+<span class="w">                      </span><span class="nt">&quot;selection_mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;random&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">&quot;Created&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-12-04T10:12:28.210341&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;License&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Research Use Only&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;Authors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Bae, G.&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;de La Gorce, M.&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Shen, J.&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;ReferencesAndLinks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;https://microsoft.github.io/DigiFace1M/&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;HowToAcknowledge&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Bae et al. DigiFace-1M: 1 Million Digital Face Images for Face Recognition. WACV 2023&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;SubsetInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;RandomSeed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;NumIdentities&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;FilesPerCategory&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">License</span></code> and <code class="docutils literal notranslate"><span class="pre">Authors</span></code> are written where the dataset states them,
+and <code class="docutils literal notranslate"><span class="pre">SourceVersion</span></code> for a source read from the Hugging Face Hub.
+<a class="reference internal" href="provenance.html"><span class="doc">Subset information</span></a> explains <code class="docutils literal notranslate"><span class="pre">SubsetInfo</span></code> and <code class="docutils literal notranslate"><span class="pre">GeneratedBy</span></code>. To read
+the file back, call <code class="docutils literal notranslate"><span class="pre">load_dataset_info(dataset_dir)</span></code>: it returns the
+whole record under <code class="docutils literal notranslate"><span class="pre">metadata</span></code> and <code class="docutils literal notranslate"><span class="pre">SubsetInfo</span></code> under
+<code class="docutils literal notranslate"><span class="pre">subset_info</span></code>.</p>
+</section>
+<section id="checksums-tsv">
+<span id="checksums-manifest"></span><h3>checksums.tsv<a class="headerlink" href="#checksums-tsv" title="Link to this heading"></a></h3>
+<p>The manifest has one row per file the set holds, with the file’s size
+in bytes and the SHA-256 of its contents. Paths are relative to the
+set’s root, so a set you copy or move elsewhere still verifies. The
+manifest is written after everything else: it lists the record, the
+events files, the README, the citation material and every stimulus,
+but not itself. The first rows of the DigiFace-1M72 set above:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>path                       bytes   sha256
+README                     783     9d3d8063...
+dataset_description.json   1396    df1cc2e4...
+events.json                880     9a05a034...
+events.tsv                 1227    7e07bcd0...
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">verify_manifest</span></code> compares a set against its manifest and names
+each path that disagrees: <code class="docutils literal notranslate"><span class="pre">missing</span></code> where a listed file is gone from
+the set, <code class="docutils literal notranslate"><span class="pre">changed</span></code> where its contents differ, and <code class="docutils literal notranslate"><span class="pre">unlisted</span></code>
+where the set holds a file the manifest does not name. An empty result
+means the set is as it was written. <code class="docutils literal notranslate"><span class="pre">read_manifest</span></code> returns the rows,
+keyed by path, with each file’s <code class="docutils literal notranslate"><span class="pre">size</span></code> and <code class="docutils literal notranslate"><span class="pre">sha256</span></code>.</p>
+<p>To check a set and print any disagreements:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">verify_manifest</span>
+
+<span class="n">disagreements</span> <span class="o">=</span> <span class="n">verify_manifest</span><span class="p">(</span><span class="s1">&#39;ds-digiface1m72_subset-1_ids-3_fpc-5&#39;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">disagreements</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">disagreements</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">verify_manifest</span></code> raises for a set that carries no <code class="docutils literal notranslate"><span class="pre">checksums.tsv</span></code>.</p>
+</section>
+</section>
+<section id="events-files">
+<h2>Events files<a class="headerlink" href="#events-files" title="Link to this heading"></a></h2>
+<p>The events files list every stimulus of a set, one row each: its
+class, its split, its file and its place in the source. The loaders,
+the comparison functions and an exclusion all read them, and they are
+the authoritative list of a set’s contents. Each <code class="docutils literal notranslate"><span class="pre">.tsv</span></code> has a
+<code class="docutils literal notranslate"><span class="pre">.json</span></code> sidecar of the same name describing its columns.</p>
+<section id="events-table">
+<h3>Events table<a class="headerlink" href="#events-table" title="Link to this heading"></a></h3>
+<p>The first rows of <code class="docutils literal notranslate"><span class="pre">events_train.tsv</span></code> in
+<code class="docutils literal notranslate"><span class="pre">ds-food101_split-train_cat-3_fpc-5</span></code>, the set
+<a class="reference internal" href="../auto_examples/vision/plot_food101_basic.html#sphx-glr-auto-examples-vision-plot-food101-basic-py"><span class="std std-ref">Food-101: category subset</span></a> writes:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>identity_folder</p></th>
+<th class="head"><p>label</p></th>
+<th class="head"><p>class_name</p></th>
+<th class="head"><p>split</p></th>
+<th class="head"><p>identifier</p></th>
+<th class="head"><p>image</p></th>
+<th class="head"><p>database</p></th>
+<th class="head"><p>stim_file</p></th>
+<th class="head"><p>source_ref</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>058_ice_cream</p></td>
+<td><p>58</p></td>
+<td><p>ice cream</p></td>
+<td><p>train</p></td>
+<td><p>26327</p></td>
+<td><p>000000.jpg</p></td>
+<td><p>Food-101</p></td>
+<td><p>stimuli/train/058_ice_cream/000000.jpg</p></td>
+<td><p>train:26327</p></td>
+</tr>
+<tr class="row-odd"><td><p>058_ice_cream</p></td>
+<td><p>58</p></td>
+<td><p>ice cream</p></td>
+<td><p>train</p></td>
+<td><p>26602</p></td>
+<td><p>000001.jpg</p></td>
+<td><p>Food-101</p></td>
+<td><p>stimuli/train/058_ice_cream/000001.jpg</p></td>
+<td><p>train:26602</p></td>
+</tr>
+<tr class="row-even"><td><p>076_pizza</p></td>
+<td><p>76</p></td>
+<td><p>pizza</p></td>
+<td><p>train</p></td>
+<td><p>7505</p></td>
+<td><p>000000.jpg</p></td>
+<td><p>Food-101</p></td>
+<td><p>stimuli/train/076_pizza/000000.jpg</p></td>
+<td><p>train:7505</p></td>
+</tr>
+<tr class="row-odd"><td><p>076_pizza</p></td>
+<td><p>76</p></td>
+<td><p>pizza</p></td>
+<td><p>train</p></td>
+<td><p>7570</p></td>
+<td><p>000001.jpg</p></td>
+<td><p>Food-101</p></td>
+<td><p>stimuli/train/076_pizza/000001.jpg</p></td>
+<td><p>train:7570</p></td>
+</tr>
+<tr class="row-even"><td><p>095_sushi</p></td>
+<td><p>95</p></td>
+<td><p>sushi</p></td>
+<td><p>train</p></td>
+<td><p>67540</p></td>
+<td><p>000000.jpg</p></td>
+<td><p>Food-101</p></td>
+<td><p>stimuli/train/095_sushi/000000.jpg</p></td>
+<td><p>train:67540</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">label</span></code> is the category’s index among Food-101’s 101 categories, and
+<code class="docutils literal notranslate"><span class="pre">identifier</span></code> the image’s position in the published <code class="docutils literal notranslate"><span class="pre">train</span></code> split.
+<code class="docutils literal notranslate"><span class="pre">source_ref</span></code> repeats that position with the split’s name. <code class="docutils literal notranslate"><span class="pre">image</span></code>
+numbers the images written to each category folder.</p>
+<p>To read an events file as a <code class="docutils literal notranslate"><span class="pre">pandas</span></code> DataFrame, use <code class="docutils literal notranslate"><span class="pre">load_events</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_events</span>
+
+<span class="n">events</span> <span class="o">=</span> <span class="n">load_events</span><span class="p">(</span><span class="s1">&#39;ds-food101_split-train_cat-3_fpc-5&#39;</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;class_name&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<span class="c1"># class_name</span>
+<span class="c1"># ice cream    5</span>
+<span class="c1"># pizza        5</span>
+<span class="c1"># sushi        5</span>
+<span class="c1"># dtype: int64</span>
+</pre></div>
+</div>
+</section>
+<section id="column-descriptions">
+<h3>Column descriptions<a class="headerlink" href="#column-descriptions" title="Link to this heading"></a></h3>
+<p>The table below lists the columns of the image and video datasets.
+<code class="docutils literal notranslate"><span class="pre">create_events_files</span></code> writes them in this order: the class
+information first, then the split, then the file. Columns a dataset
+adds of its own follow, sorted by name; <code class="docutils literal notranslate"><span class="pre">source_ref</span></code> is one of them.
+Each dataset writes only the columns that apply to it, listed under
+<a class="reference internal" href="#dataset-specific-columns">Dataset-specific columns</a>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 82.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code></p></td>
+<td><p>The folder holding the stimulus under <code class="docutils literal notranslate"><span class="pre">stimuli/</span></code>: the class,
+category or identity it belongs to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
+<td><p>Numeric label of the class.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">synset_id</span></code></p></td>
+<td><p>WordNet synset of the class (ImageNet-1K).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">class_name</span></code></p></td>
+<td><p>Human-readable class name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split</span></code></p></td>
+<td><p>The split the stimulus belongs to; <code class="docutils literal notranslate"><span class="pre">n/a</span></code> in a set cut into no
+splits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">identifier</span></code></p></td>
+<td><p>The item’s identifier in the source: its position in the
+published split, or the identity number.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image</span></code></p></td>
+<td><p>Image filename within <code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">database</span></code></p></td>
+<td><p>Name of the source dataset.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stim_file</span></code></p></td>
+<td><p>Path to the stimulus file, relative to the set’s root.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p>Where the item is in the source, in the form the dataset’s
+<code class="docutils literal notranslate"><span class="pre">source_ref_form</span></code> names (see <a class="reference internal" href="selection.html"><span class="doc">Item selection</span></a>).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dataset-specific-columns">
+<h3>Dataset-specific columns<a class="headerlink" href="#dataset-specific-columns" title="Link to this heading"></a></h3>
+<p>The table lists the columns each dataset writes, in their written
+order, with the values that differ between datasets. The audio
+datasets describe a clip by its file and its audio format, and the two
+index datasets by a YouTube segment.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Dataset</p></th>
+<th class="head"><p>Columns</p></th>
+<th class="head"><p>Values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ImageNet-1K</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">synset_id</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is <code class="docutils literal notranslate"><span class="pre">class_&lt;label&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">class_0000</span></code>),
+<code class="docutils literal notranslate"><span class="pre">label</span></code> the class index (0 to 999), and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> the
+published class name (<code class="docutils literal notranslate"><span class="pre">tench,</span> <span class="pre">Tinca</span> <span class="pre">tinca</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Food-101</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>,
+<code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is <code class="docutils literal notranslate"><span class="pre">&lt;label&gt;_&lt;category&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">076_pizza</span></code>),
+<code class="docutils literal notranslate"><span class="pre">label</span></code> the category index (0 to 100), and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> the
+category with underscores as spaces (<code class="docutils literal notranslate"><span class="pre">ice</span> <span class="pre">cream</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>ecoset</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is ecoset’s directory name (<code class="docutils literal notranslate"><span class="pre">0001_man</span></code>)
+and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> that name without its number (<code class="docutils literal notranslate"><span class="pre">man</span></code>).
+<code class="docutils literal notranslate"><span class="pre">label</span></code> numbers the selected categories from 0, so a category’s
+label depends on the selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p>THINGS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> are the concept;
+<code class="docutils literal notranslate"><span class="pre">split</span></code> is <code class="docutils literal notranslate"><span class="pre">n/a</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>DigiFace-1M72</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>,
+<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is <code class="docutils literal notranslate"><span class="pre">id_&lt;number&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">id_000051</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">label</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier</span></code> are the identity number (<code class="docutils literal notranslate"><span class="pre">51</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>DigiFace-1M5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>,
+<code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier</span></code> are the identity number;
+there is no <code class="docutils literal notranslate"><span class="pre">label</span></code> column.</p></td>
+</tr>
+<tr class="row-even"><td><p>ESC-50</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">channels</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>,
+<code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">fold</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stim_id</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">category</span></code> is the class name (<code class="docutils literal notranslate"><span class="pre">brushing_teeth</span></code>), <code class="docutils literal notranslate"><span class="pre">target</span></code>
+ESC-50’s class index (0 to 49), and <code class="docutils literal notranslate"><span class="pre">fold</span></code> the published fold.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FSD50K</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">channels</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>,
+<code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">labels</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stim_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code> holds every label of the clip, separated by <code class="docutils literal notranslate"><span class="pre">;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">split</span></code> holds the upstream <code class="docutils literal notranslate"><span class="pre">train</span></code>/<code class="docutils literal notranslate"><span class="pre">val</span></code> partition for a
+<code class="docutils literal notranslate"><span class="pre">dev</span></code> clip, and is empty for an <code class="docutils literal notranslate"><span class="pre">eval</span></code> clip.</p></td>
+</tr>
+<tr class="row-even"><td><p>Natural-Sounds-165</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">channels</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>, <code class="docutils literal notranslate"><span class="pre">filename</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_id</span></code>, <code class="docutils literal notranslate"><span class="pre">supercategory</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">supercategory</span></code> is the published category (<code class="docutils literal notranslate"><span class="pre">EngSpeech</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>AudioSet</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">end_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">label_ids</span></code>,
+<code class="docutils literal notranslate"><span class="pre">source_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">start_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">video_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">category</span></code> holds the class names and <code class="docutils literal notranslate"><span class="pre">label_ids</span></code> the
+ontology identifiers, each separated by <code class="docutils literal notranslate"><span class="pre">;</span></code>. <code class="docutils literal notranslate"><span class="pre">video_id</span></code> is
+the YouTube identifier; no audio is written.</p></td>
+</tr>
+<tr class="row-even"><td><p>VGGSound</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">end_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>,
+<code class="docutils literal notranslate"><span class="pre">start_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code>, <code class="docutils literal notranslate"><span class="pre">video_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">category</span></code> is the class name (<code class="docutils literal notranslate"><span class="pre">baby</span> <span class="pre">laughter</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">target</span></code> its index (0 to 309). <code class="docutils literal notranslate"><span class="pre">video_id</span></code> is the YouTube
+identifier; no audio is written.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HMDB51, UCF101</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">clip</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> are the class directory
+of the archive (<code class="docutils literal notranslate"><span class="pre">Basketball</span></code>), <code class="docutils literal notranslate"><span class="pre">label</span></code> numbers the selected
+classes from 0, <code class="docutils literal notranslate"><span class="pre">split</span></code> is <code class="docutils literal notranslate"><span class="pre">all</span></code> and <code class="docutils literal notranslate"><span class="pre">clip</span></code> the clip’s
+filename.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Every gallery example reads the events files it wrote, for
+instance <a class="reference internal" href="../auto_examples/audition/plot_esc50_folds.html#sphx-glr-auto-examples-audition-plot-esc50-folds-py"><span class="std std-ref">ESC-50: cross-validation folds</span></a>
+for ESC-50,
+<a class="reference internal" href="../auto_examples/audition/plot_fsd50k_multilabel.html#sphx-glr-auto-examples-audition-plot-fsd50k-multilabel-py"><span class="std std-ref">FSD50K: multi-label clips</span></a> for
+the multi-label FSD50K and
+<a class="reference internal" href="../auto_examples/audition/plot_vggsound_subset.html#sphx-glr-auto-examples-audition-plot-vggsound-subset-py"><span class="std std-ref">VGGSound: index rows</span></a> for the
+VGGSound index.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="selection.html" class="btn btn-neutral float-left" title="Item selection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="provenance.html" class="btn btn-neutral float-right" title="Subset information" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, VCCN-Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

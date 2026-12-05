@@ -1,0 +1,275 @@
+.. _api_ref:
+
+.. currentmodule:: dnndatasets
+
+API reference
+=============
+
+This page documents the modules, classes and functions of dnndatasets.
+In your own code, import public names from :mod:`dnndatasets.api`.
+
+.. contents:: **List of modules**
+   :local:
+
+.. _ref_base:
+
+:mod:`dnndatasets.base` - Base classes and configuration
+---------------------------------------------------------
+.. automodule:: dnndatasets.base
+   :noindex:
+
+BaseDatasetInfo
+~~~~~~~~~~~~~~~
+
+Base class for dataset metadata, directory naming and BIDS
+utilities. Every dataset downloader inherits from it, through
+``BaseDatasetDownloader``, and adds its own download logic.
+
+It provides:
+
+- **Metadata**: the dataset's ``DatasetInfo``, from the ``info``
+  property.
+- **BIDS-like naming**: the directory name of the configured
+  selection, from ``get_dataset_dir()``.
+- **Split awareness**: the split enters the directory name of a
+  dataset with predefined splits.
+- **Per-dataset retrieval**: each downloader implements its own
+  ``download()``.
+
+.. autoclass:: dnndatasets.base.BaseDatasetInfo
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+DatasetInfo
+~~~~~~~~~~~
+
+Dataclass holding the metadata the package records about a dataset.
+
+.. autoclass:: dnndatasets.base.DatasetInfo
+   :show-inheritance:
+
+SubsetConfig
+~~~~~~~~~~~~
+
+Base configuration for the part of a dataset a set holds, such as the
+first N samples or a list of categories. Each dataset has its own
+subclass.
+
+.. autoclass:: dnndatasets.base.SubsetConfig
+   :show-inheritance:
+
+DownloadConfig
+~~~~~~~~~~~~~~
+
+Settings for a download: the data directory, BIDS-like naming, and
+download behavior.
+
+.. autoclass:: dnndatasets.base.DownloadConfig
+   :show-inheritance:
+
+.. _ref_naming:
+
+:mod:`dnndatasets.naming` - BIDS-like naming utilities
+-------------------------------------------------------
+.. automodule:: dnndatasets.naming
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :noindex:
+
+Naming functions
+~~~~~~~~~~~~~~~~
+
+.. autofunction:: dnndatasets.naming.create_dataset_name
+.. autofunction:: dnndatasets.naming.parse_dataset_name
+.. autofunction:: dnndatasets.naming.validate_dataset_name
+.. autofunction:: dnndatasets.naming.get_dataset_summary
+.. autofunction:: dnndatasets.naming.list_dataset_variants
+
+.. _ref_bids:
+
+:mod:`dnndatasets.bids` - BIDS structure utilities
+---------------------------------------------------
+.. automodule:: dnndatasets.bids
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :noindex:
+
+BIDS functions
+~~~~~~~~~~~~~~
+
+.. autofunction:: dnndatasets.bids.create_bids_structure
+.. autofunction:: dnndatasets.bids.create_dataset_description
+.. autofunction:: dnndatasets.bids.write_dataset_description
+.. autofunction:: dnndatasets.bids.create_events_files
+.. autofunction:: dnndatasets.bids.create_participants_file
+.. autofunction:: dnndatasets.bids.create_readme
+.. autofunction:: dnndatasets.bids.validate_bids_structure
+.. autofunction:: dnndatasets.bids.get_bids_summary
+
+.. _ref_registry:
+
+:mod:`dnndatasets.registry` - Dataset registry system
+------------------------------------------------------
+.. automodule:: dnndatasets.registry
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :noindex:
+
+Functions to register datasets and find them by name. The registry
+starts empty: ``dnndatasets.builtin.register_builtin_datasets()``
+registers the shipped datasets. Looking up a name that is not
+registered raises ``UnknownDatasetError``.
+
+.. autofunction:: dnndatasets.registry.register_dataset
+
+.. autofunction:: dnndatasets.registry.list_available_datasets
+
+.. autofunction:: dnndatasets.registry.create_dataset_downloader
+
+.. autofunction:: dnndatasets.registry.print_available_datasets
+
+.. _ref_downloaders:
+
+
+Dataset downloaders
+-------------------
+
+Each dataset has a module of its own, holding its downloader and its
+subset configuration. ``dnndatasets.vision.api``,
+``dnndatasets.audition.api`` and ``dnndatasets.video.api`` collect the
+public names of each modality, and :mod:`dnndatasets.api` re-exports
+all of them. The page linked for each dataset describes its options.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 46 20
+
+   * - Module
+     - Public names
+     - Page
+   * - ``dnndatasets.vision.imagenet1k``
+     - ``ImageNet1KDownloader``, ``ImageNet1KSubsetConfig``,
+       ``get_imagenet1k_config``, ``get_imagenet1k_wordnet_config``
+     - :doc:`datasets/vision/imagenet1k`
+   * - ``dnndatasets.vision.food101``
+     - ``Food101Downloader``, ``Food101SubsetConfig``,
+       ``get_food101_config``
+     - :doc:`datasets/vision/food101`
+   * - ``dnndatasets.vision.digiface1m72``
+     - ``DigiFace1M72Downloader``, ``DigiFace1M72SubsetConfig``,
+       ``get_digiface1m72_config``
+     - :doc:`datasets/vision/digiface1m72`
+   * - ``dnndatasets.vision.digiface1m5``
+     - ``DigiFace1M5Downloader``, ``DigiFace1M5SubsetConfig``
+     - :doc:`datasets/vision/digiface1m5`
+   * - ``dnndatasets.vision.ecoset``
+     - ``EcosetDownloader``, ``EcosetSubsetConfig``
+     - :doc:`datasets/vision/ecoset`
+   * - ``dnndatasets.vision.things``
+     - ``ThingsDownloader``, ``ThingsSubsetConfig``
+     - :doc:`datasets/vision/things`
+   * - ``dnndatasets.audition.esc50``
+     - ``Esc50Downloader``, ``Esc50SubsetConfig``
+     - :doc:`datasets/audition/esc50`
+   * - ``dnndatasets.audition.fsd50k``
+     - ``Fsd50kDownloader``, ``Fsd50kSubsetConfig``
+     - :doc:`datasets/audition/fsd50k`
+   * - ``dnndatasets.audition.natural_sounds_165``
+     - ``NaturalSounds165Downloader``, ``NaturalSounds165SubsetConfig``
+     - :doc:`datasets/audition/natural_sounds_165`
+   * - ``dnndatasets.audition.audioset``
+     - ``AudioSetDownloader``, ``AudioSetSubsetConfig``
+     - :doc:`datasets/audition/audioset`
+   * - ``dnndatasets.audition.vggsound``
+     - ``VggsoundDownloader``, ``VggsoundSubsetConfig``
+     - :doc:`datasets/audition/vggsound`
+   * - ``dnndatasets.video.hmdb51``
+     - ``Hmdb51Downloader``, ``Hmdb51SubsetConfig``
+     - :doc:`datasets/video`
+   * - ``dnndatasets.video.ucf101``
+     - ``Ucf101Downloader``, ``Ucf101SubsetConfig``
+     - :doc:`datasets/video`
+
+.. _ref_duplicates:
+
+:mod:`dnndatasets.diagnostics.duplicates` - Shared items between sets
+---------------------------------------------------------------------
+.. automodule:: dnndatasets.diagnostics.duplicates
+   :members: find_near_duplicates, identical_items, near_duplicates, perceptual_hashes
+   :noindex:
+
+.. _ref_utils:
+
+:mod:`dnndatasets.utils` - Utility functions
+---------------------------------------------
+.. automodule:: dnndatasets.utils
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :noindex:
+
+Functions for file operations, hashing and archive handling.
+
+.. _ref_cli:
+
+:mod:`dnndatasets.cli` - Command-line interface
+------------------------------------------------
+
+The ``dnndatasets`` command lets you list, describe, download and
+inspect datasets from the shell.
+
+Main commands
+~~~~~~~~~~~~~
+
+- ``dnndatasets list``: list all available datasets.
+- ``dnndatasets info <dataset>``: show a dataset's information.
+- ``dnndatasets download <dataset>``: download a set from a dataset.
+- ``dnndatasets boilerplate <dataset_dir>``: generate the citation
+  boilerplate of a downloaded set.
+- ``dnndatasets inspect <dataset_dir>``: show the structure and
+  contents of a downloaded set.
+- ``dnndatasets ls [<base_dir>]``: list the downloaded sets in a
+  directory (default ``./dnndatasets``).
+
+Command failures
+~~~~~~~~~~~~~~~~
+
+A command that cannot finish prints one line to standard error and
+exits with status 1:
+
+.. code-block:: text
+
+    error: 'burger' is not a category published by Food-101. The published names are returned by get_category_names().
+
+To print the full traceback, for example for a bug report, set
+``DNNDATASETS_TRACEBACK`` to a non-empty value:
+
+.. code-block:: bash
+
+    DNNDATASETS_TRACEBACK=1 dnndatasets download food101 -c burger
+
+Usage examples
+~~~~~~~~~~~~~~
+
+List the available datasets:
+
+.. code-block:: bash
+
+    dnndatasets list
+
+Download 1000 DigiFace-1M72 identities from archive 1 into
+``./datasets``:
+
+.. code-block:: bash
+
+    dnndatasets download digiface1m72 --subsets 1 --n-ids 1000 -o ./datasets
+
+Show the information recorded for a dataset:
+
+.. code-block:: bash
+
+    dnndatasets info digiface1m72
