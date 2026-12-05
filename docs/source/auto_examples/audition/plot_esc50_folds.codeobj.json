@@ -1,0 +1,740 @@
+{
+ "DownloadConfig": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "DownloadConfig"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "DownloadConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "DownloadConfig"
+  }
+ ],
+ "Esc50Downloader": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.audition.esc50",
+   "module_short": "dnndatasets.audition.esc50",
+   "name": "Esc50Downloader"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.audition",
+   "module_short": "dnndatasets.audition",
+   "name": "Esc50Downloader"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "Esc50Downloader"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "BaseDatasetDownloader"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "BaseDatasetDownloader"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "BaseDatasetInfo"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "BaseDatasetInfo"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "abc",
+   "module_short": "abc",
+   "name": "ABC"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "Esc50Downloader"
+  }
+ ],
+ "Esc50SubsetConfig": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.audition.esc50",
+   "module_short": "dnndatasets.audition.esc50",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.audition",
+   "module_short": "dnndatasets.audition",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "SubsetConfig"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "SubsetConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "Esc50SubsetConfig"
+  }
+ ],
+ "Path": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PurePath"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path"
+  }
+ ],
+ "Path.home": [
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path.home"
+  },
+  {
+   "is_class": true,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PurePath.home"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib.Path",
+   "module_short": "pathlib.Path",
+   "name": "home"
+  }
+ ],
+ "category": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  }
+ ],
+ "compare_stimulus_sets": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "compare_stimulus_sets"
+  }
+ ],
+ "comparison": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "config": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "DownloadConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "DownloadConfig"
+  }
+ ],
+ "config.folds": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "DownloadConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "DownloadConfig"
+  }
+ ],
+ "config.to_suffix": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.base",
+   "module_short": "dnndatasets.base",
+   "name": "DownloadConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "DownloadConfig"
+  }
+ ],
+ "count": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "dataset_dir": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PosixPath"
+  }
+ ],
+ "dataset_dir.name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PosixPath.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PurePosixPath.name"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PurePath.name"
+  }
+ ],
+ "default_root": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PosixPath"
+  }
+ ],
+ "dnndatasets.api.Esc50SubsetConfig": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "Esc50SubsetConfig"
+  }
+ ],
+ "dnndatasets.api.compare_stimulus_sets": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "compare_stimulus_sets"
+  },
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "compare_stimulus_sets"
+  }
+ ],
+ "dnndatasets.api.load_events": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "load_events"
+  },
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "load_events"
+  }
+ ],
+ "dnndatasets.api.plot_stimulus_comparison": [
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "plot_stimulus_comparison"
+  },
+  {
+   "is_class": false,
+   "is_explicit": true,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "plot_stimulus_comparison"
+  }
+ ],
+ "events": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "DataFrame"
+  }
+ ],
+ "events.columns": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "Index"
+  }
+ ],
+ "example_root": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PosixPath"
+  }
+ ],
+ "example_root.mkdir": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PosixPath.mkdir"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "Path.mkdir"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PurePosixPath.mkdir"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PurePath.mkdir"
+  }
+ ],
+ "feature": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  }
+ ],
+ "fig": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.figure",
+   "module_short": "matplotlib.figure",
+   "name": "Figure"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib",
+   "module_short": "matplotlib",
+   "name": "Figure"
+  }
+ ],
+ "first": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "float"
+  }
+ ],
+ "fold": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "int"
+  }
+ ],
+ "fold_dirs": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "fold_dirs.items": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "builtin_function_or_method"
+  }
+ ],
+ "load_events": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "load_events"
+  }
+ ],
+ "name": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "str"
+  }
+ ],
+ "os.environ.get": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "os",
+   "module_short": "os",
+   "name": "_Environ.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections.abc",
+   "module_short": "collections.abc",
+   "name": "MutableMapping.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "MutableMapping.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections.abc",
+   "module_short": "collections.abc",
+   "name": "Mapping.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "Mapping.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections.abc",
+   "module_short": "collections.abc",
+   "name": "Collection.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "Collection.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections.abc",
+   "module_short": "collections.abc",
+   "name": "Sized.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "Sized.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections.abc",
+   "module_short": "collections.abc",
+   "name": "Iterable.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "Iterable.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections.abc",
+   "module_short": "collections.abc",
+   "name": "Container.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "collections",
+   "module_short": "collections",
+   "name": "Container.get"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "os.environ",
+   "module_short": "os.environ",
+   "name": "get"
+  }
+ ],
+ "plot_stimulus_comparison": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.api",
+   "module_short": "dnndatasets.api",
+   "name": "plot_stimulus_comparison"
+  }
+ ],
+ "plt.show": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "show"
+  }
+ ],
+ "result": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
+  }
+ ],
+ "run_dir": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pathlib",
+   "module_short": "pathlib",
+   "name": "PosixPath"
+  }
+ ],
+ "second": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "float"
+  }
+ ],
+ "tempfile.mkdtemp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "function"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "tempfile",
+   "module_short": "tempfile",
+   "name": "mkdtemp"
+  }
+ ],
+ "test_config": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.audition.esc50",
+   "module_short": "dnndatasets.audition.esc50",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.audition",
+   "module_short": "dnndatasets.audition",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "Esc50SubsetConfig"
+  }
+ ],
+ "train_config": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.audition.esc50",
+   "module_short": "dnndatasets.audition.esc50",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets.audition",
+   "module_short": "dnndatasets.audition",
+   "name": "Esc50SubsetConfig"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dnndatasets",
+   "module_short": "dnndatasets",
+   "name": "Esc50SubsetConfig"
+  }
+ ]
+}

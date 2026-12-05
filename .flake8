@@ -1,0 +1,11 @@
+[flake8]
+# CI runs flake8 bare from the repository root. These directories are
+# not part of the checkout there; excluding them gives a local bare run
+# the same scope.
+extend-exclude = .venv,docs/build
+
+# E203 conflicts with black's slice formatting: black writes a space
+# before the colon of a slice whose bound is an expression, as in
+# axes_flat[len(panels) :]. Black's documentation lists it as one to
+# disable.
+extend-ignore = E203

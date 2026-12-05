@@ -1,0 +1,66 @@
+name: formatting
+
+# The events/triggers when it should be run
+# Here we set that the workflow should run
+# whenever there was a push or PR to the 
+# main branch
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# We define the jobs that should be run
+# and the respective runner, ie virtual machine
+# Here, the workflow runs on the latest ubuntu
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    # Below we define all steps that should be
+    # run within the workflow        
+    steps:
+
+    # Step 1: Checkout the repository
+    - name: Checkout repo
+      if: github.event_name == 'pull_request'
+      uses: actions/checkout@v4
+      with:
+        # full history: setuptools-scm reads the version
+        fetch-depth: 0
+        ref: ${{ github.event.pull_request.head.sha }}
+    
+    # Step 1b: Fallback checkout for non-pull requests
+    - name: Checkout default repo
+      if: github.event_name != 'pull_request'
+      uses: actions/checkout@v4
+      with:
+        # full history: setuptools-scm reads the version
+        fetch-depth: 0
+
+
+    # Step 2: Set up uv, which also installs the interpreter
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v5
+      with:
+        # The version the container recipes install, so an image and a
+        # CI run resolve alike.
+        version: "0.10.9"
+        python-version: ${{ matrix.python-version }}
+        enable-cache: true
+
+    # Step 3: Install the environment uv.lock describes. uv reads
+    # [tool.uv.sources] and takes torch from the CPU index, and
+    # --locked installs exactly what uv.lock resolves.
+    - name: Install dnndatasets
+      run: uv sync --locked --extra dev
+
+    # Step 4: Run code formatting with flake8
+    - name: Code formatting
+      shell: bash -l {0}  
+      run: |
+        uv run --locked --extra dev flake8

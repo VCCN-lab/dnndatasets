@@ -1,0 +1,14 @@
+[codespell]
+# gool: Luc Van Gool, an author of the Food-101 paper.
+# eletric: VGGSound spells one of its own category names this way, and
+# the vendored list has to match the source for selection to work.
+# brunch: the meal. idae: a taxonomic suffix, as in Canidae.
+ignore-words-list = gool,eletric,brunch,idae
+# SVG path data and the compressed streams of a PDF decode to
+# fragments like "Fo" and "ot", which read as misspellings.
+#
+# *.min.js and *.min.css are vendored, minified third-party
+# bundles; their one-and-two-letter variable names read as
+# misspellings. The adapted init.js and filters.css beside them
+# are ours and stay checked.
+skip = ./.git,./.venv,./uv.lock,./docs/build,./docs/source/auto_examples,./notebooks,*.tsv.gz,*.svg,*.pdf,*.min.js,*.min.css

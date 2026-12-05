@@ -1,0 +1,74 @@
+# Git files. .git is kept: setuptools-scm reads the package version
+# from it when the build's `uv sync` installs the project.
+.gitignore
+
+# Documentation. README.md is the package's long description, which
+# the project metadata reads when uv installs it.
+docs/
+*.md
+!README.md
+*.rst
+
+# Tests
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Examples
+examples/
+
+# Local virtual environment. The image builds its own at /opt/venv.
+.venv/
+
+# Locally constructed stimulus sets, which the downloaders write beside
+# the sources.
+data/
+example_datasets/
+ds-*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# CI/CD
+.github/
+.circleci/
+
+# Container files
+Dockerfile
+Singularity.def
+*.sif
+generate_images.sh
+
+# Dataset cache and temporary files
+dnndatasets/cache/
+dnndatasets/*/stimuli/
+dnndatasets/*/_cache/
+*.log
+.DS_Store
+
+# Build artifacts
+*.o
+*.a
+*.pyc
+
+# LaTeX sources and the notebooks, neither of which the package needs
+# at run time.
+*.tex
+*.bib
+notebooks/

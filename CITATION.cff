@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: dnndatasets
+abstract: >-
+  Dataset downloading for deep learning and neuroscience
+  research. Builds stimulus sets from published sources in a
+  BIDS-inspired layout, recording for every set the source revision it
+  was read at, where each item sits in that source, and the size and
+  SHA-256 of every file written.
+type: software
+authors:
+  - family-names: Herholz
+    given-names: Peer
+    email: herholz.peer@gmail.com
+license: BSD-3-Clause
+repository-code: https://github.com/VCCN-lab/dnndatasets
+url: https://VCCN-lab.github.io/dnndatasets
+keywords:
+  - deep learning
+  - neuroscience
+  - datasets
+  - machine learning
+  - data downloading

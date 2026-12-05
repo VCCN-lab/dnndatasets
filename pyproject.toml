@@ -1,0 +1,182 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dnndatasets"
+description = "Dataset downloading and stimulus set construction for deep learning and neuroscience research, with recorded provenance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "BSD-3-Clause"}
+authors = [
+    {name = "Peer Herholz", email = "herholz.peer@gmail.com"},
+]
+maintainers = [
+    {name = "Peer Herholz", email = "herholz.peer@gmail.com"},
+]
+keywords = [
+    "deep learning",
+    "neuroscience",
+    "datasets",
+    "machine learning",
+    "data downloading",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "datasets>=2.0.0",
+    # Already a requirement of datasets, declared because the package
+    # calls it directly to resolve the revision a download reads.
+    "huggingface-hub",
+    "matplotlib",
+    # The WordNet hierarchy of the ImageNet-1K categories is derived
+    # when a node query needs it.
+    "nltk",
+    "numpy",
+    "pandas",
+    "pillow>=9.0.0",
+    "requests>=2.25.0",
+    "soundfile>=0.12.0",
+    "tqdm>=4.60.0",
+    "urllib3>=2",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+# The two PyTorch loaders in data_loaders, which hand back a
+# torch.utils.data.Dataset and a DataLoader over a constructed set;
+# torchvision provides the transforms a caller passes those loaders.
+torch = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+]
+# Reading video container metadata for stimulus set comparison.
+video = [
+    "av",
+]
+# Perceptual hashing, for finding the same picture in two stimulus
+# sets under different references or encodings.
+duplicates = [
+    "imagehash",
+]
+# Version control for generated stimulus sets. Also needs the
+# git-annex binary, which pip cannot install.
+version-control = [
+    "datalad",
+    # DataLad reads process information through psutil and warns
+    # when it is missing.
+    "psutil",
+]
+tensorflow = [
+    "tensorflow>=2.10.0",
+]
+dev = [
+    # Testing
+    "pytest>=6.0",
+    "pytest-cov",
+    "coverage",
+    # The near-duplicate tests hash images
+    "imagehash",
+    # Code quality and formatting
+    "black",
+    "flake8",
+    "mypy",
+    "pre-commit",
+]
+docs = [
+    # Examples in the gallery compare video stimulus sets
+    "av",
+    # And one places a set under version control
+    "datalad",
+    "psutil",
+    # And one searches two sets for near-duplicate images
+    "imagehash",
+    # Core Sphinx
+    "sphinx>=4.0",
+    "sphinx-rtd-theme>=1.0",
+    "myst-parser",
+    # Extensions
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-tabs",
+    "sphinx-gallery",
+    "numpydoc",
+    "sphinx-argparse",
+    "sphinx-jsonschema",
+]
+
+[project.urls]
+Homepage = "https://github.com/VCCN-lab/dnndatasets"
+Documentation = "https://VCCN-lab.github.io/dnndatasets"
+Repository = "https://github.com/VCCN-lab/dnndatasets.git"
+Issues = "https://github.com/VCCN-lab/dnndatasets/issues"
+
+[project.scripts]
+dnndatasets = "dnndatasets.cli.main:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dnndatasets*"]
+exclude = ["tests*", "docs*", "examples*"]
+
+[tool.setuptools_scm]
+write_to = "dnndatasets/_version.py"
+
+[tool.black]
+line-length = 79
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+tmp_path_retention_count = 1
+tmp_path_retention_policy = "failed"
+markers = [
+    "integration: marks tests as integration tests (require internet, download data)",
+    "slow: marks tests as slow running (deselect with '-m \"not slow\"')",
+    "serial: marks tests to run sequentially, not in parallel",
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+# torch and torchvision resolve from the PyTorch CPU index.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
