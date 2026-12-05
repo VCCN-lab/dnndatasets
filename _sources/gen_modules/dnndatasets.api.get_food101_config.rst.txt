@@ -1,0 +1,6 @@
+﻿get\_food101\_config
+====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: get_food101_config

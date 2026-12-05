@@ -12,7 +12,7 @@ spread a set over several splits, and build balanced and imbalanced
 pools. ImageNet-1K streams from a gated Hugging Face mirror, THINGS
 reads only the images you select from its archive on OSF, and
 DigiFace reads its archives from a shared cache. The ecoset example
-takes you up to the password its license requires.
+stops at the password its license requires.
 
 
 .. raw:: html
@@ -28,7 +28,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads three DigiFace-1M identities at five images each and reads the written set back. Use it as a first look at the dataset before you build the slice your face recognition experiment needs: a number of identities and a number of images per identity.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads five images each of three DigiFace-1M identities and reads the set back.">
 
 .. only:: html
 
@@ -45,7 +45,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds three DigiFace-1M support sets from the same five identities, at one, three and five images per identity. Use it to set up a few-shot face recognition experiment, where you ask how well a model tells identities apart after seeing only a handful of examples per person.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds three DigiFace-1M support sets from the same five identities, with one, three and five images per identity.">
 
 .. only:: html
 
@@ -62,7 +62,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a balanced DigiFace-1M pool and a skewed one, then measures the skew from the events files. Use it when you want to test how a face recognition model copes with uneven identity counts.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a balanced DigiFace-1M pool and a skewed one, and measures the skew from their events files.">
 
 .. only:: html
 
@@ -79,7 +79,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a DigiFace-1M training set and a test set that shares none of its identities. Use it to set up a face verification experiment, where the model sees identities at test time that it never trained on and decides if two images show the same person.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a DigiFace-1M training set and a test set that shares none of its identities.">
 
 .. only:: html
 
@@ -96,7 +96,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example draws four identities from the first DigiFace-1M5 archive and reads the written set back. Use it for identity recognition across a large population, where you want many identities with few images each.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example draws four identities from the first DigiFace-1M5 archive and reads the set back. Use it for identity recognition across a large population, with many identities and few images each.">
 
 .. only:: html
 
@@ -113,7 +113,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads three Food-101 categories at five images each and reads the written set back with the package&#x27;s own readers. Start here if you are new to dnndatasets: the set shows the three things every stimulus set carries.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads five images each of three Food-101 categories and reads the set back. If you are new to dnndatasets, start here.">
 
 .. only:: html
 
@@ -130,7 +130,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads Food-101&#x27;s train and test splits in one call and reads both back with one loader. Use it when your training loop needs both splits in the same layout, so that swapping one for the other changes nothing but the file being read.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads Food-101&#x27;s train and test splits in one call and reads both back with one DNNDatasetLoader.">
 
 .. only:: html
 
@@ -147,7 +147,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a skewed pool of Food-101 categories and a balanced control, then measures the skew from the events files. Use it when you want to test how a classifier copes with uneven class counts.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a skewed pool of Food-101 categories and a balanced control, and measures the skew of each. You can use the pair to test how a classifier copes with uneven class counts.">
 
 .. only:: html
 
@@ -164,7 +164,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a training pool of Western dishes and a test pool of Asian dishes, then checks from the events files that the two share no category. Use it when you want to measure how a food classifier copes with a cuisine it never saw in training.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a training pool of Western dishes and a test pool of Asian dishes, and checks that the two share no category. You can use such a pair to test a food classifier on a cuisine it never saw in training.">
 
 .. only:: html
 
@@ -181,7 +181,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example selects three ImageNet-1K categories by WordNet synset ID, streams three validation images of each from the Hugging Face mirror, and reads the written set back. Use it when you need a handful of specific categories and a few images per category, not the full 150 GB benchmark of 1 000 categories.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example streams three validation images each of three ImageNet-1K categories, chosen by WordNet synset ID, and reads the set back. Use it when you need a few specific categories, not the full 150 GB benchmark of 1,000 categories.">
 
 .. only:: html
 
@@ -198,7 +198,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example streams three ImageNet-1K categories from both the train and the validation split and reads the two events files back with one DNNDatasetLoader. Use it when your training loop needs train for gradient steps and validation for the early-stopping check.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example streams three ImageNet-1K categories from the train and the validation split and reads both events files back with one DNNDatasetLoader. Use it when you train on one split and check early stopping on the other.">
 
 .. only:: html
 
@@ -215,7 +215,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example streams two ImageNet-1K sets with disjoint categories and checks that they share neither a category nor an image. Use it for zero-shot and transfer evaluations, which only mean something when the test categories never appear in training. A model that has seen the test classes can memorize them, and the reported accuracy does not separate that from generalization.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example streams two ImageNet-1K sets with disjoint categories and checks that they share neither a category nor an image. Use it for zero-shot and transfer evaluations, where the test categories must not appear in training.">
 
 .. only:: html
 
@@ -232,7 +232,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example selects ImageNet-1K categories by semantic group, such as fish or tools, streams two groups, and compares their images on basic features. Use it when your experiment needs &quot;all fish&quot; or &quot;every tool&quot; and you do not want to write out every synset ID by hand.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example selects ImageNet-1K categories by semantic group, streams the fish and the tools group, and compares their images on basic features. Use it when your experiment needs &quot;all fish&quot; or &quot;every tool&quot; without a list of synset IDs.">
 
 .. only:: html
 
@@ -249,7 +249,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example shows how a gated dataset declares the credential it needs, how a download without it is refused, and the selection that follows once you have a password. It does not download anything, since a download needs the password.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example shows the credential ecoset needs, the error a download raises without it, and a subset you can download once you have the password. It downloads nothing, since a download needs the password.">
 
 .. only:: html
 
@@ -266,7 +266,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example compares the two THINGS image editions, then downloads four concepts of the CC0 edition and reads the written set back. Use it when you want to probe a model on THINGS images and set the result beside human data.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example compares the two THINGS image editions, then downloads four concepts of the CC0 edition and reads the set back. Use it to probe a model on THINGS images and set the result beside human data.">
 
 .. only:: html
 

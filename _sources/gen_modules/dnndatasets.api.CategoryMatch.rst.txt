@@ -1,0 +1,8 @@
+﻿CategoryMatch
+=============
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: CategoryMatch
+   :members:
+   :show-inheritance:

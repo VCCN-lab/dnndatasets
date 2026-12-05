@@ -22,25 +22,15 @@ Diagnostics: two-dataset comparison
 ===================================
 
 This example compares two small Food-101 sets, savory dishes and
-desserts, on their image properties and class counts. Use it before you
-train or evaluate on two image datasets side by side: a difference in
-resolution, file size, color, sharpness or class balance can matter
-more than either dataset on its own.
+desserts, on their image properties and class counts.
 
-You run the pixel-level and per-class diagnostics on each set, plot
-them side by side, and pass one summary to a quality filter, the same
-step a training pipeline can use to clean its inputs.
+When you train or evaluate on two image datasets side by side, a
+difference in resolution, file size, color, sharpness or class balance
+can matter more than either dataset on its own. You run the
+pixel-level and per-class diagnostics on each set, plot them side by
+side, and pass one summary to a quality filter.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-23
-
-Download two sets
------------------
-Three savory and three dessert categories, five images each, each set
-in a directory of its own. Food-101 is read in bulk by default: the
-split's parquet files are fetched from the Hugging Face mirror and
-cached, and the selected images are read from them.
-
-.. GENERATED FROM PYTHON SOURCE LINES 23-91
+.. GENERATED FROM PYTHON SOURCE LINES 14-38
 
 .. code-block:: Python
 
@@ -60,13 +50,34 @@ cached, and the selected images are read from them.
     from dnndatasets.api import (  # noqa: E402
         DatasetComparison,
         DNNDatasetLoader,
+        DownloadConfig,
         Food101Downloader,
+        Food101SubsetConfig,
         filter_images_by_quality,
         plot_comparison,
         run_diagnostics,
     )
-    from dnndatasets.base import DownloadConfig  # noqa: E402
-    from dnndatasets.vision.food101 import Food101SubsetConfig  # noqa: E402
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 39-45
+
+Two sets
+--------
+Each set holds three Food-101 categories with five images each, in a
+directory of its own. Food-101 is read in bulk by default: the first
+run downloads the split's parquet files from the Hugging Face Hub and
+caches them, and the selected images are read from them.
+
+.. GENERATED FROM PYTHON SOURCE LINES 45-90
+
+.. code-block:: Python
+
 
     # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
     # ~/.cache/dnndatasets otherwise.
@@ -74,7 +85,7 @@ cached, and the selected images are read from them.
     example_root = Path(os.environ.get("DNNDATASETS_EXAMPLE_DIR", default_root))
     example_root.mkdir(parents=True, exist_ok=True)
 
-    # The gallery shows this run directory as ``<data>``.
+    # In the output below, ``<data>`` stands for this directory.
     data_root = Path(
         tempfile.mkdtemp(prefix="diagnostics-", dir=example_root)
     )
@@ -136,23 +147,22 @@ cached, and the selected images are read from them.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-105
+.. GENERATED FROM PYTHON SOURCE LINES 91-103
 
-Diagnose each set
------------------
-:func:`~dnndatasets.run_diagnostics` summarizes one set as a JSON-safe
-dict, ready to log next to a training run. The two sets come from
-different splits, and a loader reads the split it was written with,
-so you pass the split for each set.
+Diagnostics per set
+-------------------
+:func:`~dnndatasets.api.run_diagnostics` summarizes one set as a JSON-safe
+dict that you can log next to a training run. The two sets come from
+different Food-101 splits, so you pass the split of each set.
 
 Each summary holds the number of images and classes, the mean and
 range of the image resolution, the file size in KB, the mean of each
 color channel on the 0 to 255 scale, the sharpness, and the smallest,
 largest and mean number of images per class. Sharpness is the
 variance of the Laplacian of the image, averaged over its color
-channels. Higher values mean sharper images.
+channels; higher values mean sharper images.
 
-.. GENERATED FROM PYTHON SOURCE LINES 105-121
+.. GENERATED FROM PYTHON SOURCE LINES 103-119
 
 .. code-block:: Python
 
@@ -256,16 +266,16 @@ channels. Higher values mean sharper images.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-128
+.. GENERATED FROM PYTHON SOURCE LINES 120-126
 
-Combine the diagnostics
------------------------
-Wrap both :class:`~dnndatasets.DatasetDiagnostics` objects in a
-:class:`~dnndatasets.DatasetComparison` to get the object the
-plotting function expects. :func:`~dnndatasets.compare_datasets`
-returns the same object when every source shares one split.
+Comparison object
+-----------------
+The plotting function takes a :class:`~dnndatasets.api.DatasetComparison`
+that holds both :class:`~dnndatasets.api.DatasetDiagnostics` objects.
+:func:`~dnndatasets.api.compare_datasets` returns the same object when
+every source shares one split.
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-131
+.. GENERATED FROM PYTHON SOURCE LINES 126-129
 
 .. code-block:: Python
 
@@ -279,19 +289,18 @@ returns the same object when every source shares one split.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 132-141
+.. GENERATED FROM PYTHON SOURCE LINES 130-138
 
-Plot the comparison
--------------------
-:func:`~dnndatasets.plot_comparison` draws four panels on a 2×2 grid:
-resolution, file size, per-channel intensity and sharpness. It uses
-the Okabe-Ito colorblind-safe palette and one legend for the whole
-figure. Look for panels where one dataset's boxes sit far above the
-other's, or where the clusters do not overlap. There, the two
-datasets are not interchangeable for your task, and you may want to
-compensate before training.
+Comparison plot
+---------------
+:func:`~dnndatasets.api.plot_comparison` draws four panels on a 2×2 grid:
+resolution, file size, per-channel intensity and sharpness, in the
+Okabe-Ito colorblind-safe palette with one legend for the figure.
+Where one dataset's boxes sit far above the other's, or the clusters
+do not overlap, the two datasets are not interchangeable for your
+task, and you may want to compensate before training.
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-145
+.. GENERATED FROM PYTHON SOURCE LINES 138-142
 
 .. code-block:: Python
 
@@ -311,22 +320,21 @@ compensate before training.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 146-158
+.. GENERATED FROM PYTHON SOURCE LINES 143-154
 
-Filter by image quality
------------------------
-The diagnostics feed straight into filters. Here
-:func:`~dnndatasets.filter_images_by_quality` drops every savory image
-under 96×96 pixels or in the bottom quartile of sharpness, a common
-clean-up step before training an image classifier. The returned
-:class:`~dnndatasets.FilterResult` holds the surviving paths and a
-drop count per reason, ready for a DataLoader. The images stay on
-disk; the result tells you which ones to use.
+Quality filter
+--------------
+:func:`~dnndatasets.api.filter_images_by_quality` takes the diagnostics
+of one set. Here it drops every savory image under 96×96 pixels or in
+the bottom quartile of sharpness. The returned
+:class:`~dnndatasets.api.FilterResult` holds the paths that pass and the
+number of images dropped for each reason. The images stay on disk;
+the result tells you which ones to use.
 
-A sharpness percentile is relative to the set. It drops part of any
-set whose images vary in sharpness.
+A sharpness percentile is relative to the set, so it drops part of
+any set whose images vary in sharpness.
 
-.. GENERATED FROM PYTHON SOURCE LINES 158-168
+.. GENERATED FROM PYTHON SOURCE LINES 154-164
 
 .. code-block:: Python
 
@@ -358,7 +366,7 @@ set whose images vary in sharpness.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.407 seconds)
+   **Total running time of the script:** (0 minutes 5.796 seconds)
 
 
 .. _sphx_glr_download_auto_examples_records_plot_diagnostics_comparison.py:

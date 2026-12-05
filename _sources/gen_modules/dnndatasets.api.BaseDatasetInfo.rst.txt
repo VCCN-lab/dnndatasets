@@ -1,0 +1,8 @@
+﻿BaseDatasetInfo
+===============
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: BaseDatasetInfo
+   :members:
+   :show-inheritance:

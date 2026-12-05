@@ -1,0 +1,8 @@
+﻿BaseDatasetDownloader
+=====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: BaseDatasetDownloader
+   :members:
+   :show-inheritance:

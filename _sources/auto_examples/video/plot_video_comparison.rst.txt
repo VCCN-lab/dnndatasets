@@ -21,31 +21,22 @@
 Video: stimulus set comparison
 ==============================
 
-This example builds two small HMDB51 sets with different actions and
-compares them on basic features read from the video containers. Use it
-to check that two video sets differ in content only, and not in format.
+This example downloads two small HMDB51 sets with different actions
+and compares them on basic features read from the video containers.
+Use it to check that two video sets differ in content, not in format.
 
-Clips of different resolution, frame rate or length are the video
-equivalent of comparing images at two resolutions. Such a difference
-is easy to mistake for an effect of your manipulation.
-:func:`~dnndatasets.compare_stimulus_sets` reports the mean and spread
+A difference in resolution, frame rate or clip length is easy to
+mistake for an effect of your manipulation.
+:func:`~dnndatasets.api.compare_stimulus_sets` reports the mean and spread
 of every feature in each set, and
-:func:`~dnndatasets.plot_stimulus_comparison` draws their
-distributions.
+:func:`~dnndatasets.api.plot_stimulus_comparison` draws their
+distributions. Only the selected clips of the 2.1 GB HMDB51 archive
+are downloaded.
 
-Both sets are downloaded. HMDB51's publisher distributes it as RAR
-archives. The Hugging Face mirror read here holds it as a single zip of
-AVI clips in one directory per class, read by byte range, so only the
-selected clips of the 2.1 GB archive are transferred.
-
-.. GENERATED FROM PYTHON SOURCE LINES 24-26
-
-Imports
--------
-
-.. GENERATED FROM PYTHON SOURCE LINES 26-36
+.. GENERATED FROM PYTHON SOURCE LINES 17-32
 
 .. code-block:: Python
+
 
     import os
     import tempfile
@@ -53,9 +44,13 @@ Imports
 
     import matplotlib.pyplot as plt
 
-    from dnndatasets.api import compare_stimulus_sets, plot_stimulus_comparison
-    from dnndatasets.base import DownloadConfig
-    from dnndatasets.video.hmdb51 import Hmdb51Downloader, Hmdb51SubsetConfig
+    from dnndatasets.api import (
+        DownloadConfig,
+        Hmdb51Downloader,
+        Hmdb51SubsetConfig,
+        compare_stimulus_sets,
+        plot_stimulus_comparison,
+    )
 
 
 
@@ -64,16 +59,15 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-43
+.. GENERATED FROM PYTHON SOURCE LINES 33-38
 
-Build two sets
---------------
-Two actions each, two clips per action. The seed fixes which clips,
-so the comparison is the same on every rebuild. Set A holds gestures
-made in place and set B holds riding, so the two differ in content as
-a manipulation would.
+Two sets
+--------
+Each set holds two actions with two clips each, and ``random_seed``
+fixes which clips you get. Set A holds gestures made in place and set
+B holds riding.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-67
+.. GENERATED FROM PYTHON SOURCE LINES 38-62
 
 .. code-block:: Python
 
@@ -117,11 +111,11 @@ a manipulation would.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-77
+.. GENERATED FROM PYTHON SOURCE LINES 63-72
 
-Compare the sets
-----------------
-The comparison reads each set's events files and takes its features
+Comparison
+----------
+The comparison reads each set's events files and takes the features
 from the container metadata, without decoding any frames.
 
 .. note::
@@ -129,7 +123,7 @@ from the container metadata, without decoding any frames.
    Reading video features needs the ``video`` extra, which installs
    PyAV.
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-83
+.. GENERATED FROM PYTHON SOURCE LINES 72-78
 
 .. code-block:: Python
 
@@ -154,15 +148,16 @@ from the container metadata, without decoding any frames.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-89
+.. GENERATED FROM PYTHON SOURCE LINES 79-85
 
 Feature differences
 -------------------
-Each feature's mean in both sets, and the difference of the means.
-HMDB51 clips are height-normalized but not width-normalized, so width
-and duration vary between any two selections while height does not.
+The table lists each feature's mean in both sets and the difference
+of the means. HMDB51 clips are height-normalized but not
+width-normalized, so width and duration vary between any two
+selections while height does not.
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-101
+.. GENERATED FROM PYTHON SOURCE LINES 85-97
 
 .. code-block:: Python
 
@@ -199,15 +194,14 @@ and duration vary between any two selections while height does not.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-107
+.. GENERATED FROM PYTHON SOURCE LINES 98-102
 
 Spread
 ------
-A difference of means says little without its spread. The table lists
-each feature's standard deviation within each set, followed by the
-range of the clip durations.
+This table lists each feature's standard deviation within each set,
+followed by the range of the clip durations.
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-123
+.. GENERATED FROM PYTHON SOURCE LINES 102-118
 
 .. code-block:: Python
 
@@ -250,16 +244,16 @@ range of the clip durations.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 124-130
+.. GENERATED FROM PYTHON SOURCE LINES 119-125
 
-Plot the distributions
-----------------------
-:func:`~dnndatasets.plot_stimulus_comparison` draws every feature as a
+Distributions
+-------------
+:func:`~dnndatasets.api.plot_stimulus_comparison` draws every feature as a
 raincloud per set: a half violin for the distribution, a box for its
 quartiles, and one point per clip. With two clips per action the
-clouds are thin, but the points show each clip.
+violins are narrow, and the points show each clip.
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-133
+.. GENERATED FROM PYTHON SOURCE LINES 125-128
 
 .. code-block:: Python
 
@@ -281,7 +275,7 @@ clouds are thin, but the points show each clip.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.483 seconds)
+   **Total running time of the script:** (0 minutes 11.062 seconds)
 
 
 .. _sphx_glr_download_auto_examples_video_plot_video_comparison.py:

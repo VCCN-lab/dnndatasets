@@ -1,0 +1,6 @@
+﻿subset\_config\_class
+=====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: subset_config_class

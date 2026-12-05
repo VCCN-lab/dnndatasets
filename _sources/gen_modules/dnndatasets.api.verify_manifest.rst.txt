@@ -1,0 +1,6 @@
+﻿verify\_manifest
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: verify_manifest

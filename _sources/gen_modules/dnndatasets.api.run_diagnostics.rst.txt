@@ -1,0 +1,6 @@
+﻿run\_diagnostics
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: run_diagnostics

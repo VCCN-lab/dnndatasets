@@ -3,33 +3,31 @@ Food-101: held-out cuisines
 ===========================
 
 This example builds a training pool of Western dishes and a test pool
-of Asian dishes, then checks from the events files that the two share
-no category. Use it when you want to measure how a food classifier
-copes with a cuisine it never saw in training.
+of Asian dishes, and checks that the two share no category. You can use
+such a pair to test a food classifier on a cuisine it never saw in
+training.
 
-A classifier trained only on Western dishes can mistake sushi for ice
-cream once deployed in Tokyo. To measure that domain gap, the train and
-test pools need to come from different cuisines. The category lists in
-the code are your request; the events files, read with
-:func:`~dnndatasets.load_events`, list the contents of the sets.
+You list the categories of each pool in its own subset configuration.
+:func:`~dnndatasets.api.load_events` reads back the categories each pool
+holds.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.food101 import Food101Downloader, Food101SubsetConfig
+from dnndatasets.api import (
+    DownloadConfig,
+    Food101Downloader,
+    Food101SubsetConfig,
+    load_events,
+)
 
 # %%
-# Divide the categories
-# ---------------------
-# Western dishes to train on, Asian dishes to test on. The overlap
-# printed here is the overlap of the request.
+# Categories
+# ----------
+# List the Western dishes to train on and the Asian dishes to test on.
+# The overlap printed here is between the two lists you request.
 
 train_categories = ["pizza", "hamburger", "french_fries"]
 test_categories = ["sushi", "ramen"]
@@ -39,10 +37,13 @@ print("Test categories (Asian):", test_categories)
 print(f"Overlap: {set(train_categories) & set(test_categories)}")
 
 # %%
-# Download the training pool
-# --------------------------
-# Three images per category from Food-101's ``train`` split, in a
-# directory of its own.
+# Training pool
+# -------------
+# The training pool takes three images per category from Food-101's
+# ``train`` split, in a directory of its own.
+#
+# A download stops if its directory already holds a dataset, so each
+# run of this example writes to a new directory.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -66,8 +67,8 @@ train_result = Food101Downloader(config=train_config).download()
 train_dir = Path(train_result["dataset_dir"])
 
 # %%
-# Download the held-out pool
-# --------------------------
+# Held-out pool
+# -------------
 # The held-out pool comes from ``test``, the split Food-101 publishes
 # for evaluation.
 
@@ -87,10 +88,10 @@ test_result = Food101Downloader(config=test_config).download()
 test_dir = Path(test_result["dataset_dir"])
 
 # %%
-# Written pools
-# -------------
-# Each pool's events file lists its images by class. Every category
-# holds the three images you asked for.
+# Images per category
+# -------------------
+# The events file of each pool lists its images by class, three per
+# category.
 
 events = {
     "Train": load_events(train_dir, split="train"),
@@ -105,11 +106,11 @@ for name, table in events.items():
         print(f"  {category}: {count}")
 
 # %%
-# Class overlap in the events files
-# ---------------------------------
-# The class names read back from both events files confirm the
-# division. An empty set of shared classes means the evaluation covers
-# only categories the model never trained on.
+# Shared classes
+# --------------
+# Compare the class names in the two events files. An empty list of
+# shared classes means the test pool holds only categories the
+# training pool lacks.
 
 train_names = set(events["Train"]["class_name"])
 test_names = set(events["Test"]["class_name"])

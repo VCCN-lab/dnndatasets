@@ -1,0 +1,6 @@
+﻿dnndatasets.access.DatasetAccessError
+=====================================
+
+.. currentmodule:: dnndatasets.access
+
+.. autoexception:: DatasetAccessError

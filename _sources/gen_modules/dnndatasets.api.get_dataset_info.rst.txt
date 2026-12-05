@@ -1,0 +1,6 @@
+﻿get\_dataset\_info
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: get_dataset_info

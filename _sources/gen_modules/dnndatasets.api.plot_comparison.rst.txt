@@ -1,0 +1,6 @@
+﻿plot\_comparison
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: plot_comparison

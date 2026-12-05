@@ -1,0 +1,6 @@
+﻿identical\_items
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: identical_items

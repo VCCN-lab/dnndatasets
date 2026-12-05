@@ -2,50 +2,41 @@
 DigiFace-1M: balanced and imbalanced identity pools
 ===================================================
 
-This example builds a balanced DigiFace-1M pool and a skewed one, then
-measures the skew from the events files. Use it when you want to test
-how a face recognition model copes with uneven identity counts.
+This example builds a balanced DigiFace-1M pool and a skewed one, and
+measures the skew from their events files.
 
-Real face recognition data is rarely balanced: some identities carry
-hundreds of photos, others only a handful. A direct test is to train
-on a skewed pool from the start. ``files_per_category`` sets one count
-for every identity in a download, so the skewed pool is assembled from
-two downloads with different counts.
-
-The events files, read with :func:`~dnndatasets.load_events`, give the
-images per identity. The ratio of the largest identity to the
-smallest, printed last, is 1.0 for the balanced pool and 2.5 for the
-skewed one.
+Real face recognition data is rarely balanced: some identities have
+hundreds of photos, others only a handful. ``files_per_category`` sets
+one count for every identity in a download, so you assemble the skewed
+pool from two downloads with different counts.
+:func:`~dnndatasets.api.load_events` reads the images per identity back.
 
 .. note::
 
-   The archive holding the identities is fetched whole, about 2.9 GB
-   for subset 1. Every DigiFace example reads it from one shared cache
-   directory, so it is fetched once.
+   A download fetches the whole archive that holds your identities,
+   about 2.9 GB for subset 1. Every DigiFace example reads it from one
+   shared cache directory, so it is fetched once.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
 import pandas as pd
 
-from dnndatasets.api import load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.digiface1m72 import (
+from dnndatasets.api import (
     DigiFace1M72Downloader,
     DigiFace1M72SubsetConfig,
+    DownloadConfig,
     get_digiface1m72_config,
+    load_events,
 )
 
 # %%
-# Download location
-# -----------------
-# Every pool comes from the first archive and goes to a directory of
-# its own, with the archive read from the shared cache.
+# Run directory
+# -------------
+# Every download draws from the first archive, read from the shared
+# cache, and writes to a directory of its own.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -58,10 +49,10 @@ run_dir = Path(
 )
 
 # %%
-# Download the balanced pool
-# --------------------------
-# Three identities, five images each. Every class carries the same
-# weight when a loss is averaged over the batch.
+# Balanced pool
+# -------------
+# Three identities with five images each. Every identity carries the
+# same weight when a loss is averaged over the batch.
 
 balanced_config = DownloadConfig(
     data_dir=run_dir / "balanced",
@@ -79,13 +70,13 @@ balanced_result = DigiFace1M72Downloader(config=balanced_config).download()
 balanced_dir = Path(balanced_result["dataset_dir"])
 
 # %%
-# Download the imbalanced pool
-# ----------------------------
-# Two identities with five images, then two further identities with two
-# images. Different seeds do not guarantee different identities, so the
-# second part is built with ``get_digiface1m72_config`` and
-# ``exclude_existing_dataset`` pointing at the first. That leaves the
-# first part's identities out.
+# Imbalanced pool
+# ---------------
+# Two identities with five images, then two more with two images.
+# Different seeds do not guarantee different identities, so you build
+# the second part with ``get_digiface1m72_config`` and point
+# ``exclude_existing_dataset`` at the first. The second part then
+# leaves out the first part's identities.
 
 majority_config = DownloadConfig(
     data_dir=run_dir / "majority",
@@ -114,9 +105,9 @@ minority_dir = Path(minority_result["dataset_dir"])
 # Images per identity
 # -------------------
 # The counts come from the events files. The ratio of the largest
-# identity to the smallest is the skew a trainer sees. The imbalanced
-# pool holds four identities, none of them in both parts, as the
-# exclusion above guarantees.
+# identity to the smallest is the skew a trainer sees: 1.0 for the
+# balanced pool and 2.5 for the imbalanced one, whose four identities
+# appear in only one part each.
 
 pools = {
     "Balanced": load_events(balanced_dir),

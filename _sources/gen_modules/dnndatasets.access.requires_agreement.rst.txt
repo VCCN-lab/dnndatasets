@@ -1,0 +1,6 @@
+﻿requires\_agreement
+===================
+
+.. currentmodule:: dnndatasets.access
+
+.. autofunction:: requires_agreement

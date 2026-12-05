@@ -1,0 +1,8 @@
+﻿ImageNet1KSubsetConfig
+======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: ImageNet1KSubsetConfig
+   :members:
+   :show-inheritance:

@@ -1,0 +1,8 @@
+﻿DatasetDiagnostics
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DatasetDiagnostics
+   :members:
+   :show-inheritance:

@@ -1,0 +1,8 @@
+﻿Esc50Downloader
+===============
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Esc50Downloader
+   :members:
+   :show-inheritance:

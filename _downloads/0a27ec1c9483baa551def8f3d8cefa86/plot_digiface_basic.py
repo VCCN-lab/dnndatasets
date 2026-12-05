@@ -2,52 +2,42 @@
 DigiFace-1M: identity subset
 ============================
 
-This example downloads three DigiFace-1M identities at five images
-each and reads the written set back. Use it as a first look at the
-dataset before you build the slice your face recognition experiment
-needs: a number of identities and a number of images per identity.
+This example downloads five images each of three DigiFace-1M identities
+and reads the set back.
 
-DigiFace-1M72 holds 720 000 synthetic face images across 10 000
-identities, about 15 GB published as five zip archives of about
-2.9 GB and 2 000 identities each.
-
-You specify the slice with :class:`~dnndatasets.DigiFace1M72SubsetConfig`
-and :class:`~dnndatasets.DownloadConfig`, and read the set back with
-:func:`~dnndatasets.dataset_tree` and :func:`~dnndatasets.load_events`.
-The output names the archive the selection needs before anything is
-fetched, the set's layout, and one events row per image with the
-identity it shows.
+DigiFace-1M72 has 720,000 synthetic face images of 10,000 identities,
+about 15 GB published as five zip archives of about 2.9 GB and 2,000
+identities each. You choose identities and the number of images per
+identity with :class:`~dnndatasets.api.DigiFace1M72SubsetConfig`, and hand
+it to the downloader in a :class:`~dnndatasets.api.DownloadConfig`.
 
 .. note::
 
-   The archive holding the selected identities is fetched whole, about
-   2.9 GB for subset 1, however few identities you ask for. Every
+   A download fetches the whole archive that holds your identities,
+   about 2.9 GB for subset 1, however few identities you ask for. Every
    DigiFace example reads it from one shared cache directory, so it is
    fetched once.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import dataset_tree, load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.digiface1m72 import (
+from dnndatasets.api import (
     DigiFace1M72Downloader,
     DigiFace1M72SubsetConfig,
+    DownloadConfig,
+    dataset_tree,
+    load_events,
 )
 
 # %%
-# Specify the slice
-# -----------------
-# Three identities at five images each are enough to inspect the
-# directory layout and the events file. ``digiface72_subsets=[1]``
-# keeps the identities inside the first archive, and the seed returns
-# the same three identities on every run. ``get_download_urls`` names
-# the archives the selection needs, the files a download will fetch.
+# Subset
+# ------
+# Name the archive, the number of identities and the images per
+# identity. ``digiface72_subsets=[1]`` draws the identities from the
+# first archive, and ``random_seed`` fixes which three you get.
+# ``get_download_urls`` lists the archives the download will fetch.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -81,8 +71,8 @@ print(f"Archives needed: {archives}")
 # %%
 # Download
 # --------
-# The first run fetches the archive into the shared cache, and later
-# runs read it from there. The directory name records the archive
+# The first run fetches the archive into the shared cache; later runs
+# read it from there. The directory name records the archive
 # (``subset-1``), the number of identities (``ids-3``) and the images
 # per identity (``fpc-5``).
 
@@ -94,20 +84,21 @@ print(f"Identities: {result['num_identities']}")
 print(f"Images per identity: {result['files_per_identity']}")
 
 # %%
-# Written set
-# -----------
-# Images are written under ``stimuli/id_<number>/``, one folder per
-# identity, named after the identity's number in the archive.
+# Set layout
+# ----------
+# :func:`~dnndatasets.api.dataset_tree` prints the set's layout. The images
+# sit under ``stimuli/id_<number>/``, one folder per identity, named
+# after the identity's number in the archive.
 
 print(dataset_tree(dataset_dir))
 
 # %%
 # Events file
 # -----------
-# A set built without splits lists its images in ``events.tsv``, one
-# row per image, with the identity it shows and its place in the
-# archive. :func:`~dnndatasets.load_events` reads it as the split
-# ``all``, and ``split`` reads ``n/a``, since nothing was cut.
+# A set without splits lists its images in ``events.tsv``, and
+# :func:`~dnndatasets.api.load_events` reads it as the split ``all``. Each
+# row describes one image: the identity it shows and its place in the
+# archive. The ``split`` column reads ``n/a``, since nothing was cut.
 
 events = load_events(dataset_dir)
 
@@ -116,10 +107,10 @@ print(f"Rows: {len(events)}")
 print(f"First source_ref: {events['source_ref'].iloc[0]}")
 
 # %%
-# Per-identity counts
+# Images per identity
 # -------------------
-# ``files_per_category`` is the number of images taken from each
-# identity, so the slice is balanced: five of each identity's 72.
+# ``files_per_category`` applies to every identity, so each one holds
+# five of its 72 images.
 
 for identity, count in (
     events["identity_folder"].value_counts().sort_index().items()

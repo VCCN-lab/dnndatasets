@@ -1,0 +1,8 @@
+﻿DownloadConfig
+==============
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DownloadConfig
+   :members:
+   :show-inheritance:

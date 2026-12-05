@@ -3,33 +3,28 @@ Food-101: imbalanced and balanced category pools
 ================================================
 
 This example builds a skewed pool of Food-101 categories and a balanced
-control, then measures the skew from the events files. Use it when you
-want to test how a classifier copes with uneven class counts.
+control, and measures the skew of each. You can use the pair to test
+how a classifier copes with uneven class counts.
 
 Food-101 itself is balanced: every category holds 750 training and
-250 test images. Food photographed in the wild is not, since some
-dishes are photographed far more often than others. A classifier
-trained on such a skew falls back on the majority class whenever it is
-uncertain. Training on a skewed pool and comparing it with a balanced
-control shows this early.
-
-The last section prints the imbalance ratio of each pool, read from its
-events files with :func:`~dnndatasets.load_events`. A balanced pool
-sits at 1.0, and the ratio grows the more one category dominates.
+250 test images. You read each pool with
+:func:`~dnndatasets.api.load_events` and compare their imbalance ratios. A
+balanced pool sits at 1.0, and the ratio grows the more one category
+dominates.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
 import pandas as pd
 
-from dnndatasets.api import load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.food101 import Food101Downloader, Food101SubsetConfig
+from dnndatasets.api import (
+    DownloadConfig,
+    Food101Downloader,
+    Food101SubsetConfig,
+    load_events,
+)
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -38,13 +33,12 @@ example_root = Path(os.environ.get("DNNDATASETS_EXAMPLE_DIR", default_root))
 example_root.mkdir(parents=True, exist_ok=True)
 
 # %%
-# Build the skewed pool
-# ---------------------
+# Skewed pool
+# -----------
 # ``files_per_category`` sets one count for every category in a
-# download, so the skewed pool takes two downloads: pizza and sushi at
-# five images each, hamburger at two. Both come from the training
-# split, each in a directory of its own. The counts are small; this
-# example measures the ratio between them.
+# download. For uneven counts, download the categories in two groups:
+# pizza and sushi at five images each, hamburger at two. Both downloads
+# read the training split, each into a directory of its own.
 
 majority_config = DownloadConfig(
     data_dir=Path(
@@ -83,9 +77,9 @@ skewed = pd.concat(
 )
 
 # %%
-# Build the balanced control
-# --------------------------
-# The same three categories, five images each.
+# Balanced control
+# ----------------
+# The control holds the same three categories at five images each.
 
 balanced_config = DownloadConfig(
     data_dir=Path(
@@ -103,8 +97,8 @@ balanced_result = Food101Downloader(config=balanced_config).download()
 balanced = load_events(balanced_result["dataset_dir"], split="train")
 
 # %%
-# Measure the skew
-# ----------------
+# Imbalance ratio
+# ---------------
 # The imbalance ratio is the largest category count divided by the
 # smallest. The skewed pool sits at 2.5: five images of each majority
 # category for every two of the minority one.

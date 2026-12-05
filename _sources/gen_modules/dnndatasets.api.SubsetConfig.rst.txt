@@ -1,0 +1,8 @@
+﻿SubsetConfig
+============
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: SubsetConfig
+   :members:
+   :show-inheritance:

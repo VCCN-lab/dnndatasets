@@ -1,0 +1,8 @@
+﻿Food101Downloader
+=================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Food101Downloader
+   :members:
+   :show-inheritance:

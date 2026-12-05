@@ -3,43 +3,38 @@ DigiFace-1M: 1-, 3- and 5-shot support sets
 ===========================================
 
 This example builds three DigiFace-1M support sets from the same five
-identities, at one, three and five images per identity. Use it to set
-up a few-shot face recognition experiment, where you ask how well a
-model tells identities apart after seeing only a handful of examples
-per person.
+identities, with one, three and five images per identity.
 
-The events files, read with :func:`~dnndatasets.load_events`, confirm
-that the three sets hold the same identities and that each smaller
-support set is contained in the larger ones. The shot count is the
-only thing that changes between them.
+A few-shot face recognition experiment asks how well a model tells
+identities apart after seeing only a handful of images per person. You
+change ``files_per_category`` between the sets and keep everything
+else fixed, then read each set back with
+:func:`~dnndatasets.api.load_events`.
 
 .. note::
 
-   The archive holding the identities is fetched whole, about 2.9 GB
-   for subset 1. Every DigiFace example reads it from one shared cache
-   directory, so it is fetched once.
+   A download fetches the whole archive that holds your identities,
+   about 2.9 GB for subset 1. Every DigiFace example reads it from one
+   shared cache directory, so it is fetched once.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.digiface1m72 import (
+from dnndatasets.api import (
     DigiFace1M72Downloader,
     DigiFace1M72SubsetConfig,
+    DownloadConfig,
+    load_events,
 )
 
 # %%
-# Download the support sets
-# -------------------------
-# Five identities from the first archive, with the same seed for every
-# shot count. Only ``files_per_category`` changes. Each set goes to a
-# directory of its own.
+# Support sets
+# ------------
+# Draw five identities from the first archive with the same seed for
+# every shot count, and change only ``files_per_category``. Each set
+# goes to a directory of its own.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -71,8 +66,7 @@ for shots in (1, 3, 5):
 # %%
 # Images per identity
 # -------------------
-# Every identity contributes as many images as the shot count, so each
-# set is balanced across its identities.
+# Each identity holds as many images as the shot count.
 
 for shots, events in support_sets.items():
     per_identity = events["identity_folder"].value_counts()
@@ -83,11 +77,10 @@ for shots, events in support_sets.items():
     )
 
 # %%
-# Shared identity pool
-# --------------------
-# The identities read back from the events files are the same five in
-# all three sets. The images are taken in archive order, so each
-# smaller support set is contained in the larger ones.
+# Shared identities
+# -----------------
+# All three sets hold the same five identities. Images are taken in
+# archive order, so each smaller set is contained in the larger ones.
 
 identities = {
     shots: set(events["identity_folder"])

@@ -1,0 +1,8 @@
+﻿VggsoundDownloader
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: VggsoundDownloader
+   :members:
+   :show-inheritance:

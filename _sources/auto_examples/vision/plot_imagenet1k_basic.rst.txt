@@ -21,16 +21,14 @@
 ImageNet-1K: categories by WordNet ID
 =====================================
 
-This example selects three ImageNet-1K categories by WordNet synset
-ID, streams three validation images of each from the Hugging Face
-mirror, and reads the written set back. Use it when you need a handful
-of specific categories and a few images per category, not the full
-150 GB benchmark of 1 000 categories.
+This example streams three validation images each of three
+ImageNet-1K categories, chosen by WordNet synset ID, and reads the set
+back. Use it when you need a few specific categories, not the full
+150 GB benchmark of 1,000 categories.
 
-Everything printed below comes from the set itself, read with
-:func:`~dnndatasets.load_events`. The output names the set's
-directory, the columns every ImageNet-1K events file carries, and the
-number of images per category.
+You name the categories by synset ID in ``categories``, and
+:func:`~dnndatasets.api.load_events` reads the events file of the written
+set.
 
 .. note::
 
@@ -38,24 +36,21 @@ number of images per category.
    https://huggingface.co/datasets/ILSVRC/imagenet-1k and make a token
    available, for example as the ``HF_TOKEN`` environment variable.
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-26
-
-Imports
--------
-
-.. GENERATED FROM PYTHON SOURCE LINES 26-37
+.. GENERATED FROM PYTHON SOURCE LINES 20-33
 
 .. code-block:: Python
+
 
     import os
     import tempfile
     from pathlib import Path
 
-    from dnndatasets.api import load_dataset_info, load_events
-    from dnndatasets.base import DownloadConfig
-    from dnndatasets.vision.imagenet1k import (
+    from dnndatasets.api import (
+        DownloadConfig,
         ImageNet1KDownloader,
         ImageNet1KSubsetConfig,
+        load_dataset_info,
+        load_events,
     )
 
 
@@ -65,18 +60,18 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-46
+.. GENERATED FROM PYTHON SOURCE LINES 34-42
 
-Specify the slice
------------------
-Three WordNet synsets (a fish, a dog breed, a piece of equipment) and
-three images each from the validation split. With ``streaming=True``
-the split is read row by row, and reading stops once every category
-holds its three images. Only part of the 50 000 validation images is
-transferred. A stream keeps the images in the order the source lists
-them, so the seed does not choose them.
+Subset
+------
+Name three WordNet synsets (a fish, a dog breed and a piece of
+equipment) and three images each from the validation split. With
+``streaming=True`` the split is read row by row, and reading stops
+once every category holds its three images. Only part of the 50,000
+validation images is transferred. A stream keeps the images in the
+order the source lists them, and the seed does not choose them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-73
+.. GENERATED FROM PYTHON SOURCE LINES 42-69
 
 .. code-block:: Python
 
@@ -114,14 +109,14 @@ them, so the seed does not choose them.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-78
+.. GENERATED FROM PYTHON SOURCE LINES 70-74
 
 Download
 --------
-The directory name records the split, the number of categories, the
-files per category and the streamed read, as ``_stream`` at its end.
+The directory name records the split, the number of categories and
+the images per category, and ends in ``_stream`` for a streamed read.
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-89
+.. GENERATED FROM PYTHON SOURCE LINES 74-85
 
 .. code-block:: Python
 
@@ -151,17 +146,17 @@ files per category and the streamed read, as ``_stream`` at its end.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-97
+.. GENERATED FROM PYTHON SOURCE LINES 86-93
 
-Written set
+Events file
 -----------
-One events file per split lists every image with its synset, its
+The events file of each split lists every image with its synset, its
 published class name and its place in the source: ``source_ref``
 reads ``validation:<position>``. The source is a git repository on
-the Hugging Face Hub. The set's record names the commit the download
-read, so you can trace a position back at that commit.
+the Hugging Face Hub, and the set records the commit the download
+read. You can trace a position back at that commit.
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-107
+.. GENERATED FROM PYTHON SOURCE LINES 93-103
 
 .. code-block:: Python
 
@@ -191,15 +186,15 @@ read, so you can trace a position back at that commit.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-113
+.. GENERATED FROM PYTHON SOURCE LINES 104-109
 
-Per-category counts
+Images per category
 -------------------
-``files_per_category`` is the number of images taken from each
-category, so the slice is balanced. ``class_name`` is the class name
-ImageNet publishes, synonyms included.
+``files_per_category`` applies to every category, so each one holds
+three images. ``class_name`` is the class name ImageNet publishes,
+synonyms included.
 
-.. GENERATED FROM PYTHON SOURCE LINES 113-117
+.. GENERATED FROM PYTHON SOURCE LINES 109-113
 
 .. code-block:: Python
 
@@ -225,7 +220,7 @@ ImageNet publishes, synonyms included.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.858 seconds)
+   **Total running time of the script:** (0 minutes 12.058 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_imagenet1k_basic.py:

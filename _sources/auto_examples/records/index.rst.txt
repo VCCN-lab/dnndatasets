@@ -6,9 +6,9 @@ Records and comparison
 ----------------------
 
 Every set keeps a record of how it was built. These examples show you
-how to read that record, how to place a set under version control with
-DataLad, and how to compare two sets on basic stimulus features before
-you trust a difference between them.
+how to read that record, place a set under version control with
+DataLad, and compare two sets on basic stimulus features before you
+trust a difference between them.
 
 
 .. raw:: html
@@ -24,7 +24,7 @@ you trust a difference between them.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example compares two small Food-101 sets, savory dishes and desserts, on their image properties and class counts. Use it before you train or evaluate on two image datasets side by side: a difference in resolution, file size, color, sharpness or class balance can matter more than either dataset on its own.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example compares two small Food-101 sets, savory dishes and desserts, on their image properties and class counts.">
 
 .. only:: html
 
@@ -41,7 +41,7 @@ you trust a difference between them.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a small Food-101 set, reads the record it keeps about its own construction, and places it under DataLad version control. Use it when you need to rebuild a set later or show how it was made.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a small Food-101 set, reads the record it keeps of its own construction, and places it under DataLad version control.">
 
 .. only:: html
 

@@ -1,0 +1,8 @@
+﻿AudioSetSubsetConfig
+====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: AudioSetSubsetConfig
+   :members:
+   :show-inheritance:

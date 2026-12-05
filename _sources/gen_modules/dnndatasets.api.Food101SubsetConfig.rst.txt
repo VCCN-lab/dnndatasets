@@ -1,0 +1,8 @@
+﻿Food101SubsetConfig
+===================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Food101SubsetConfig
+   :members:
+   :show-inheritance:

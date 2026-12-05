@@ -1,0 +1,6 @@
+﻿save\_citation\_boilerplate\_on\_download
+=========================================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: save_citation_boilerplate_on_download

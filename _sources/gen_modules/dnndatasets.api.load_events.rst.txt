@@ -1,0 +1,6 @@
+﻿load\_events
+============
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: load_events

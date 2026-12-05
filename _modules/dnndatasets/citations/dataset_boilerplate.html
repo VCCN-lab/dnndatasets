@@ -1,0 +1,1574 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dnndatasets.citations.dataset_boilerplate &mdash; dnndatasets 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom_rtd.css?v=c8427124" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/datatables/datatables.min.css?v=d1676c10" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/datatables/filters.css?v=2a61ebb6" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f86456c9"></script>
+      <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../../_static/datatables/datatables.min.js?v=ad2e2be3"></script>
+      <script src="../../../_static/datatables/init.js?v=88d331a3"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            dnndatasets
+              <img src="../../../_static/dnndatasets_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development-installation">Development installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#software-containers">Software containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#docker">Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#apptainer-and-singularity">Apptainer and Singularity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation.html#container-runs">Container runs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#container-licenses">Container licenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/datasets.html">Datasets and downloaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/datasets.html#datasets">Datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/datasets.html#downloader-creation">Downloader creation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/configuration.html#download-configuration">Download configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/configuration.html#subset-configuration">Subset configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/configuration.html#files-per-category-with-multiple-splits">Files per category with multiple splits</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/downloading.html">Download behavior</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#data-directory">Data directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#cache-directory">Cache directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#existing-sets">Existing sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#integrity-verification">Integrity verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#progress-output">Progress output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#streaming-and-bulk-retrieval">Streaming and bulk retrieval</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/selection.html">Item selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#item-references">Item references</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#item-exclusion">Item exclusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#item-selection-within-a-class">Item selection within a class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#wordnet-class-selection">WordNet class selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#ratio-partitioning">Ratio partitioning</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/layout.html">Directory layout</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#directory-names">Directory names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#set-contents">Set contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#metadata-files">Metadata files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#events-files">Events files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html">Subset information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/provenance.html#split-origin">Split origin</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html#generator-record">Generator record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html#source-revision">Source revision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html#version-control">Version control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html">Quick start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#dataset-information">Dataset information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#events-data">Events data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#pytorch-integration">PyTorch integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#tensorflow-integration">TensorFlow integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#framework-agnostic-loading">Framework-agnostic loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#multi-split-sets">Multi-split sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/comparison.html">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#stimulus-features">Stimulus features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#shared-items">Shared items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#image-diagnostics">Image diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/citation.html">Citation files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#created-files">Created files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#citation-file-access">Citation file access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#methods-section-text">Methods-section text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#citation-references">Citation references</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#common-issues">Common issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#download-status">Download status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#best-practices">Best practices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#help">Help</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#dataset-specific-examples">Dataset-specific examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-components">Core components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#downloadconfig">DownloadConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#bids-utilities">BIDS utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#new-downloaders">New downloaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#downloader-class">Downloader class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#tests">Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#common-patterns">Common patterns</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#multi-part-downloads">Multi-part downloads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#hugging-face-streaming">Hugging Face streaming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#best-practices">Best practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/overview.html">Datasets overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#available-datasets">Available datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#registry-queries">Registry queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#datasets-by-modality">Datasets by modality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#shared-features">Shared features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#new-datasets">New datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/vision.html">Vision datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html">ImageNet-1K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#configuration-helpers">Configuration helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#wordnet-node-selection">WordNet node selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/food101.html">Food-101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#configuration-helper">Configuration helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/ecoset.html">ecoset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html">DigiFace-1M (72 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#splits-and-split-ratios">Splits and split ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#held-out-identities">Held-out identities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html">DigiFace-1M (5 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#subsets-and-counts">Subsets and counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#class-indices">Class indices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/things.html">THINGS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/audition.html">Audition datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/esc50.html">ESC-50</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/esc50.html#folds">Folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/esc50.html#clips-per-fold">Clips per fold</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/fsd50k.html">FSD50K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#multi-label-selection">Multi-label selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#counting">Counting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html">Natural-Sounds-165</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#supercategories">Supercategories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/audioset.html">AudioSet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/audioset.html#class-quotas">Class quotas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/audioset.html#embeddings">Embeddings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/vggsound.html">VGGSound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/vggsound.html#counts-and-shares">Counts and shares</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#audio-dataset-contributions">Audio dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/video.html">Video datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video/hmdb51.html">HMDB51</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video/ucf101.html">UCF101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#video-dataset-contributions">Video dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dataset Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#download-location">Download location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#access-tokens-and-caches">Access tokens and caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#vision">Vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#audition">Audition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#video">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#records-and-comparison">Records and comparison</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/vision/index.html">Vision</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_basic.html">DigiFace-1M: identity subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_fewshot.html">DigiFace-1M: 1-, 3- and 5-shot support sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_imbalanced.html">DigiFace-1M: balanced and imbalanced identity pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_verification.html">DigiFace-1M: non-overlapping train and test identities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface5_identities.html">DigiFace-1M5: identities drawn from one archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_basic.html">Food-101: category subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_multisplit.html">Food-101: both published splits in one download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_imbalanced.html">Food-101: imbalanced and balanced category pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_heldout.html">Food-101: held-out cuisines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_basic.html">ImageNet-1K: categories by WordNet ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_multisplit.html">ImageNet-1K: train and validation by streaming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_heldout.html">ImageNet-1K: held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_semantic.html">ImageNet-1K: semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_ecoset_gated.html">ecoset: license-gated access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_things_concepts.html">THINGS: concepts from the CC0 edition</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/audition/index.html">Audition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/video/index.html">Video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/video/plot_video_comparison.html">Video: stimulus set comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/video/plot_ucf101_classes.html">UCF101: class subset by byte range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/video/plot_hmdb51_classes.html">HMDB51: class subset by byte range</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/records/index.html">Records and comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/records/plot_diagnostics_comparison.html">Diagnostics: two-dataset comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/records/plot_provenance_version_control.html">Provenance and version control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-dnndatasets.api"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.api</span></code> - Public names</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#downloaders-and-subset-configurations">Downloaders and subset configurations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ImageNet1KDownloader.html">ImageNet1KDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ImageNet1KSubsetConfig.html">ImageNet1KSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Food101Downloader.html">Food101Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Food101SubsetConfig.html">Food101SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.EcosetDownloader.html">EcosetDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.EcosetSubsetConfig.html">EcosetSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ThingsDownloader.html">ThingsDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ThingsSubsetConfig.html">ThingsSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M72Downloader.html">DigiFace1M72Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M72SubsetConfig.html">DigiFace1M72SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M5Downloader.html">DigiFace1M5Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M5SubsetConfig.html">DigiFace1M5SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Esc50Downloader.html">Esc50Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Esc50SubsetConfig.html">Esc50SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Fsd50kDownloader.html">Fsd50kDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Fsd50kSubsetConfig.html">Fsd50kSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.NaturalSounds165Downloader.html">NaturalSounds165Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.NaturalSounds165SubsetConfig.html">NaturalSounds165SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.AudioSetDownloader.html">AudioSetDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.AudioSetSubsetConfig.html">AudioSetSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.VggsoundDownloader.html">VggsoundDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.VggsoundSubsetConfig.html">VggsoundSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Hmdb51Downloader.html">Hmdb51Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Hmdb51SubsetConfig.html">Hmdb51SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Ucf101Downloader.html">Ucf101Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Ucf101SubsetConfig.html">Ucf101SubsetConfig</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#configuration-helpers">Configuration helpers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_imagenet1k_config.html">get_imagenet1k_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_imagenet1k_wordnet_config.html">get_imagenet1k_wordnet_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_food101_config.html">get_food101_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_digiface1m72_config.html">get_digiface1m72_config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#configuration-and-base-classes">Configuration and base classes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DownloadConfig.html">DownloadConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.SubsetConfig.html">SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DatasetInfo.html">DatasetInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.BaseDatasetDownloader.html">BaseDatasetDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.BaseDatasetInfo.html">BaseDatasetInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#registry">Registry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.create_dataset_downloader.html">create_dataset_downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.list_available_datasets.html">list_available_datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.print_available_datasets.html">print_available_datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_dataset_info.html">get_dataset_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_all_dataset_info.html">get_all_dataset_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.register_dataset.html">register_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.subset_config_class.html">subset_config_class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.build_subset_config.html">build_subset_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.UnknownDatasetError.html">dnndatasets.api.UnknownDatasetError</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#category-search-across-datasets">Category search across datasets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.search_categories.html">search_categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.print_category_search_results.html">print_category_search_results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.CategoryMatch.html">CategoryMatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.MultiDatasetDownloader.html">MultiDatasetDownloader</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#reading-a-set">Reading a set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.create_pytorch_dataloader.html">create_pytorch_dataloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.create_tensorflow_dataset.html">create_tensorflow_dataset</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#manifests">Manifests</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.read_manifest.html">read_manifest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.verify_manifest.html">verify_manifest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compare_manifests.html">compare_manifests</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#citations">Citations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.generate_dataset_boilerplate.html">generate_dataset_boilerplate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.generate_boilerplate_from_download.html">generate_boilerplate_from_download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.save_citation_boilerplate_on_download.html">save_citation_boilerplate_on_download</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#stimulus-set-comparison">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.describe_stimulus_set.html">describe_stimulus_set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compare_stimulus_sets.html">compare_stimulus_sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.stimulus_features.html">stimulus_features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.plot_stimulus_comparison.html">plot_stimulus_comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.plot_raincloud_panel.html">plot_raincloud_panel</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#image-diagnostics">Image diagnostics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.run_diagnostics.html">run_diagnostics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compare_datasets.html">compare_datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.plot_comparison.html">plot_comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DatasetDiagnostics.html">DatasetDiagnostics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DatasetComparison.html">DatasetComparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compute_image_stats.html">compute_image_stats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.laplacian_variance.html">laplacian_variance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compute_class_populations.html">compute_class_populations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compute_pool_populations.html">compute_pool_populations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#filters">Filters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.filter_images_by_quality.html">filter_images_by_quality</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.filter_classes_by_population.html">filter_classes_by_population</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.match_datasets_by_property.html">match_datasets_by_property</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.FilterResult.html">FilterResult</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#shared-items">Shared items</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.find_near_duplicates.html">find_near_duplicates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.near_duplicates.html">near_duplicates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.identical_items.html">identical_items</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#download-utilities">Download utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.download_file_with_progress.html">download_file_with_progress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.extract_archive.html">extract_archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.format_bytes.html">format_bytes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_download_cache_dir.html">get_download_cache_dir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.verify_file_integrity.html">verify_file_integrity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#access-errors">Access errors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.access.DatasetAccessError.html">dnndatasets.access.DatasetAccessError</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dataset-module-helpers">Dataset module helpers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.audioset.parse_segments_csv.html">parse_segments_csv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.audioset.parse_class_labels.html">parse_class_labels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.audioset.published_segment_count.html">published_segment_count</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.vggsound.parse_vggsound_csv.html">parse_vggsound_csv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.access.requires_agreement.html">requires_agreement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-base-base-classes-and-configuration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.base</span></code> - Base classes and configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#downloadconfig">DownloadConfig</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-naming-bids-like-naming-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.naming</span></code> - BIDS-like naming utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#naming-functions">Naming functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.create_dataset_name"><code class="docutils literal notranslate"><span class="pre">create_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.parse_dataset_name"><code class="docutils literal notranslate"><span class="pre">parse_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.validate_dataset_name"><code class="docutils literal notranslate"><span class="pre">validate_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.get_dataset_summary"><code class="docutils literal notranslate"><span class="pre">get_dataset_summary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.list_dataset_variants"><code class="docutils literal notranslate"><span class="pre">list_dataset_variants()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-bids-bids-structure-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.bids</span></code> - BIDS structure utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#bids-functions">BIDS functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_bids_structure"><code class="docutils literal notranslate"><span class="pre">create_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_dataset_description"><code class="docutils literal notranslate"><span class="pre">create_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.write_dataset_description"><code class="docutils literal notranslate"><span class="pre">write_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_events_files"><code class="docutils literal notranslate"><span class="pre">create_events_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_participants_file"><code class="docutils literal notranslate"><span class="pre">create_participants_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_readme"><code class="docutils literal notranslate"><span class="pre">create_readme()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.validate_bids_structure"><code class="docutils literal notranslate"><span class="pre">validate_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.get_bids_summary"><code class="docutils literal notranslate"><span class="pre">get_bids_summary()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-registry-dataset-registry-system"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.registry</span></code> - Dataset registry system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.register_dataset"><code class="docutils literal notranslate"><span class="pre">register_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.list_available_datasets"><code class="docutils literal notranslate"><span class="pre">list_available_datasets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.create_dataset_downloader"><code class="docutils literal notranslate"><span class="pre">create_dataset_downloader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.print_available_datasets"><code class="docutils literal notranslate"><span class="pre">print_available_datasets()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dataset-downloaders">Dataset downloaders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-diagnostics-duplicates-shared-items-between-sets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.diagnostics.duplicates</span></code> - Shared items between sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-utils-utility-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.utils</span></code> - Utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-cli-command-line-interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.cli</span></code> - Command-line interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#main-commands">Main commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#command-failures">Command failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#usage-examples">Usage examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing to dnndatasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#ways-to-contribute">Ways to contribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#setup">Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#development-environment">Development environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#fork-synchronization">Fork synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#new-datasets">New datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#feasibility">Feasibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#downloader-module">Downloader module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../contributing.html#template-structure">Template structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../contributing.html#configuration-helper-optional">Configuration helper (optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#dataset-documentation">Dataset documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#changelog-entry">Changelog entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#code-style">Code style</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#python-style">Python style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#code-organization">Code organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#docstring-style">Docstring style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#naming-conventions">Naming conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#test-layout">Test layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#test-guidelines">Test guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#running-tests">Running tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#test-markers">Test markers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#documentation">Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#documentation-layout">Documentation layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#documentation-build">Documentation build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#documentation-format">Documentation format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#pull-request-process">Pull request process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#branch">Branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#changes">Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#commit-messages">Commit messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#push-and-pull-request">Push and pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#code-review">Code review</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#help">Help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#resources">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#questions">Questions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#community-guidelines">Community guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#directory-names">Directory Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#refused-requests">Refused Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-fixes">Download Fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reading-and-checking-sets">Reading and Checking Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#dependencies">Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#audition-datasets">Audition Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-integrity">Download Integrity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#video-datasets">Video Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#vision-datasets">Vision Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-access">Download Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-file-improvements">Events File Improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#bug-fixes">Bug Fixes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#documentation-updates">Documentation Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#bids-inspired-layout">BIDS-Inspired Layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">dnndatasets</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">dnndatasets.citations.dataset_boilerplate</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for dnndatasets.citations.dataset_boilerplate</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Integration code for adding boilerplate generation to dataset downloaders.</span>
+
+<span class="sd">Add these methods to your BaseDatasetDownloader class or create a mixin.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">fields</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.citations</span><span class="w"> </span><span class="kn">import</span> <span class="n">references</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.quotas</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_shares</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_escape_latex</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Escape the characters LaTeX reserves.&quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&amp;&quot;</span><span class="p">,</span> <span class="s2">&quot;%&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">,</span> <span class="s2">&quot;$&quot;</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">character</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\\</span><span class="si">{</span><span class="n">character</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">output_format</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render ``config`` in one of the documented output formats.</span>
+
+<span class="sd">    Shared by :meth:`BoilerplateMixin.generate_boilerplate` and by</span>
+<span class="sd">    :func:`generate_boilerplate_from_download`, so a paragraph rebuilt</span>
+<span class="sd">    from a written dataset matches the one its download produces.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">output_format</span> <span class="o">==</span> <span class="s2">&quot;text&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">include_citation</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_methods_section</span><span class="p">(</span>
+                <span class="n">config</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">output_format</span> <span class="o">==</span> <span class="s2">&quot;latex&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">include_citation</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_latex_section</span><span class="p">(</span>
+                <span class="n">config</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_latex</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">output_format</span> <span class="o">==</span> <span class="s2">&quot;both&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+            <span class="s2">&quot;latex&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_latex</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+            <span class="s2">&quot;citation&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_citation</span><span class="p">(),</span>
+        <span class="p">}</span>
+    <span class="k">if</span> <span class="n">output_format</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;dict&quot;</span><span class="p">,</span> <span class="s2">&quot;json&quot;</span><span class="p">):</span>
+        <span class="n">rendered</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+            <span class="s2">&quot;description_latex&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_latex</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+            <span class="s2">&quot;citation&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">generate_citation</span><span class="p">(),</span>
+            <span class="s2">&quot;dataset_name&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;dataset_url&quot;</span><span class="p">:</span> <span class="n">generator</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">],</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">output_format</span> <span class="o">==</span> <span class="s2">&quot;json&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">rendered</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">rendered</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Unknown output_format: </span><span class="si">{</span><span class="n">output_format</span><span class="si">!r}</span><span class="s2">. Use one of &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;&#39;text&#39;, &#39;latex&#39;, &#39;both&#39;, &#39;dict&#39; or &#39;json&#39;.&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoilerplateConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Configuration for boilerplate generation.&quot;&quot;&quot;</span>
+
+    <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">version</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">splits</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">num_categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">category_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">category_ids</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">semantic_categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">files_per_category</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">total_files</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">exclude_existing_dataset</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">streaming</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">random_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">category_selection_mode</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># The hierarchy query a selection came from, and how its items were</span>
+    <span class="c1"># distributed. Without these the paragraph cannot say where the</span>
+    <span class="c1"># categories were drawn from or how many went to each split.</span>
+    <span class="n">parent_category</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">max_depth</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">split_ratios</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">config_from_downloader</span><span class="p">(</span><span class="n">downloader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoilerplateConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the boilerplate configuration of a downloader.</span>
+
+<span class="sd">    The fields are read from the downloader&#39;s subset configuration; a</span>
+<span class="sd">    downloader without one is described by its name alone.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    downloader : object</span>
+<span class="sd">        A downloader with ``info`` and, optionally, ``config``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    BoilerplateConfig</span>
+<span class="sd">        Configuration for boilerplate generation.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">downloader</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">downloader</span><span class="p">,</span> <span class="s2">&quot;config&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">subset_config</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;subset_config&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">subset_config</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">BoilerplateConfig</span><span class="p">(</span><span class="n">dataset_name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="n">read</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">subset_config</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">BoilerplateConfig</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;dataset_name&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">,</span> <span class="s2">&quot;streaming&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">BoilerplateConfig</span><span class="p">(</span>
+        <span class="n">dataset_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+        <span class="n">version</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">downloader</span><span class="o">.</span><span class="n">info</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="n">streaming</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">subset_config</span><span class="p">,</span> <span class="s2">&quot;streaming&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="o">**</span><span class="n">read</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">declared_info</span><span class="p">(</span><span class="n">info</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the metadata a dataset declares, as a generator takes it.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    info : DatasetInfo</span>
+<span class="sd">        The catalogue entry of the dataset.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        The name, description, homepage, citation, licence and version,</span>
+<span class="sd">        each None where the dataset declares none.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">field</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;description&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;homepage&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;citation&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;license&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;version&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_declared</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a declared value, or None where it is unset or blank.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_generator_info</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dataset_info</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The metadata a generator renders, holding only declared values.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the dataset declares no citation, which the methods</span>
+<span class="sd">        paragraph cites.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">given</span> <span class="o">=</span> <span class="n">dataset_info</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">citation</span> <span class="o">=</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;citation&quot;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">citation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2"> declares no citation, and the methods &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;paragraph cites the dataset; declare the publisher&#39;s &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;citation in the dataset&#39;s metadata&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">))</span> <span class="ow">or</span> <span class="n">dataset_name</span><span class="p">,</span>
+        <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;homepage&quot;</span><span class="p">))</span> <span class="ow">or</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;url&quot;</span><span class="p">)),</span>
+        <span class="s2">&quot;citation&quot;</span><span class="p">:</span> <span class="n">citation</span><span class="p">,</span>
+        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;description&quot;</span><span class="p">)),</span>
+        <span class="s2">&quot;license&quot;</span><span class="p">:</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;license&quot;</span><span class="p">)),</span>
+        <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="n">_declared</span><span class="p">(</span><span class="n">given</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;version&quot;</span><span class="p">)),</span>
+    <span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DatasetBoilerplateGenerator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generator for dataset citation boilerplate text.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dataset_info</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize boilerplate generator.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dataset_name : str</span>
+<span class="sd">            Name of the dataset.</span>
+<span class="sd">        dataset_info : dict, optional</span>
+<span class="sd">            Dictionary with dataset metadata (citation, homepage,</span>
+<span class="sd">            description, licence, version). A field the dataset does</span>
+<span class="sd">            not declare is held as None and left out of the text.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``dataset_info`` declares no citation.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span> <span class="o">=</span> <span class="n">dataset_name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="n">_generator_info</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">dataset_info</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">narrative</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span> <span class="n">escape</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Describe a constructed dataset as a methods paragraph.</span>
+
+<span class="sd">        The same sentences reach the plain-text and the LaTeX file, so</span>
+<span class="sd">        a reader copies the same words whichever they open.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : BoilerplateConfig</span>
+<span class="sd">            The specification the dataset was built from.</span>
+<span class="sd">        escape : bool, optional</span>
+<span class="sd">            Escape the characters LaTeX reserves.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The paragraph, ready to paste.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sentences</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;We used </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;citation&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">]</span>
+        <span class="n">sentences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_selection_sentence</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+        <span class="n">sentences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items_sentence</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">streaming</span><span class="p">:</span>
+            <span class="n">sentences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;The dataset was downloaded in streaming mode&quot;</span><span class="p">)</span>
+        <span class="n">paragraph</span> <span class="o">=</span> <span class="s2">&quot;. &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">part</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">sentences</span> <span class="k">if</span> <span class="n">part</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span>
+        <span class="k">return</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="n">paragraph</span><span class="p">)</span> <span class="k">if</span> <span class="n">escape</span> <span class="k">else</span> <span class="n">paragraph</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_selection_sentence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;How many categories were taken, from where, and how.&quot;&quot;&quot;</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">num_categories</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">category_ids</span><span class="p">)</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">category_ids</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># An exclusion is a fact about the dataset whether or not</span>
+            <span class="c1"># the count was recorded, so it is not lost with it.</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span>
+                    <span class="s2">&quot;We excluded the categories of the dataset at &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+
+        <span class="n">clause</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;We selected </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> categories&quot;</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">parent_category</span><span class="p">:</span>
+            <span class="n">clause</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; beneath the WordNet node &#39;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">parent_category</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">max_depth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">clause</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; at a maximum depth of </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">max_depth</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">semantic_categories</span><span class="p">:</span>
+            <span class="n">clause</span> <span class="o">+=</span> <span class="p">(</span>
+                <span class="s2">&quot; from the semantic groups &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">semantic_categories</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">category_selection_mode</span> <span class="o">==</span> <span class="s2">&quot;random&quot;</span><span class="p">:</span>
+            <span class="n">clause</span> <span class="o">+=</span> <span class="s2">&quot;, sampled at random&quot;</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">random_seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">clause</span> <span class="o">+=</span> <span class="p">(</span>
+                    <span class="s2">&quot; with a fixed random seed &quot;</span> <span class="sa">f</span><span class="s2">&quot;(seed=</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">random_seed</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">category_selection_mode</span><span class="p">:</span>
+            <span class="n">clause</span> <span class="o">+=</span> <span class="s2">&quot;, taken in order&quot;</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="p">:</span>
+            <span class="n">clause</span> <span class="o">+=</span> <span class="p">(</span>
+                <span class="s2">&quot;, excluding the categories of the dataset at &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">clause</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_items_sentence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;How many items per category, and how they were split.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">total_files</span><span class="p">:</span>
+                <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;We sampled </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">total_files</span><span class="si">}</span><span class="s2"> items in total&quot;</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+
+        <span class="n">sentence</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;From each category we sampled </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span><span class="si">}</span><span class="s2"> &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;items&quot;</span>
+        <span class="p">)</span>
+        <span class="n">shares</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_shares</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">shares</span><span class="p">:</span>
+            <span class="n">sentence</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;, distributed across the </span><span class="si">{</span><span class="n">shares</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">splits</span><span class="p">:</span>
+            <span class="n">named</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">splits</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">splits</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>
+                <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">splits</span>
+            <span class="p">)</span>
+            <span class="n">sentence</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; of the </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2"> split(s)&quot;</span>
+        <span class="k">return</span> <span class="n">sentence</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_split_shares</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Name each split, its share of the items, and the ratio.</span>
+
+<span class="sd">        The counts are the download&#39;s own, so that the paragraph</span>
+<span class="sd">        describes the set that was written. A split the ratios do not</span>
+<span class="sd">        name still receives items, and its share is reported as the</span>
+<span class="sd">        fraction of the budget those items are.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">split_ratios</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">requested</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">splits</span> <span class="ow">or</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">split_ratios</span><span class="p">)</span>
+        <span class="n">shares</span> <span class="o">=</span> <span class="n">split_shares</span><span class="p">(</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span><span class="p">,</span> <span class="n">requested</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">split_ratios</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">shares</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">named</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">)&quot;</span> <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="n">budget</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span>
+        <span class="n">ratios</span> <span class="o">=</span> <span class="s2">&quot;/&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">split_ratios</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">split</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">budget</span><span class="p">)</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39; and &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="si">}</span><span class="s2"> splits at a ratio of </span><span class="si">{</span><span class="n">ratios</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate the plain text boilerplate.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : BoilerplateConfig</span>
+<span class="sd">            Configuration object containing dataset parameters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            Plain text boilerplate description.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Dataset: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">version</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Version: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">],</span> <span class="s2">&quot;&quot;</span><span class="p">])</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">narrative</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_latex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate the LaTeX boilerplate.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : BoilerplateConfig</span>
+<span class="sd">            Configuration object containing dataset parameters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            LaTeX-formatted boilerplate description.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">narrative</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">escape</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_latex_section</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span>
+        <span class="n">section_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Dataset&quot;</span><span class="p">,</span>
+        <span class="n">include_citation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate LaTeX section with optional citation.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : BoilerplateConfig</span>
+<span class="sd">            Configuration object containing dataset parameters.</span>
+<span class="sd">        section_title : str, optional</span>
+<span class="sd">            Title for the LaTeX section (default: &quot;Dataset&quot;).</span>
+<span class="sd">        include_citation : bool, optional</span>
+<span class="sd">            Whether to include citation commands (default: False).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            LaTeX-formatted section with boilerplate.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">subsection</span><span class="se">{{</span><span class="si">{</span><span class="n">section_title</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">generate_latex</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">include_citation</span><span class="p">:</span>
+            <span class="c1"># Create a citation key from dataset name</span>
+            <span class="n">cite_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; </span><span class="se">\\</span><span class="s2">citep</span><span class="se">{{</span><span class="si">{</span><span class="n">cite_key</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_citation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the BibTeX entry for the source dataset.</span>
+
+<span class="sd">        The fields come from :mod:`dnndatasets.citations.references`,</span>
+<span class="sd">        which transcribes what each dataset declares. A dataset with</span>
+<span class="sd">        no entry there gets one carrying its declared citation</span>
+<span class="sd">        verbatim.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">bibtex_for</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">entry</span>
+        <span class="k">return</span> <span class="n">references</span><span class="o">.</span><span class="n">bibtex_from_citation</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;citation&quot;</span><span class="p">]</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_methods_section</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate methods section with optional citation.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : BoilerplateConfig</span>
+<span class="sd">            Configuration object containing dataset parameters.</span>
+<span class="sd">        include_citation : bool, optional</span>
+<span class="sd">            Whether to include citation (default: False).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            Plain text methods section.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_info_from_description</span><span class="p">(</span><span class="n">record</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The generator&#39;s dataset metadata, taken from a written record.&quot;&quot;&quot;</span>
+    <span class="n">links</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ReferencesAndLinks&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;homepage&quot;</span><span class="p">:</span> <span class="n">links</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">links</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">&quot;citation&quot;</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;HowToAcknowledge&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Description&quot;</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_config_from_description</span><span class="p">(</span><span class="n">record</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuild the specification a dataset was built from.</span>
+
+<span class="sd">    ``GeneratedBy`` keeps the configuration under the parameter names of</span>
+<span class="sd">    the class that produced it, which are the field names</span>
+<span class="sd">    :class:`BoilerplateConfig` takes. Keys the dataclass does not</span>
+<span class="sd">    declare are dropped:</span>
+<span class="sd">    a configuration may carry fields the paragraph says nothing about.</span>
+<span class="sd">    A ``GeneratedBy`` entry without a configuration describes a</span>
+<span class="sd">    download that selected nothing, which is the whole dataset.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the record has no ``Name`` or no ``GeneratedBy``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;GeneratedBy&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;the dataset record has no </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">, which the methods &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;paragraph is rebuilt from&quot;</span>
+            <span class="p">)</span>
+    <span class="n">recorded</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="s2">&quot;GeneratedBy&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Configuration&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">BoilerplateConfig</span><span class="p">)}</span>
+    <span class="n">declared</span> <span class="o">-=</span> <span class="p">{</span><span class="s2">&quot;dataset_name&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">BoilerplateConfig</span><span class="p">(</span>
+        <span class="n">dataset_name</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+        <span class="n">version</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;DatasetVersion&quot;</span><span class="p">),</span>
+        <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">recorded</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">declared</span><span class="p">},</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="generate_boilerplate_from_download">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.generate_boilerplate_from_download.html#dnndatasets.api.generate_boilerplate_from_download">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_boilerplate_from_download</span><span class="p">(</span>
+    <span class="n">dataset_dir</span><span class="p">,</span> <span class="n">output_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;text&quot;</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rebuild the methods paragraph of a dataset already on disk.</span>
+
+<span class="sd">    Everything needed is in the dataset&#39;s own</span>
+<span class="sd">    ``dataset_description.json``: ``GeneratedBy`` records the</span>
+<span class="sd">    configuration it was built from. The paragraph is rendered by the</span>
+<span class="sd">    generator the download path uses, so it matches what that download</span>
+<span class="sd">    wrote.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dataset_dir : str or Path</span>
+<span class="sd">        A directory holding a ``dataset_description.json``.</span>
+<span class="sd">    output_format : str, optional</span>
+<span class="sd">        ``&#39;text&#39;``, ``&#39;latex&#39;``, ``&#39;both&#39;``, ``&#39;dict&#39;`` or ``&#39;json&#39;``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or dict</span>
+<span class="sd">        The paragraph in the requested format.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If the directory carries no description to rebuild from.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``output_format`` is not one of the five above, or the</span>
+<span class="sd">        record has no ``Name``, ``GeneratedBy`` or</span>
+<span class="sd">        ``HowToAcknowledge``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;dataset_description.json&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">description</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;no dataset_description.json in </span><span class="si">{</span><span class="n">dataset_dir</span><span class="si">}</span><span class="s2">: the methods &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;paragraph is rebuilt from the record a download wrote&quot;</span>
+        <span class="p">)</span>
+
+    <span class="n">record</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">description</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">_config_from_description</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+    <span class="n">generator</span> <span class="o">=</span> <span class="n">DatasetBoilerplateGenerator</span><span class="p">(</span>
+        <span class="n">config</span><span class="o">.</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">_info_from_description</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_render</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">output_format</span><span class="p">)</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BoilerplateMixin</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Mixin to add boilerplate generation capabilities to dataset downloaders.</span>
+
+<span class="sd">    This mixin should be added to your BaseDatasetDownloader or specific</span>
+<span class="sd">    downloader classes (ImageNet1KDownloader, Food101Downloader, etc.)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_boilerplate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">output_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Generate boilerplate text describing this dataset configuration.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        output_format : str, optional</span>
+<span class="sd">            Output format - &#39;text&#39;, &#39;latex&#39;, &#39;both&#39;, &#39;dict&#39;, or &#39;json&#39;</span>
+<span class="sd">            (default: &#39;text&#39;).</span>
+<span class="sd">        include_citation : bool, optional</span>
+<span class="sd">            Whether to include citation in text/latex format (default: False).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str or dict</span>
+<span class="sd">            Boilerplate description in requested format.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the dataset declares no citation.</span>
+
+<span class="sd">        Examples:</span>
+<span class="sd">            &gt;&gt;&gt; downloader = ImageNet1KDownloader(config=my_config)</span>
+<span class="sd">            &gt;&gt;&gt; boilerplate = downloader.generate_boilerplate()</span>
+<span class="sd">            &gt;&gt;&gt; print(boilerplate)</span>
+<span class="sd">            &quot;We used ImageNet-1K (Russakovsky et al., 2015)...&quot;</span>
+
+<span class="sd">            &gt;&gt;&gt; # Get LaTeX version</span>
+<span class="sd">            &gt;&gt;&gt; latex = downloader.generate_boilerplate(</span>
+<span class="sd">            ...     output_format=&#39;latex&#39;</span>
+<span class="sd">            ... )</span>
+
+<span class="sd">            &gt;&gt;&gt; # Get both text and LaTeX</span>
+<span class="sd">            &gt;&gt;&gt; both = downloader.generate_boilerplate(output_format=&#39;both&#39;)</span>
+<span class="sd">            &gt;&gt;&gt; print(both[&#39;text&#39;])</span>
+<span class="sd">            &gt;&gt;&gt; print(both[&#39;latex&#39;])</span>
+
+<span class="sd">            &gt;&gt;&gt; # Get with citation</span>
+<span class="sd">            &gt;&gt;&gt; methods_text = downloader.generate_boilerplate(</span>
+<span class="sd">            ...     include_citation=True</span>
+<span class="sd">            ... )</span>
+
+<span class="sd">            &gt;&gt;&gt; # Get as dictionary</span>
+<span class="sd">            &gt;&gt;&gt; info = downloader.generate_boilerplate(output_format=&#39;dict&#39;)</span>
+<span class="sd">            &gt;&gt;&gt; print(info[&#39;description&#39;])</span>
+<span class="sd">            &gt;&gt;&gt; print(info[&#39;description_latex&#39;])</span>
+<span class="sd">            &gt;&gt;&gt; print(info[&#39;citation&#39;])</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_boilerplate_config</span><span class="p">()</span>
+        <span class="n">generator</span> <span class="o">=</span> <span class="n">DatasetBoilerplateGenerator</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">declared_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">_render</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">output_format</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_boilerplate_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoilerplateConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build the boilerplate configuration of this downloader.</span>
+
+<span class="sd">        The configuration is the one :func:`config_from_downloader`</span>
+<span class="sd">        builds, which the citation files written at download time use</span>
+<span class="sd">        as well.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">config_from_downloader</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_boilerplate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">output_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+        <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;txt&quot;</span><span class="p">,</span>
+        <span class="n">include_citation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save boilerplate text to a file.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        output_path : str or Path</span>
+<span class="sd">            Path to save the boilerplate.</span>
+<span class="sd">        format : str, optional</span>
+<span class="sd">            File format - &#39;txt&#39;, &#39;tex&#39;, &#39;md&#39;, &#39;json&#39;, or &#39;both&#39;</span>
+<span class="sd">            (default: &#39;txt&#39;).</span>
+<span class="sd">        include_citation : bool, optional</span>
+<span class="sd">            Whether to include citation (for txt/tex/md)</span>
+<span class="sd">            (default: True).</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``format`` is none of the formats listed above.</span>
+
+<span class="sd">        Examples:</span>
+<span class="sd">            &gt;&gt;&gt; downloader.save_boilerplate(</span>
+<span class="sd">            ...     &#39;dataset_description.txt&#39;</span>
+<span class="sd">            ... )</span>
+<span class="sd">            &gt;&gt;&gt; downloader.save_boilerplate(</span>
+<span class="sd">            ...     &#39;dataset_section.tex&#39;, format=&#39;tex&#39;</span>
+<span class="sd">            ... )</span>
+<span class="sd">            &gt;&gt;&gt; downloader.save_boilerplate(&#39;dataset_info.json&#39;, format=&#39;json&#39;)</span>
+<span class="sd">            &gt;&gt;&gt; downloader.save_boilerplate(&#39;methods.md&#39;, format=&#39;md&#39;)</span>
+<span class="sd">            &gt;&gt;&gt; # Creates .txt and .tex</span>
+<span class="sd">            &gt;&gt;&gt; downloader.save_boilerplate(&#39;dataset&#39;, format=&#39;both&#39;)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">&quot;both&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_save_text_and_latex</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_boilerplate_for_format</span><span class="p">(</span><span class="nb">format</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">)</span>
+
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_save_text_and_latex</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save the text and LaTeX versions next to each other.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        output_path : Path</span>
+<span class="sd">            Path whose suffix is replaced by ``.txt`` and ``.tex``.</span>
+<span class="sd">        include_citation : bool</span>
+<span class="sd">            Whether to include the citation in both versions.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">base_path</span> <span class="o">=</span> <span class="n">output_path</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Save text version</span>
+        <span class="n">text_content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_boilerplate</span><span class="p">(</span>
+            <span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="n">include_citation</span>
+        <span class="p">)</span>
+        <span class="n">text_path</span> <span class="o">=</span> <span class="n">base_path</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">&quot;.txt&quot;</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">text_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">text_content</span><span class="p">)</span>
+
+        <span class="c1"># Save LaTeX version</span>
+        <span class="n">latex_content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_boilerplate</span><span class="p">(</span>
+            <span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;latex&quot;</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="n">include_citation</span>
+        <span class="p">)</span>
+        <span class="n">latex_path</span> <span class="o">=</span> <span class="n">base_path</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">&quot;.tex&quot;</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">latex_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">latex_content</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_boilerplate_for_format</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">include_citation</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate the boilerplate written for one file format.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        format : str</span>
+<span class="sd">            One of &#39;txt&#39;, &#39;tex&#39;, &#39;md&#39; or &#39;json&#39;.</span>
+<span class="sd">        include_citation : bool</span>
+<span class="sd">            Whether to include the citation (txt, tex and md).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            The file content.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``format`` is none of the formats listed above.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">&quot;json&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_boilerplate</span><span class="p">(</span><span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">&quot;tex&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_boilerplate</span><span class="p">(</span>
+                <span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;latex&quot;</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="n">include_citation</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">&quot;md&quot;</span><span class="p">:</span>
+            <span class="c1"># Markdown format</span>
+            <span class="n">text_content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_boilerplate</span><span class="p">(</span>
+                <span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="n">include_citation</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;# Dataset Description</span><span class="se">\n\n</span><span class="si">{</span><span class="n">text_content</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">&quot;txt&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_boilerplate</span><span class="p">(</span>
+                <span class="n">output_format</span><span class="o">=</span><span class="s2">&quot;text&quot;</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="n">include_citation</span>
+            <span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;format must be &#39;txt&#39;, &#39;tex&#39;, &#39;md&#39;, &#39;json&#39; or &#39;both&#39;; &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">.&quot;</span>
+        <span class="p">)</span>
+
+
+<span class="c1"># Standalone function for generating from existing datasets</span>
+<div class="viewcode-block" id="generate_dataset_boilerplate">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.generate_dataset_boilerplate.html#dnndatasets.api.generate_dataset_boilerplate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_dataset_boilerplate</span><span class="p">(</span>
+    <span class="n">dataset_dir</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+    <span class="n">output_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
+    <span class="n">save_to</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Generate boilerplate text from an existing dataset directory.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dataset_dir : str or Path</span>
+<span class="sd">        Path to downloaded dataset directory.</span>
+<span class="sd">    output_format : str, optional</span>
+<span class="sd">        ``&#39;text&#39;``, ``&#39;latex&#39;``, ``&#39;both&#39;``, ``&#39;dict&#39;`` or ``&#39;json&#39;``</span>
+<span class="sd">        (default: ``&#39;text&#39;``).</span>
+<span class="sd">    save_to : str or Path, optional</span>
+<span class="sd">        Path the boilerplate is written to; a dictionary is written as</span>
+<span class="sd">        JSON.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or dict</span>
+<span class="sd">        Boilerplate description in requested format.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If ``dataset_dir`` holds no ``dataset_description.json``.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``output_format`` is not one of the five above.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; # Generate from existing dataset</span>
+<span class="sd">        &gt;&gt;&gt; text = generate_dataset_boilerplate(&#39;./dnndatasets/ds-imagenet1k&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; print(text)</span>
+
+<span class="sd">        &gt;&gt;&gt; # Save to file</span>
+<span class="sd">        &gt;&gt;&gt; generate_dataset_boilerplate(</span>
+<span class="sd">        ...     &#39;./dnndatasets/ds-food101&#39;,</span>
+<span class="sd">        ...     save_to=&#39;food101_methods.txt&#39;</span>
+<span class="sd">        ... )</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">generate_boilerplate_from_download</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">output_format</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">save_to</span><span class="p">:</span>
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">save_to</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, VCCN-Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

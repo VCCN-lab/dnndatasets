@@ -1,0 +1,6 @@
+﻿compute\_pool\_populations
+==========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: compute_pool_populations

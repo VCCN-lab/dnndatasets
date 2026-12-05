@@ -1,0 +1,6 @@
+﻿verify\_file\_integrity
+=======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: verify_file_integrity

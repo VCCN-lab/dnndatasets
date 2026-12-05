@@ -1,0 +1,8 @@
+﻿NaturalSounds165SubsetConfig
+============================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: NaturalSounds165SubsetConfig
+   :members:
+   :show-inheritance:

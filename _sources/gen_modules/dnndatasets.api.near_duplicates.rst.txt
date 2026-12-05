@@ -1,0 +1,6 @@
+﻿near\_duplicates
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: near_duplicates

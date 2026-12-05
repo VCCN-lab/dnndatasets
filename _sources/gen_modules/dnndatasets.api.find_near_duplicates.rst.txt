@@ -1,0 +1,6 @@
+﻿find\_near\_duplicates
+======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: find_near_duplicates

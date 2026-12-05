@@ -1,0 +1,8 @@
+﻿DNNDatasetLoader
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DNNDatasetLoader
+   :members:
+   :show-inheritance:

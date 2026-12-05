@@ -2,17 +2,15 @@
 ImageNet-1K: train and validation by streaming
 ==============================================
 
-This example streams three ImageNet-1K categories from both the train
-and the validation split and reads the two events files back with one
-:class:`~dnndatasets.DNNDatasetLoader`. Use it when your training loop
-needs train for gradient steps and validation for the early-stopping
-check.
+This example streams three ImageNet-1K categories from the train and
+the validation split and reads both events files back with one
+:class:`~dnndatasets.api.DNNDatasetLoader`. Use it when you train on one
+split and check early stopping on the other.
 
 With ``streaming=True`` on the subset configuration, each split is
 read row by row from the Hugging Face mirror, and only the selected
-images are written. The output shows one events file and one stimulus
-directory per split, the position in the source split each image came
-from, and the same classes on both sides.
+images are written. Each split gets its own events file and stimulus
+directory.
 
 .. note::
 
@@ -21,29 +19,26 @@ from, and the same classes on both sides.
    available, for example as the ``HF_TOKEN`` environment variable.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import DNNDatasetLoader
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.imagenet1k import (
+from dnndatasets.api import (
+    DNNDatasetLoader,
+    DownloadConfig,
     ImageNet1KDownloader,
     ImageNet1KSubsetConfig,
 )
 
 # %%
-# Stream the train and validation splits
-# --------------------------------------
-# ``files_per_category`` applies to each split, so each split holds
-# three images per category. The train split holds 1.28 M images, and a
-# stream reads it in the source's order. The three categories are the
-# first three of ImageNet's label order (tench, goldfish, great white
-# shark), which the stream reaches early when the source lists that
-# split by class.
+# Subset
+# ------
+# Name the categories and both splits. ``files_per_category`` applies to
+# each split, so each split holds three images per category. A stream
+# reads the 1.28 million training images in the source's order. The
+# three categories here (tench, goldfish and great white shark) come
+# first in ImageNet's label order, and the stream reaches them early
+# when the source lists the split by class.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -74,9 +69,9 @@ config = DownloadConfig(
 # %%
 # Download
 # --------
-# Both splits are streamed in one call. The directory name joins them
-# as ``split-train+validation``, in the order you requested them, and
-# ends in ``_stream``.
+# One call streams both splits. The directory name joins them as
+# ``split-train+validation``, in the order you requested them, and ends
+# in ``_stream``.
 
 result = ImageNet1KDownloader(config=config).download()
 dataset_dir = Path(result["dataset_dir"])
@@ -89,13 +84,12 @@ print(
 )
 
 # %%
-# Per-split counts
+# Images per split
 # ----------------
 # Each split has its own events file, and its images sit under
 # ``stimuli/<split>/``. The loader reads a split by name.
-# ``source_ref`` names the split and each image's position in it, so
-# you can find an image again in the source at the revision the set
-# records.
+# ``source_ref`` gives the split and the image's position in it. With
+# the revision the set records, it locates the image in the source.
 
 loader = DNNDatasetLoader(dataset_dir)
 print(f"Splits on disk: {loader.info.available_splits}")
@@ -110,10 +104,9 @@ for split in result["splits"]:
     print(f"  first source_ref: {events['source_ref'].iloc[0]}")
 
 # %%
-# Classes across splits
-# ---------------------
-# The events files of both splits hold the same categories, so a model
-# trained on one split is evaluated on the classes it learned.
+# Shared classes
+# --------------
+# Compare the categories in the events files of the two splits.
 
 train_classes = classes_per_split["train"]
 validation_classes = classes_per_split["validation"]

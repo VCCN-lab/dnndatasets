@@ -1,0 +1,8 @@
+﻿ImageNet1KDownloader
+====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: ImageNet1KDownloader
+   :members:
+   :show-inheritance:

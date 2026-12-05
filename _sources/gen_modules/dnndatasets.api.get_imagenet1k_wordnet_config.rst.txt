@@ -1,0 +1,6 @@
+﻿get\_imagenet1k\_wordnet\_config
+================================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: get_imagenet1k_wordnet_config

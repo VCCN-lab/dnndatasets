@@ -1,0 +1,1530 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dnndatasets.audition.natural_sounds_165 &mdash; dnndatasets 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom_rtd.css?v=c8427124" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/datatables/datatables.min.css?v=d1676c10" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/datatables/filters.css?v=2a61ebb6" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f86456c9"></script>
+      <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../../_static/datatables/datatables.min.js?v=ad2e2be3"></script>
+      <script src="../../../_static/datatables/init.js?v=88d331a3"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            dnndatasets
+              <img src="../../../_static/dnndatasets_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#source-installation">Source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#development-installation">Development installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#installation-check">Installation check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#software-containers">Software containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#docker">Docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#apptainer-and-singularity">Apptainer and Singularity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation.html#container-runs">Container runs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation.html#container-licenses">Container licenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#quick-start">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#core-concepts">Core concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#guide-pages">Guide pages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/datasets.html">Datasets and downloaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/datasets.html#datasets">Datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/datasets.html#downloader-creation">Downloader creation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/configuration.html#download-configuration">Download configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/configuration.html#subset-configuration">Subset configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/configuration.html#files-per-category-with-multiple-splits">Files per category with multiple splits</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/downloading.html">Download behavior</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#data-directory">Data directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#cache-directory">Cache directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#existing-sets">Existing sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#integrity-verification">Integrity verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#progress-output">Progress output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/downloading.html#streaming-and-bulk-retrieval">Streaming and bulk retrieval</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/selection.html">Item selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#item-references">Item references</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#item-exclusion">Item exclusion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#item-selection-within-a-class">Item selection within a class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#wordnet-class-selection">WordNet class selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/selection.html#ratio-partitioning">Ratio partitioning</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/layout.html">Directory layout</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#directory-names">Directory names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#set-contents">Set contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#metadata-files">Metadata files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/layout.html#events-files">Events files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html">Subset information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/provenance.html#split-origin">Split origin</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html#generator-record">Generator record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html#source-revision">Source revision</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/provenance.html#version-control">Version control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html">Quick start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#dataset-information">Dataset information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#events-data">Events data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#pytorch-integration">PyTorch integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#tensorflow-integration">TensorFlow integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#framework-agnostic-loading">Framework-agnostic loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/loading.html#multi-split-sets">Multi-split sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/comparison.html">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#stimulus-features">Stimulus features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#shared-items">Shared items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/comparison.html#image-diagnostics">Image diagnostics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/citation.html">Citation files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#created-files">Created files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#citation-file-access">Citation file access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#methods-section-text">Methods-section text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/citation.html#citation-references">Citation references</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../usage/troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#common-issues">Common issues</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#download-status">Download status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#best-practices">Best practices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../usage/troubleshooting.html#help">Help</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#dataset-specific-examples">Dataset-specific examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../usage.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#core-components">Core components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#downloadconfig">DownloadConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#bids-utilities">BIDS utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#new-downloaders">New downloaders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#downloader-class">Downloader class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#tests">Tests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#common-patterns">Common patterns</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#multi-part-downloads">Multi-part downloads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../architecture.html#hugging-face-streaming">Hugging Face streaming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#best-practices">Best practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/overview.html">Datasets overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#available-datasets">Available datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#registry-queries">Registry queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#datasets-by-modality">Datasets by modality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#shared-features">Shared features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#new-datasets">New datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/overview.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/vision.html">Vision datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html">ImageNet-1K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#configuration-helpers">Configuration helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#wordnet-node-selection">WordNet node selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/imagenet1k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/food101.html">Food-101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#configuration-helper">Configuration helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#semantic-groups">Semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#held-out-categories">Held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#multiple-splits">Multiple splits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/food101.html#streaming-and-bulk">Streaming and bulk</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/food101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/ecoset.html">ecoset</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/ecoset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html">DigiFace-1M (72 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#splits-and-split-ratios">Splits and split ratios</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#held-out-identities">Held-out identities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m72.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html">DigiFace-1M (5 images per identity)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#subsets-and-counts">Subsets and counts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#sequential-and-random-selection">Sequential and random selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#class-indices">Class indices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/digiface1m5.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision/things.html">THINGS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/vision/things.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/vision.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/audition.html">Audition datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/esc50.html">ESC-50</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/esc50.html#folds">Folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/esc50.html#clips-per-fold">Clips per fold</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/esc50.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/fsd50k.html">FSD50K</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#multi-label-selection">Multi-label selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#counting">Counting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/fsd50k.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html">Natural-Sounds-165</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#supercategories">Supercategories</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/natural_sounds_165.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/audioset.html">AudioSet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/audioset.html#class-quotas">Class quotas</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/audioset.html#embeddings">Embeddings</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/audioset.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition/vggsound.html">VGGSound</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#selection-parameters">Selection parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../datasets/audition/vggsound.html#counts-and-shares">Counts and shares</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/audition/vggsound.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#audio-dataset-contributions">Audio dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/audition.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../datasets/video.html">Video datasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video/hmdb51.html">HMDB51</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/hmdb51.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video/ucf101.html">UCF101</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#access">Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#download">Download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#selection-parameters">Selection parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#directory-name">Directory name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#events-columns">Events columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#gallery-examples">Gallery examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#citation-and-license">Citation and license</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../datasets/video/ucf101.html#see-also">See also</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#quick-comparison">Quick comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#datasets">Datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#output-structure">Output structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#video-dataset-contributions">Video dataset contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#dataset-requests">Dataset requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../datasets/video.html#see-also">See also</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Dataset Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../auto_examples/index.html">Examples gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#download-location">Download location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#access-tokens-and-caches">Access tokens and caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#vision">Vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#audition">Audition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#video">Video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../auto_examples/index.html#records-and-comparison">Records and comparison</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/vision/index.html">Vision</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_basic.html">DigiFace-1M: identity subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_fewshot.html">DigiFace-1M: 1-, 3- and 5-shot support sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_imbalanced.html">DigiFace-1M: balanced and imbalanced identity pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface_verification.html">DigiFace-1M: non-overlapping train and test identities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_digiface5_identities.html">DigiFace-1M5: identities drawn from one archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_basic.html">Food-101: category subset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_multisplit.html">Food-101: both published splits in one download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_imbalanced.html">Food-101: imbalanced and balanced category pools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_food101_heldout.html">Food-101: held-out cuisines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_basic.html">ImageNet-1K: categories by WordNet ID</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_multisplit.html">ImageNet-1K: train and validation by streaming</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_heldout.html">ImageNet-1K: held-out categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_imagenet1k_semantic.html">ImageNet-1K: semantic groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_ecoset_gated.html">ecoset: license-gated access</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/vision/plot_things_concepts.html">THINGS: concepts from the CC0 edition</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/audition/index.html">Audition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/video/index.html">Video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/video/plot_video_comparison.html">Video: stimulus set comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/video/plot_ucf101_classes.html">UCF101: class subset by byte range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/video/plot_hmdb51_classes.html">HMDB51: class subset by byte range</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/records/index.html">Records and comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/records/plot_diagnostics_comparison.html">Diagnostics: two-dataset comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/records/plot_provenance_version_control.html">Provenance and version control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_ref.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#module-dnndatasets.api"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.api</span></code> - Public names</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#downloaders-and-subset-configurations">Downloaders and subset configurations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ImageNet1KDownloader.html">ImageNet1KDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ImageNet1KSubsetConfig.html">ImageNet1KSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Food101Downloader.html">Food101Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Food101SubsetConfig.html">Food101SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.EcosetDownloader.html">EcosetDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.EcosetSubsetConfig.html">EcosetSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ThingsDownloader.html">ThingsDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.ThingsSubsetConfig.html">ThingsSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M72Downloader.html">DigiFace1M72Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M72SubsetConfig.html">DigiFace1M72SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M5Downloader.html">DigiFace1M5Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DigiFace1M5SubsetConfig.html">DigiFace1M5SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Esc50Downloader.html">Esc50Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Esc50SubsetConfig.html">Esc50SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Fsd50kDownloader.html">Fsd50kDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Fsd50kSubsetConfig.html">Fsd50kSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.NaturalSounds165Downloader.html">NaturalSounds165Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.NaturalSounds165SubsetConfig.html">NaturalSounds165SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.AudioSetDownloader.html">AudioSetDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.AudioSetSubsetConfig.html">AudioSetSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.VggsoundDownloader.html">VggsoundDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.VggsoundSubsetConfig.html">VggsoundSubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Hmdb51Downloader.html">Hmdb51Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Hmdb51SubsetConfig.html">Hmdb51SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Ucf101Downloader.html">Ucf101Downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.Ucf101SubsetConfig.html">Ucf101SubsetConfig</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#configuration-helpers">Configuration helpers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_imagenet1k_config.html">get_imagenet1k_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_imagenet1k_wordnet_config.html">get_imagenet1k_wordnet_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_food101_config.html">get_food101_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_digiface1m72_config.html">get_digiface1m72_config</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#configuration-and-base-classes">Configuration and base classes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DownloadConfig.html">DownloadConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.SubsetConfig.html">SubsetConfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DatasetInfo.html">DatasetInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.BaseDatasetDownloader.html">BaseDatasetDownloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.BaseDatasetInfo.html">BaseDatasetInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#registry">Registry</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.create_dataset_downloader.html">create_dataset_downloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.list_available_datasets.html">list_available_datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.print_available_datasets.html">print_available_datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_dataset_info.html">get_dataset_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_all_dataset_info.html">get_all_dataset_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.register_dataset.html">register_dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.subset_config_class.html">subset_config_class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.build_subset_config.html">build_subset_config</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.UnknownDatasetError.html">dnndatasets.api.UnknownDatasetError</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#category-search-across-datasets">Category search across datasets</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.search_categories.html">search_categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.print_category_search_results.html">print_category_search_results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.CategoryMatch.html">CategoryMatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.MultiDatasetDownloader.html">MultiDatasetDownloader</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#reading-a-set">Reading a set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.create_pytorch_dataloader.html">create_pytorch_dataloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.create_tensorflow_dataset.html">create_tensorflow_dataset</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#manifests">Manifests</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.read_manifest.html">read_manifest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.verify_manifest.html">verify_manifest</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compare_manifests.html">compare_manifests</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#citations">Citations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.generate_dataset_boilerplate.html">generate_dataset_boilerplate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.generate_boilerplate_from_download.html">generate_boilerplate_from_download</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.save_citation_boilerplate_on_download.html">save_citation_boilerplate_on_download</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#stimulus-set-comparison">Stimulus set comparison</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.describe_stimulus_set.html">describe_stimulus_set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compare_stimulus_sets.html">compare_stimulus_sets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.stimulus_features.html">stimulus_features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.plot_stimulus_comparison.html">plot_stimulus_comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.plot_raincloud_panel.html">plot_raincloud_panel</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#image-diagnostics">Image diagnostics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.run_diagnostics.html">run_diagnostics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compare_datasets.html">compare_datasets</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.plot_comparison.html">plot_comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DatasetDiagnostics.html">DatasetDiagnostics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DatasetComparison.html">DatasetComparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compute_image_stats.html">compute_image_stats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.laplacian_variance.html">laplacian_variance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compute_class_populations.html">compute_class_populations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.compute_pool_populations.html">compute_pool_populations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#filters">Filters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.filter_images_by_quality.html">filter_images_by_quality</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.filter_classes_by_population.html">filter_classes_by_population</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.match_datasets_by_property.html">match_datasets_by_property</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.FilterResult.html">FilterResult</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#shared-items">Shared items</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.find_near_duplicates.html">find_near_duplicates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.near_duplicates.html">near_duplicates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.identical_items.html">identical_items</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#download-utilities">Download utilities</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.download_file_with_progress.html">download_file_with_progress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.extract_archive.html">extract_archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.format_bytes.html">format_bytes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.get_download_cache_dir.html">get_download_cache_dir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.verify_file_integrity.html">verify_file_integrity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#access-errors">Access errors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.access.DatasetAccessError.html">dnndatasets.access.DatasetAccessError</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dataset-module-helpers">Dataset module helpers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.audioset.parse_segments_csv.html">parse_segments_csv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.audioset.parse_class_labels.html">parse_class_labels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.audioset.published_segment_count.html">published_segment_count</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.audition.vggsound.parse_vggsound_csv.html">parse_vggsound_csv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.access.requires_agreement.html">requires_agreement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-base-base-classes-and-configuration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.base</span></code> - Base classes and configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#basedatasetinfo">BaseDatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#datasetinfo">DatasetInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#subsetconfig">SubsetConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#downloadconfig">DownloadConfig</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-naming-bids-like-naming-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.naming</span></code> - BIDS-like naming utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#naming-functions">Naming functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.create_dataset_name"><code class="docutils literal notranslate"><span class="pre">create_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.parse_dataset_name"><code class="docutils literal notranslate"><span class="pre">parse_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.validate_dataset_name"><code class="docutils literal notranslate"><span class="pre">validate_dataset_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.get_dataset_summary"><code class="docutils literal notranslate"><span class="pre">get_dataset_summary()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.naming.list_dataset_variants"><code class="docutils literal notranslate"><span class="pre">list_dataset_variants()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-bids-bids-structure-utilities"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.bids</span></code> - BIDS structure utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#bids-functions">BIDS functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_bids_structure"><code class="docutils literal notranslate"><span class="pre">create_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_dataset_description"><code class="docutils literal notranslate"><span class="pre">create_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.write_dataset_description"><code class="docutils literal notranslate"><span class="pre">write_dataset_description()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_events_files"><code class="docutils literal notranslate"><span class="pre">create_events_files()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_participants_file"><code class="docutils literal notranslate"><span class="pre">create_participants_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.create_readme"><code class="docutils literal notranslate"><span class="pre">create_readme()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.validate_bids_structure"><code class="docutils literal notranslate"><span class="pre">validate_bids_structure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../api_ref.html#dnndatasets.bids.get_bids_summary"><code class="docutils literal notranslate"><span class="pre">get_bids_summary()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-registry-dataset-registry-system"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.registry</span></code> - Dataset registry system</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.register_dataset"><code class="docutils literal notranslate"><span class="pre">register_dataset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.list_available_datasets"><code class="docutils literal notranslate"><span class="pre">list_available_datasets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.create_dataset_downloader"><code class="docutils literal notranslate"><span class="pre">create_dataset_downloader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#dnndatasets.registry.print_available_datasets"><code class="docutils literal notranslate"><span class="pre">print_available_datasets()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dataset-downloaders">Dataset downloaders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-diagnostics-duplicates-shared-items-between-sets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.diagnostics.duplicates</span></code> - Shared items between sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-utils-utility-functions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.utils</span></code> - Utility functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api_ref.html#dnndatasets-cli-command-line-interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dnndatasets.cli</span></code> - Command-line interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#main-commands">Main commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#command-failures">Command failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#usage-examples">Usage examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing to dnndatasets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#ways-to-contribute">Ways to contribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#setup">Setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#development-environment">Development environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#fork-synchronization">Fork synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#new-datasets">New datasets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#feasibility">Feasibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#architecture">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#downloader-module">Downloader module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../contributing.html#template-structure">Template structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../contributing.html#configuration-helper-optional">Configuration helper (optional)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#tests">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#dataset-documentation">Dataset documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#changelog-entry">Changelog entry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#code-style">Code style</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#python-style">Python style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#code-organization">Code organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#docstring-style">Docstring style</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#naming-conventions">Naming conventions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#test-layout">Test layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#test-guidelines">Test guidelines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#running-tests">Running tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#test-markers">Test markers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#documentation">Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#documentation-layout">Documentation layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#documentation-build">Documentation build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#documentation-format">Documentation format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#pull-request-process">Pull request process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#branch">Branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#changes">Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#commit-messages">Commit messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#push-and-pull-request">Push and pull request</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#code-review">Code review</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#help">Help</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#resources">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#questions">Questions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../contributing.html#community-guidelines">Community guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../contributing.html#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#directory-names">Directory Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#refused-requests">Refused Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-fixes">Download Fixes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reading-and-checking-sets">Reading and Checking Sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#dependencies">Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#audition-datasets">Audition Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-integrity">Download Integrity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#video-datasets">Video Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#vision-datasets">Vision Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-access">Download Access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-file-improvements">Events File Improvements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#bug-fixes">Bug Fixes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#documentation-updates">Documentation Updates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#bids-inspired-layout">BIDS-Inspired Layout</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">dnndatasets</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">dnndatasets.audition.natural_sounds_165</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for dnndatasets.audition.natural_sounds_165</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Natural-Sound-165 dataset downloader.</span>
+
+<span class="sd">The 165 natural sounds stimulus set introduced in Norman-Haignere</span>
+<span class="sd">et al. (2015) and reused in Kell et al. (2018), Tuckute et al. (2023),</span>
+<span class="sd">and other auditory-cortex DNN studies. 165 clips of 2 seconds each,</span>
+<span class="sd">organised by 11 hierarchical supercategories.</span>
+
+<span class="sd">Source: http://mcdermottlab.mit.edu/svnh/Natural-Sound/Stimuli.html</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BaseDatasetDownloader</span><span class="p">,</span>
+    <span class="n">DatasetInfo</span><span class="p">,</span>
+    <span class="n">DownloadConfig</span><span class="p">,</span>
+    <span class="n">SubsetConfig</span><span class="p">,</span>
+    <span class="n">coerce_subset_config</span><span class="p">,</span>
+    <span class="n">require_positive</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..bids</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">create_bids_structure</span><span class="p">,</span>
+    <span class="n">create_dataset_description</span><span class="p">,</span>
+    <span class="n">create_events_files</span><span class="p">,</span>
+    <span class="n">write_dataset_description</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_file_with_progress</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..provenance</span><span class="w"> </span><span class="kn">import</span> <span class="n">generated_by</span><span class="p">,</span> <span class="n">subset_info</span>
+
+<span class="c1"># The eleven categories every stimulus was assigned to by raters in</span>
+<span class="c1"># Norman-Haignere et al. (2015), as the published assignment spells</span>
+<span class="c1"># them.</span>
+<span class="n">NS165_SUPERCATEGORIES</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;Music&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Song&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;EngSpeech&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;ForSpeech&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;HumVoc&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;AniVoc&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;HumNonVoc&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;AniNonVoc&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Nature&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Mechanical&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;EnvSound&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># The assignment itself, fetched from the authors&#39; repository for</span>
+<span class="c1"># the paper, which declares no licence.</span>
+<span class="n">NS165_CATEGORY_URL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;https://raw.githubusercontent.com/snormanhaignere/&quot;</span>
+    <span class="s2">&quot;natsound165-neuron2015/master/sounds/category_labels.csv&quot;</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_category_labels</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the published assignment of stimuli to categories.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    text : str</span>
+<span class="sd">        The contents of ``category_labels.csv``: one stimulus name and</span>
+<span class="sd">        its category per line.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Stimulus name, without the ``.wav`` suffix, to category.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">continue</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">category</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+        <span class="n">labels</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span> <span class="o">=</span> <span class="n">category</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">labels</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">category_of</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the category a stimulus was assigned to.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    KeyError</span>
+<span class="sd">        If the published assignment does not cover the stimulus. The</span>
+<span class="sd">        category is not guessed from the filename.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">stem</span> <span class="o">=</span> <span class="n">filename</span><span class="p">[:</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span> <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.wav&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="n">filename</span>
+    <span class="k">if</span> <span class="n">stem</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2"> is not in the published category assignment&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">labels</span><span class="p">[</span><span class="n">stem</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_supercategories</span><span class="p">(</span><span class="n">names</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check requested supercategories against the published eleven.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a name is not one of the published categories.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">NS165_SUPERCATEGORIES</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2"> are not Natural-Sounds-165 categories; the &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;published ones are </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">NS165_SUPERCATEGORIES</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+
+
+<span class="n">NS165_ARCHIVE_URL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;https://mcdermottlab.mit.edu/svnh/Natural-Sound/&quot;</span>
+    <span class="s2">&quot;Stimuli_files/naturalsounds165.zip&quot;</span>
+<span class="p">)</span>
+<span class="n">NS165_NUM_SAMPLES</span> <span class="o">=</span> <span class="mi">165</span>
+<span class="n">NS165_DURATION_S</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">NS165_SAMPLE_RATE</span> <span class="o">=</span> <span class="mi">20000</span>
+<span class="n">NS165_HOMEPAGE</span> <span class="o">=</span> <span class="s2">&quot;http://mcdermottlab.mit.edu/svnh/Natural-Sound/Stimuli.html&quot;</span>
+
+<span class="c1">#: Natural-Sounds-165 selects supercategories and the clips of each,</span>
+<span class="c1">#: where a generic configuration counts categories and files.</span>
+<span class="n">_RENAMES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;supercategories&quot;</span><span class="p">:</span> <span class="s2">&quot;categories&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;files_per_supercategory&quot;</span><span class="p">:</span> <span class="s2">&quot;files_per_category&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_refuse_generic_fields</span><span class="p">(</span><span class="n">subset_config</span><span class="p">:</span> <span class="n">SubsetConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Refuse a generic field Natural-Sounds-165 selects by another name.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``categories`` or ``files_per_category`` holds a value,</span>
+<span class="sd">        naming the field Natural-Sounds-165 reads in its place.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">own</span><span class="p">,</span> <span class="n">generic</span> <span class="ow">in</span> <span class="n">_RENAMES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">subset_config</span><span class="p">,</span> <span class="n">generic</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">generic</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> was given, and Natural-Sounds-165 &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;does not read </span><span class="si">{</span><span class="n">generic</span><span class="si">}</span><span class="s2">. Pass </span><span class="si">{</span><span class="n">own</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+
+
+<div class="viewcode-block" id="NaturalSounds165SubsetConfig">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.NaturalSounds165SubsetConfig.html#dnndatasets.api.NaturalSounds165SubsetConfig">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NaturalSounds165SubsetConfig</span><span class="p">(</span><span class="n">SubsetConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Subset configuration for the Natural-Sound-165 stimulus set.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    supercategories</span>
+<span class="sd">        The published categories to keep; all eleven when unset.</span>
+<span class="sd">    files_per_supercategory</span>
+<span class="sd">        The clips taken from each kept category, in sorted filename</span>
+<span class="sd">        order.</span>
+<span class="sd">    random_seed</span>
+<span class="sd">        Refused when given: the clips are taken in sorted filename</span>
+<span class="sd">        order, and nothing is drawn at random.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">supercategories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">files_per_supercategory</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">random_seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the selection against what the source publishes.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``categories`` or ``files_per_category`` is given,</span>
+<span class="sd">            naming ``supercategories`` or ``files_per_supercategory``,</span>
+<span class="sd">            if ``supercategories`` is empty or names an unpublished</span>
+<span class="sd">            category, ``files_per_supercategory`` is below one, or</span>
+<span class="sd">            ``random_seed`` is given.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">_refuse_generic_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;random_seed=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">random_seed</span><span class="si">}</span><span class="s2"> was given, and &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Natural-Sounds-165 draws nothing at random: the clips &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;of each category are taken in sorted filename order. &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Leave random_seed unset.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">require_positive</span><span class="p">(</span>
+            <span class="s2">&quot;files_per_supercategory&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">files_per_supercategory</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">supercategories</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">supercategories</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">&quot;supercategories names no category; leave it unset &quot;</span>
+                    <span class="s2">&quot;to keep all eleven.&quot;</span>
+                <span class="p">)</span>
+            <span class="n">resolve_supercategories</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">supercategories</span><span class="p">)</span>
+
+<div class="viewcode-block" id="NaturalSounds165SubsetConfig.to_suffix">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.NaturalSounds165SubsetConfig.html#dnndatasets.api.NaturalSounds165SubsetConfig.to_suffix">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_suffix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">include_split</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The directory-name fragment for this selection.</span>
+
+<span class="sd">        Natural-Sounds-165 is selected by supercategory, so the</span>
+<span class="sd">        elements are ``super-`` and ``fps-``; the other sets use</span>
+<span class="sd">        ``cat-`` and ``fpc-``.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">supercategories</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;super-</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">supercategories</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">files_per_supercategory</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;fps-</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">files_per_supercategory</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NaturalSounds165Downloader">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.NaturalSounds165Downloader.html#dnndatasets.api.NaturalSounds165Downloader">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NaturalSounds165Downloader</span><span class="p">(</span><span class="n">BaseDatasetDownloader</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloader for the Natural-Sound-165 stimulus set.&quot;&quot;&quot;</span>
+
+    <span class="c1">#: The configuration class this dataset selects by.</span>
+    <span class="n">subset_config_class</span> <span class="o">=</span> <span class="n">NaturalSounds165SubsetConfig</span>
+
+    <span class="n">subset_config_renames</span> <span class="o">=</span> <span class="n">_RENAMES</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">DownloadConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set up the downloader; keywords beyond ``config`` are ignored.&quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DatasetInfo</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The catalogue entry for ``natural-sounds-165``.</span>
+
+<span class="sd">        Declares what the source is and how it may be read:</span>
+<span class="sd">        its description, homepage, licence, citation, the</span>
+<span class="sd">        retrieval modes it supports and the splits it</span>
+<span class="sd">        publishes. Read by the registry and by the record</span>
+<span class="sd">        written beside every constructed dataset.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">DatasetInfo</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;natural-sounds-165&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">&quot;165 natural sounds (2 s each) used in Norman-Haignere &quot;</span>
+                <span class="s2">&quot;et al. (2015) and reused in Kell et al. (2018) and &quot;</span>
+                <span class="s2">&quot;Tuckute et al. (2023) for auditory-cortex DNN &quot;</span>
+                <span class="s2">&quot;comparisons.&quot;</span>
+            <span class="p">),</span>
+            <span class="n">homepage</span><span class="o">=</span><span class="n">NS165_HOMEPAGE</span><span class="p">,</span>
+            <span class="n">license</span><span class="o">=</span><span class="s2">&quot;Research use; see McDermott lab terms&quot;</span><span class="p">,</span>
+            <span class="n">license_id</span><span class="o">=</span><span class="s2">&quot;custom&quot;</span><span class="p">,</span>
+            <span class="n">license_url</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">&quot;http://mcdermottlab.mit.edu/svnh/Natural-Sound/Stimuli.html&quot;</span>
+            <span class="p">),</span>
+            <span class="n">citation</span><span class="o">=</span><span class="p">(</span>
+                <span class="s2">&quot;Norman-Haignere, S., Kanwisher, N. G., &amp; McDermott, &quot;</span>
+                <span class="s2">&quot;J. H. (2015). Distinct cortical pathways for music &quot;</span>
+                <span class="s2">&quot;and speech revealed by hypothesis-free voxel &quot;</span>
+                <span class="s2">&quot;decomposition. Neuron, 88(6), 1281-1296. &quot;</span>
+                <span class="s2">&quot;https://doi.org/10.1016/j.neuron.2015.11.035&quot;</span>
+            <span class="p">),</span>
+            <span class="n">size_gb</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+            <span class="n">num_samples</span><span class="o">=</span><span class="n">NS165_NUM_SAMPLES</span><span class="p">,</span>
+            <span class="c1"># The eleven categories listeners assigned the 165</span>
+            <span class="c1"># sounds to, which is what a selection names.</span>
+            <span class="n">num_classes</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">NS165_SUPERCATEGORIES</span><span class="p">),</span>
+            <span class="n">modality</span><span class="o">=</span><span class="s2">&quot;audio&quot;</span><span class="p">,</span>
+            <span class="n">source_urls</span><span class="o">=</span><span class="p">(</span><span class="n">NS165_ARCHIVE_URL</span><span class="p">,),</span>
+            <span class="n">source_ref_form</span><span class="o">=</span><span class="s2">&quot;published-filename&quot;</span><span class="p">,</span>
+            <span class="n">retrieval_modes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;bulk&quot;</span><span class="p">,),</span>
+            <span class="n">tasks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sound-event-recognition&quot;</span><span class="p">,</span> <span class="s2">&quot;neuroscience-stimuli&quot;</span><span class="p">],</span>
+            <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;audio&quot;</span><span class="p">,</span> <span class="s2">&quot;neuroscience&quot;</span><span class="p">,</span> <span class="s2">&quot;natural-sounds&quot;</span><span class="p">],</span>
+            <span class="n">has_predefined_splits</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">available_splits</span><span class="o">=</span><span class="p">[],</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_describe_and_record</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">dataset_dir</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write the description and the events files.&quot;&quot;&quot;</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="n">create_dataset_description</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+            <span class="n">authors</span><span class="o">=</span><span class="p">[</span>
+                <span class="s2">&quot;Norman-Haignere, S.&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;Kanwisher, N. G.&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;McDermott, J. H.&quot;</span><span class="p">,</span>
+            <span class="p">],</span>
+            <span class="n">license</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">license</span><span class="p">,</span>
+            <span class="n">homepage</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">homepage</span><span class="p">,</span>
+            <span class="n">citation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">citation</span><span class="p">,</span>
+            <span class="n">version</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+            <span class="n">subset_info</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">subset_info</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="p">,</span>
+                    <span class="n">source_splits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">source_splits</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">),</span>
+            <span class="n">generated_by</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">generated_by</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">write_dataset_description</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">desc</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_selected_wavs</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">allowed_supers</span><span class="p">,</span>
+        <span class="n">dataset_dir</span><span class="p">,</span>
+        <span class="n">events</span><span class="p">,</span>
+        <span class="n">files_per_super</span><span class="p">,</span>
+        <span class="n">labels</span><span class="p">,</span>
+        <span class="n">stimuli_dir</span><span class="p">,</span>
+        <span class="n">subset_config</span><span class="p">,</span>
+        <span class="n">wav_paths</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Copy each selected clip into the stimuli tree.</span>
+
+<span class="sd">        The lists passed in are appended to, which is how the</span>
+<span class="sd">        caller reads what was written.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">wav</span> <span class="ow">in</span> <span class="n">wav_paths</span><span class="p">:</span>
+            <span class="n">supercategory</span> <span class="o">=</span> <span class="n">category_of</span><span class="p">(</span><span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">allowed_supers</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">supercategory</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_supers</span>
+            <span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">cap</span> <span class="o">=</span> <span class="n">subset_config</span><span class="o">.</span><span class="n">files_per_supercategory</span>
+            <span class="k">if</span> <span class="n">cap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="n">files_per_super</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">supercategory</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">cap</span>
+            <span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">files_per_super</span><span class="p">[</span><span class="n">supercategory</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">files_per_super</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">supercategory</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="p">)</span>
+
+            <span class="n">target_path</span> <span class="o">=</span> <span class="n">stimuli_dir</span> <span class="o">/</span> <span class="n">supercategory</span> <span class="o">/</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span>
+            <span class="n">target_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">wav</span><span class="p">,</span> <span class="n">target_path</span><span class="p">)</span>
+
+            <span class="n">sr</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">channels</span> <span class="o">=</span> <span class="n">_probe_wav</span><span class="p">(</span><span class="n">target_path</span><span class="p">)</span>
+            <span class="n">duration_s</span> <span class="o">=</span> <span class="n">n_samples</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">sr</span><span class="p">)</span> <span class="k">if</span> <span class="n">sr</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="n">events</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;stim_id&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+                    <span class="s2">&quot;filename&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="s2">&quot;source_ref&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="s2">&quot;supercategory&quot;</span><span class="p">:</span> <span class="n">supercategory</span><span class="p">,</span>
+                    <span class="s2">&quot;duration_s&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">duration_s</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+                    <span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="n">sr</span><span class="p">,</span>
+                    <span class="s2">&quot;channels&quot;</span><span class="p">:</span> <span class="n">channels</span><span class="p">,</span>
+                    <span class="s2">&quot;stim_file&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">target_path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_write_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wav_paths</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="p">,</span> <span class="n">subset_config</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check the selection can be met, then write its clips.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple of (list of dict, dict)</span>
+<span class="sd">            The events rows and the clips written per supercategory.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If a selected supercategory holds fewer clips than</span>
+<span class="sd">            ``files_per_supercategory``; nothing is written then.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">allowed_supers</span> <span class="o">=</span> <span class="n">_allowed_supercategories</span><span class="p">(</span><span class="n">subset_config</span><span class="p">)</span>
+        <span class="n">_reject_short_supercategories</span><span class="p">(</span>
+            <span class="n">wav_paths</span><span class="p">,</span>
+            <span class="n">labels</span><span class="p">,</span>
+            <span class="n">allowed_supers</span><span class="p">,</span>
+            <span class="n">subset_config</span><span class="o">.</span><span class="n">files_per_supercategory</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">structure</span> <span class="o">=</span> <span class="n">create_bids_structure</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">create_stimuli_dir</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">events</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">files_per_super</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_write_selected_wavs</span><span class="p">(</span>
+            <span class="n">allowed_supers</span><span class="p">,</span>
+            <span class="n">dataset_dir</span><span class="p">,</span>
+            <span class="n">events</span><span class="p">,</span>
+            <span class="n">files_per_super</span><span class="p">,</span>
+            <span class="n">labels</span><span class="p">,</span>
+            <span class="n">structure</span><span class="p">[</span><span class="s2">&quot;stimuli&quot;</span><span class="p">],</span>
+            <span class="n">subset_config</span><span class="p">,</span>
+            <span class="n">wav_paths</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">events</span><span class="p">,</span> <span class="n">files_per_super</span>
+
+<div class="viewcode-block" id="NaturalSounds165Downloader.download">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.NaturalSounds165Downloader.html#dnndatasets.api.NaturalSounds165Downloader.download">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">output_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">DownloadConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">archive_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">category_labels_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retrieve the selected stimuli and write the dataset.</span>
+
+<span class="sd">        Returns the result dictionary, which carries ``dataset_dir`` and</span>
+<span class="sd">        this dataset&#39;s own counts. The wrapper installed by</span>
+<span class="sd">        ``BaseDatasetDownloader.__init_subclass__`` adds ``num_stimuli``,</span>
+<span class="sd">        the README, the citation material and, on request, version</span>
+<span class="sd">        control, so a subclass is responsible only for the retrieval.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No configuration provided&quot;</span><span class="p">)</span>
+
+        <span class="n">subset_config</span> <span class="o">=</span> <span class="n">_ns165_subset_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span><span class="p">)</span>
+        <span class="n">dataset_dir</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">output_dir</span> <span class="k">else</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_dataset_dir</span><span class="p">())</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">output_dir</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_existing_dataset</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;force_download&quot;</span><span class="p">)):</span>
+                <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;dataset_dir&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)}</span>
+
+        <span class="n">cache_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_cache_dir</span><span class="p">()</span>
+        <span class="n">local_archive</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">archive_path</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">archive_path</span>
+            <span class="k">else</span> <span class="n">_ensure_archive</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="c1"># The archive is one flat directory, so the category of each</span>
+        <span class="c1"># stimulus comes from the published assignment.</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">_ensure_category_labels</span><span class="p">(</span>
+            <span class="n">cache_dir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">category_labels_path</span>
+        <span class="p">)</span>
+        <span class="n">events</span><span class="p">,</span> <span class="n">files_per_super</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_write_selection</span><span class="p">(</span>
+            <span class="n">_unpack_wavs</span><span class="p">(</span><span class="n">local_archive</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">),</span>
+            <span class="n">labels</span><span class="p">,</span>
+            <span class="n">dataset_dir</span><span class="p">,</span>
+            <span class="n">subset_config</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_describe_and_record</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span>
+        <span class="n">_write_ns165_events</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">events</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;dataset_dir&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">),</span>
+            <span class="s2">&quot;num_samples&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">),</span>
+            <span class="s2">&quot;supercategories&quot;</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">files_per_super</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="NaturalSounds165Downloader.verify">
+<a class="viewcode-back" href="../../../gen_modules/dnndatasets.api.NaturalSounds165Downloader.html#dnndatasets.api.NaturalSounds165Downloader.verify">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether ``dataset_path`` holds a dataset this class wrote.</span>
+
+<span class="sd">        Natural-Sounds-165 publishes no splits, so its single events</span>
+<span class="sd">        file is named ``events_all.tsv`` and is required by name.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">dataset_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dataset_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">dataset_path</span> <span class="o">/</span> <span class="s2">&quot;dataset_description.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">dataset_path</span> <span class="o">/</span> <span class="s2">&quot;events_all.tsv&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ns165_subset_config</span><span class="p">(</span>
+    <span class="n">incoming</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">SubsetConfig</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NaturalSounds165SubsetConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a Natural-Sounds-165 configuration for whatever was passed.</span>
+
+<span class="sd">    Every field Natural-Sounds-165 declares and the caller gave is</span>
+<span class="sd">    carried over; a generic ``categories`` is read as</span>
+<span class="sd">    ``supercategories`` and ``files_per_category`` as</span>
+<span class="sd">    ``files_per_supercategory``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    incoming : SubsetConfig or None</span>
+<span class="sd">        The configuration that was passed.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    NaturalSounds165SubsetConfig</span>
+<span class="sd">        ``incoming`` when it is one, otherwise a configuration built</span>
+<span class="sd">        from the fields it holds; the defaults when it is None.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``incoming`` holds a value for a field Natural-Sounds-165</span>
+<span class="sd">        does not read.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the configuration built is refused, as</span>
+<span class="sd">        :class:`NaturalSounds165SubsetConfig` describes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">coerce_subset_config</span><span class="p">(</span>
+        <span class="n">incoming</span><span class="p">,</span> <span class="n">NaturalSounds165SubsetConfig</span><span class="p">,</span> <span class="n">renames</span><span class="o">=</span><span class="n">_RENAMES</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_allowed_supercategories</span><span class="p">(</span>
+    <span class="n">subset_config</span><span class="p">:</span> <span class="n">NaturalSounds165SubsetConfig</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">set</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the selected supercategories, or None to keep all.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    subset_config : NaturalSounds165SubsetConfig</span>
+<span class="sd">        Supplies the requested supercategory names.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    set or None</span>
+<span class="sd">        Resolved supercategory names, or None when none were named.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">subset_config</span><span class="o">.</span><span class="n">supercategories</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="n">resolve_supercategories</span><span class="p">(</span><span class="n">subset_config</span><span class="o">.</span><span class="n">supercategories</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reject_short_supercategories</span><span class="p">(</span>
+    <span class="n">wav_paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
+    <span class="n">allowed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">set</span><span class="p">],</span>
+    <span class="n">wanted</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Refuse a per-category count a selected category cannot fill.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``wanted`` is given and a selected supercategory holds</span>
+<span class="sd">        fewer clips, naming the category and what it holds.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">wanted</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">held</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">wav</span> <span class="ow">in</span> <span class="n">wav_paths</span><span class="p">:</span>
+        <span class="n">category</span> <span class="o">=</span> <span class="n">category_of</span><span class="p">(</span><span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+        <span class="n">held</span><span class="p">[</span><span class="n">category</span><span class="p">]</span> <span class="o">=</span> <span class="n">held</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">held</span> <span class="k">if</span> <span class="n">allowed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">allowed</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">held</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">wanted</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;files_per_supercategory asks for </span><span class="si">{</span><span class="n">wanted</span><span class="si">}</span><span class="s2"> clips of &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">category</span><span class="si">!r}</span><span class="s2">, which holds </span><span class="si">{</span><span class="n">held</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unpack_wavs</span><span class="p">(</span><span class="n">local_archive</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract the archive into a fresh directory and list its WAV files.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    local_archive : Path</span>
+<span class="sd">        The Natural-Sounds-165 zip archive.</span>
+<span class="sd">    cache_dir : Path</span>
+<span class="sd">        Cache directory; ``unpacked/`` under it is emptied first.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    List[Path]</span>
+<span class="sd">        The extracted WAV files, sorted.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">unpack_dir</span> <span class="o">=</span> <span class="n">cache_dir</span> <span class="o">/</span> <span class="s2">&quot;unpacked&quot;</span>
+    <span class="k">if</span> <span class="n">unpack_dir</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">unpack_dir</span><span class="p">)</span>
+    <span class="n">unpack_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">local_archive</span><span class="p">)</span> <span class="k">as</span> <span class="n">zf</span><span class="p">:</span>
+        <span class="n">zf</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">unpack_dir</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">unpack_dir</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">&quot;*.wav&quot;</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_ns165_events</span><span class="p">(</span>
+    <span class="n">dataset_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">events</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Sort the events rows and write them as the ``all`` split.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dataset_dir : Path</span>
+<span class="sd">        Dataset root.</span>
+<span class="sd">    events : List[Dict[str, Any]]</span>
+<span class="sd">        Events rows, sorted in place by supercategory and stimulus.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">events</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;supercategory&quot;</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;stim_id&quot;</span><span class="p">]))</span>
+    <span class="n">create_events_files</span><span class="p">(</span>
+        <span class="n">dataset_dir</span><span class="o">=</span><span class="n">dataset_dir</span><span class="p">,</span>
+        <span class="n">split</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">,</span>
+        <span class="n">events_data</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="n">_ns165_events_metadata</span><span class="p">(),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ensure_category_labels</span><span class="p">(</span>
+    <span class="n">cache_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">DownloadConfig</span><span class="p">,</span>
+    <span class="n">category_labels_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the published category assignment, caching the download.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cache_dir : Path</span>
+<span class="sd">        Where the fetched assignment is kept.</span>
+<span class="sd">    config : DownloadConfig</span>
+<span class="sd">        Supplies the timeout and progress setting.</span>
+<span class="sd">    category_labels_path : str, optional</span>
+<span class="sd">        A local copy to read, so nothing is fetched; ``archive_path``</span>
+<span class="sd">        does the same for the archive.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    RuntimeError</span>
+<span class="sd">        If the assignment cannot be obtained.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">category_labels_path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">parse_category_labels</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">category_labels_path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+
+    <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;category_labels.csv&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">download_file_with_progress</span><span class="p">(</span>
+            <span class="n">url</span><span class="o">=</span><span class="n">NS165_CATEGORY_URL</span><span class="p">,</span>
+            <span class="n">filepath</span><span class="o">=</span><span class="n">target</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;timeout&quot;</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span>
+            <span class="n">show_progress</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;show_progress&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;the Natural-Sounds-165 category assignment could not be &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;fetched from </span><span class="si">{</span><span class="n">NS165_CATEGORY_URL</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">parse_category_labels</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ensure_archive</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">DownloadConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the cached archive, downloading it into ``cache_dir`` first</span>
+<span class="sd">    when it is absent or empty.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If the archive cannot be downloaded.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">archive_path</span> <span class="o">=</span> <span class="n">cache_dir</span> <span class="o">/</span> <span class="s2">&quot;naturalsounds165.zip&quot;</span>
+    <span class="k">if</span> <span class="n">archive_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">archive_path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">archive_path</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">download_file_with_progress</span><span class="p">(</span>
+        <span class="n">url</span><span class="o">=</span><span class="n">NS165_ARCHIVE_URL</span><span class="p">,</span>
+        <span class="n">filepath</span><span class="o">=</span><span class="n">archive_path</span><span class="p">,</span>
+        <span class="n">timeout</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;timeout&quot;</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span>
+        <span class="n">chunk_size</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;chunk_size&quot;</span><span class="p">,</span> <span class="mi">8192</span><span class="p">),</span>
+        <span class="n">show_progress</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;show_progress&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+        <span class="n">max_retries</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;max_retries&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">archive_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Failed to download Natural-Sound-165 archive from &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">NS165_ARCHIVE_URL</span><span class="si">}</span><span class="s2">. Provide the archive locally via &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;the &#39;archive_path&#39; argument to .download() if the &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;source server is unreachable.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">archive_path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_probe_wav</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a WAV file&#39;s sample rate, frame count and channel count.&quot;&quot;&quot;</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">samplerate</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">frames</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">channels</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ns165_events_metadata</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the description of each Natural-Sounds-165 events column.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;source_ref&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">&quot;Where this item is in the source, in the form this &quot;</span>
+                <span class="s2">&quot;dataset&#39;s source_ref_form names&quot;</span>
+            <span class="p">),</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Source Reference&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;stim_id&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Unique identifier for the audio clip.&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Stimulus Identifier&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;filename&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Audio filename within the supercategory folder.&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Audio Filename&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;supercategory&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">&quot;Category listeners assigned the sound to in &quot;</span>
+                <span class="s2">&quot;Norman-Haignere et al. (2015), as the published &quot;</span>
+                <span class="s2">&quot;assignment spells it: one of &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">NS165_SUPERCATEGORIES</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="p">),</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Supercategory&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;duration_s&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Clip duration in seconds.&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Duration&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Sample rate in Hz.&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Sample Rate&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;channels&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Number of audio channels.&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Channels&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s2">&quot;stim_file&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">&quot;Relative path to the audio file from dataset root.&quot;</span>
+            <span class="p">),</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Stimulus File Path&quot;</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">}</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, VCCN-Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

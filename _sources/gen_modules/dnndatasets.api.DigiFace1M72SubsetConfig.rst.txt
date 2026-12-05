@@ -1,0 +1,8 @@
+﻿DigiFace1M72SubsetConfig
+========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DigiFace1M72SubsetConfig
+   :members:
+   :show-inheritance:

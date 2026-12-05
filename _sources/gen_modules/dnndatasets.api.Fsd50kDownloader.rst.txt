@@ -1,0 +1,8 @@
+﻿Fsd50kDownloader
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Fsd50kDownloader
+   :members:
+   :show-inheritance:

@@ -1,0 +1,8 @@
+﻿ThingsSubsetConfig
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: ThingsSubsetConfig
+   :members:
+   :show-inheritance:

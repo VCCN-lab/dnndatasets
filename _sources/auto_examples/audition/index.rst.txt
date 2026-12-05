@@ -9,8 +9,8 @@ Sound datasets: ESC-50, FSD50K, Natural-Sounds-165, AudioSet and
 VGGSound. They range from single-label environmental sounds and
 multi-label sound events to Natural-Sounds-165, a stimulus set from
 auditory fMRI. AudioSet and VGGSound are published as lists of labeled
-YouTube segments without audio, and their examples build sets that
-list the segments with their labels.
+YouTube segments without audio. Their examples build sets that list
+the segments with their labels.
 
 
 .. raw:: html
@@ -26,7 +26,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds ESC-50 stimulus sets from its published folds and compares two of them on basic audio features. Use it when you want results you can compare with published ones on ESC-50.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds ESC-50 sets from its published folds and compares two of them on basic audio features.">
 
 .. only:: html
 
@@ -43,7 +43,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the FSD50K evaluation split and counts the labels its clips carry. Use it to see how a multi-label selection behaves before you build a larger one.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads clips of three FSD50K categories from the evaluation split and counts the labels the clips carry.">
 
 .. only:: html
 
@@ -60,7 +60,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads the AudioSet eval index and lists three segments for each of three classes. Use it when you want AudioSet labels for your own pipeline; you obtain the audio yourself.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads the AudioSet eval index and lists three segments for each of three classes. The set holds labels, not audio; you obtain the audio from YouTube yourself, under YouTube&#x27;s terms.">
 
 .. only:: html
 
@@ -77,7 +77,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example lists the published categories of Natural-Sounds-165, downloads two of them, and reads back the clips with load_events. Use it when you want the stimuli of Norman-Haignere et al. (2015) grouped by the categories listeners gave them.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example lists the published categories of Natural-Sounds-165, downloads two of them and reads the clips back.">
 
 .. only:: html
 
@@ -94,7 +94,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the VGGSound test split and reads the written set back. Use it when you want VGGSound labels for your own pipeline; you fetch the audio yourself.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the VGGSound test split and reads the set back. The set lists YouTube segments with their labels; you fetch the audio yourself.">
 
 .. only:: html
 

@@ -1,0 +1,6 @@
+﻿describe\_stimulus\_set
+=======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: describe_stimulus_set

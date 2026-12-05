@@ -1,0 +1,8 @@
+﻿NaturalSounds165Downloader
+==========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: NaturalSounds165Downloader
+   :members:
+   :show-inheritance:

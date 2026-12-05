@@ -1,0 +1,6 @@
+﻿compute\_class\_populations
+===========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: compute_class_populations

@@ -1,0 +1,8 @@
+﻿MultiDatasetDownloader
+======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: MultiDatasetDownloader
+   :members:
+   :show-inheritance:

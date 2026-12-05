@@ -1,0 +1,8 @@
+﻿DigiFace1M5SubsetConfig
+=======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DigiFace1M5SubsetConfig
+   :members:
+   :show-inheritance:

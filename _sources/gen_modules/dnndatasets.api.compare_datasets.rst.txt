@@ -1,0 +1,6 @@
+﻿compare\_datasets
+=================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: compare_datasets

@@ -1,0 +1,6 @@
+﻿published\_segment\_count
+=========================
+
+.. currentmodule:: dnndatasets.audition.audioset
+
+.. autofunction:: published_segment_count

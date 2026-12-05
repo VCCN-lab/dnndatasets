@@ -1,0 +1,6 @@
+﻿list\_available\_datasets
+=========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: list_available_datasets

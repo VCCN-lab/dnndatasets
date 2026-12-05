@@ -1,0 +1,8 @@
+﻿Esc50SubsetConfig
+=================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Esc50SubsetConfig
+   :members:
+   :show-inheritance:

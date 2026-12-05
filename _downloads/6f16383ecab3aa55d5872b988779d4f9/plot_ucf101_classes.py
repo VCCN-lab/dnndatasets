@@ -2,39 +2,35 @@
 UCF101: class subset by byte range
 ==================================
 
-This example downloads four UCF101 classes at two clips each and
-measures the size of the transfer. Use it when you need a few
-action classes without fetching the whole archive.
+This example downloads two clips each of four UCF101 classes and
+measures the transfer.
 
-UCF101's publisher distributes it as a RAR archive. The Hugging Face
-mirror this package reads holds it as a single zip of 13,320 clips in
-101 class directories. Downloading all of it to use four classes
-wastes 7 GB. The package reads the archive's directory first and
-fetches only the selected clips by byte range, a few megabytes here.
-
-You read the written set back with :func:`~dnndatasets.load_events`,
-and take the clip sizes from the set's own manifest, ``checksums.tsv``,
-with :func:`~dnndatasets.read_manifest`.
+UCF101 has 13,320 clips of 101 human actions. The package reads it
+from a 7 GB zip on the Hugging Face Hub and fetches only the clips you
+select, by byte range: a few megabytes here. You read the set back with
+:func:`~dnndatasets.api.load_events`, and take the clip sizes from the
+set's manifest, ``checksums.tsv``, with
+:func:`~dnndatasets.api.read_manifest`.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import load_events, read_manifest
-from dnndatasets.base import DownloadConfig
-from dnndatasets.video.ucf101 import Ucf101Downloader, Ucf101SubsetConfig
+from dnndatasets.api import (
+    DownloadConfig,
+    Ucf101Downloader,
+    Ucf101SubsetConfig,
+    load_events,
+    read_manifest,
+)
 
 # %%
-# Choose the classes
-# ------------------
-# Four actions a model might confuse in pairs: two involve a ball, two
-# an instrument. Name the classes as the archive spells its
-# directories. Where a class holds more clips than you ask for, the
-# seed chooses which.
+# Subset
+# ------
+# Name the classes as the archive spells its directories, and the
+# number of clips per class. Where a class holds more clips than you
+# ask for, ``random_seed`` fixes which ones you get.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -61,11 +57,11 @@ print(f"Downloaded {result['num_clips']} clips "
       f"across {result['num_classes']} classes")
 
 # %%
-# Written clips
-# -------------
-# Clips land under ``stimuli/all/<class>/``, with one events file
-# describing them. The official train/test splits are published
-# separately and are not retrieved, so every clip is in one split,
+# Events file
+# -----------
+# The clips are written under ``stimuli/all/<class>/`` and listed in
+# one events file. UCF101's official train/test splits are published
+# separately and are not retrieved, so every clip is in the split
 # ``all``. ``label`` numbers the selected classes from 0 in sorted
 # order.
 
@@ -79,10 +75,9 @@ for label, group in events.groupby("class_name"):
 # %%
 # Transfer size
 # -------------
-# Only the selected clips were fetched. Their combined size is the
-# cost of the download, against 7 GB for the archive. The manifest
-# records the size of every file in the set, keyed by its path in the
-# set. That path is the ``stim_file`` each events row names.
+# Only the clips you selected are fetched, so their combined size is
+# the size of the download. The manifest holds the size of every file
+# in the set, keyed by the path the events file gives as ``stim_file``.
 
 manifest = read_manifest(dataset_dir)
 sizes = [manifest[path].size for path in events["stim_file"]]

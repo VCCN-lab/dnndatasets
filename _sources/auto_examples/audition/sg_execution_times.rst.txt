@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:07.281** total execution time for 5 files **from auto_examples/audition**:
+**00:09.777** total execution time for 5 files **from auto_examples/audition**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_audition_plot_esc50_folds.py` (``plot_esc50_folds.py``)
-     - 00:03.456
+     - 00:03.805
      - 0.0
    * - :ref:`sphx_glr_auto_examples_audition_plot_vggsound_subset.py` (``plot_vggsound_subset.py``)
-     - 00:02.025
+     - 00:02.701
      - 0.0
    * - :ref:`sphx_glr_auto_examples_audition_plot_audioset_index.py` (``plot_audioset_index.py``)
-     - 00:00.901
-     - 0.0
-   * - :ref:`sphx_glr_auto_examples_audition_plot_natural_sounds_165.py` (``plot_natural_sounds_165.py``)
-     - 00:00.478
+     - 00:01.873
      - 0.0
    * - :ref:`sphx_glr_auto_examples_audition_plot_fsd50k_multilabel.py` (``plot_fsd50k_multilabel.py``)
-     - 00:00.422
+     - 00:00.724
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_audition_plot_natural_sounds_165.py` (``plot_natural_sounds_165.py``)
+     - 00:00.673
      - 0.0

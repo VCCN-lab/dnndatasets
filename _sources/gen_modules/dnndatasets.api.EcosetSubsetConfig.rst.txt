@@ -1,0 +1,8 @@
+﻿EcosetSubsetConfig
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: EcosetSubsetConfig
+   :members:
+   :show-inheritance:

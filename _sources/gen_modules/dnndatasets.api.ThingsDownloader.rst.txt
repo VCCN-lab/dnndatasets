@@ -1,0 +1,8 @@
+﻿ThingsDownloader
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: ThingsDownloader
+   :members:
+   :show-inheritance:

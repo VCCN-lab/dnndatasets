@@ -3,14 +3,12 @@ Provenance and version control
 ==============================
 
 This example builds a small Food-101 set, reads the record it keeps
-about its own construction, and places it under DataLad version
-control. Use it when you need to rebuild a set later or show how it
-was made.
+of its own construction, and places it under DataLad version control.
 
-A list of classes is not enough to rebuild a set. The record also
-states how the classes were chosen, under which seed, and which of the
-source's splits each item came from. You read it with
-:func:`~dnndatasets.load_dataset_info`.
+To rebuild a set you need more than its list of classes. The record
+also states how the classes were chosen, under which seed, and which
+of the source's splits each item came from. You read it with
+:func:`~dnndatasets.api.load_dataset_info`.
 
 .. note::
 
@@ -18,25 +16,25 @@ source's splits each item came from. You read it with
    ``git-annex`` binary.
 """
 
-# %%
-# Imports
-# -------
 import os
 import subprocess
 import tempfile
 import warnings
 from pathlib import Path
 
-from dnndatasets.api import load_dataset_info
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.food101 import Food101Downloader, Food101SubsetConfig
+from dnndatasets.api import (
+    DownloadConfig,
+    Food101Downloader,
+    Food101SubsetConfig,
+    load_dataset_info,
+)
 
 # %%
-# Build the set
-# -------------
-# Three named categories with four images each, split three to one
+# Subset
+# ------
+# Name three categories with four images each, split three to one
 # between Food-101's ``train`` and ``test`` splits. ``split_ratios``
-# names the splits and sizes them, so ``splits`` stays unset.
+# names the splits and sizes them, so leave ``splits`` unset.
 # ``version_control=True`` places the finished set under DataLad.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
@@ -68,14 +66,14 @@ dataset_dir = Path(result["dataset_dir"])
 print(f"Built {result['num_images']} images in {dataset_dir.name}")
 
 # %%
-# Recorded specification
-# ----------------------
-# :func:`~dnndatasets.load_dataset_info` returns the ``SubsetInfo``
-# record as ``subset_info``. ``SplitOrigin`` says where each split's
-# items came from, here Food-101's own published splits.
-# ``SplitRatios`` sets how many items per class come from each: three
-# of the four from ``train`` and one from ``test``. ``ItemSelection``
-# says the items were drawn under the seed.
+# Subset record
+# -------------
+# :func:`~dnndatasets.api.load_dataset_info` returns the ``SubsetInfo``
+# record as ``subset_info``. ``SplitOrigin`` gives the source of each
+# split's items, here Food-101's published splits. ``SplitRatios``
+# gives how many items per class come from each: three of the four
+# from ``train`` and one from ``test``. ``ItemSelection`` shows that
+# the items were drawn under the seed.
 
 info = load_dataset_info(dataset_dir)
 
@@ -86,9 +84,9 @@ for key, value in sorted(info.subset_info.items()):
 # %%
 # Generator record
 # ----------------
-# ``GeneratedBy`` names the package version that built the set. It
-# keeps the configuration under its parameter names, so you can pass it
-# back as keyword arguments to rebuild the set.
+# ``GeneratedBy`` names the package version that built the set and
+# keeps the configuration under its parameter names. You can pass that
+# configuration back as keyword arguments to rebuild the set.
 
 generated = info.metadata["GeneratedBy"][0]
 print(f"\nVersion: {generated['Version']}")
@@ -99,12 +97,12 @@ for key, value in sorted(generated["Configuration"].items()):
         print(f"  {key}: {value}")
 
 # %%
-# Read the history
-# ----------------
-# The set directory is a DataLad dataset. The layout, events files
-# and description are committed to git. The images go to git-annex,
-# which records a checksum per file without committing its bytes. You
-# read the history with git itself.
+# Commit history
+# --------------
+# The set directory is a DataLad dataset. The layout, events files and
+# description are committed to git. The images go to git-annex, which
+# records a checksum per file without committing its bytes. You read
+# the history with git.
 
 print("\nCommit:")
 print(
@@ -123,10 +121,11 @@ for line in message.splitlines()[:8]:
     print(f"  {line}")
 
 # %%
-# Metadata in git, stimuli in the annex
-# -------------------------------------
-# ``git ls-files`` lists the files git tracks. The description and events
-# files are committed directly, and the images are annexed symlinks.
+# Tracked files
+# -------------
+# ``git ls-files`` lists the files git tracks. The description and
+# events files are committed directly, and the images are annexed
+# symlinks.
 
 tracked = subprocess.run(
     ["git", "ls-files"],

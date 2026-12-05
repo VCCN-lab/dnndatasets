@@ -1,0 +1,6 @@
+﻿dataset\_tree
+=============
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: dataset_tree

@@ -1,0 +1,6 @@
+﻿print\_available\_datasets
+==========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: print_available_datasets

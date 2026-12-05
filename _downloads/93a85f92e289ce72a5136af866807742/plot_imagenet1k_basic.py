@@ -2,16 +2,14 @@
 ImageNet-1K: categories by WordNet ID
 =====================================
 
-This example selects three ImageNet-1K categories by WordNet synset
-ID, streams three validation images of each from the Hugging Face
-mirror, and reads the written set back. Use it when you need a handful
-of specific categories and a few images per category, not the full
-150 GB benchmark of 1 000 categories.
+This example streams three validation images each of three
+ImageNet-1K categories, chosen by WordNet synset ID, and reads the set
+back. Use it when you need a few specific categories, not the full
+150 GB benchmark of 1,000 categories.
 
-Everything printed below comes from the set itself, read with
-:func:`~dnndatasets.load_events`. The output names the set's
-directory, the columns every ImageNet-1K events file carries, and the
-number of images per category.
+You name the categories by synset ID in ``categories``, and
+:func:`~dnndatasets.api.load_events` reads the events file of the written
+set.
 
 .. note::
 
@@ -20,29 +18,27 @@ number of images per category.
    available, for example as the ``HF_TOKEN`` environment variable.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import load_dataset_info, load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.imagenet1k import (
+from dnndatasets.api import (
+    DownloadConfig,
     ImageNet1KDownloader,
     ImageNet1KSubsetConfig,
+    load_dataset_info,
+    load_events,
 )
 
 # %%
-# Specify the slice
-# -----------------
-# Three WordNet synsets (a fish, a dog breed, a piece of equipment) and
-# three images each from the validation split. With ``streaming=True``
-# the split is read row by row, and reading stops once every category
-# holds its three images. Only part of the 50 000 validation images is
-# transferred. A stream keeps the images in the order the source lists
-# them, so the seed does not choose them.
+# Subset
+# ------
+# Name three WordNet synsets (a fish, a dog breed and a piece of
+# equipment) and three images each from the validation split. With
+# ``streaming=True`` the split is read row by row, and reading stops
+# once every category holds its three images. Only part of the 50,000
+# validation images is transferred. A stream keeps the images in the
+# order the source lists them, and the seed does not choose them.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -73,8 +69,8 @@ config = DownloadConfig(
 # %%
 # Download
 # --------
-# The directory name records the split, the number of categories, the
-# files per category and the streamed read, as ``_stream`` at its end.
+# The directory name records the split, the number of categories and
+# the images per category, and ends in ``_stream`` for a streamed read.
 
 result = ImageNet1KDownloader(config=config).download()
 dataset_dir = Path(result["dataset_dir"])
@@ -87,13 +83,13 @@ print(
 print(f"Categories: {result['categories']}")
 
 # %%
-# Written set
+# Events file
 # -----------
-# One events file per split lists every image with its synset, its
+# The events file of each split lists every image with its synset, its
 # published class name and its place in the source: ``source_ref``
 # reads ``validation:<position>``. The source is a git repository on
-# the Hugging Face Hub. The set's record names the commit the download
-# read, so you can trace a position back at that commit.
+# the Hugging Face Hub, and the set records the commit the download
+# read. You can trace a position back at that commit.
 
 info = load_dataset_info(dataset_dir)
 print(f"Splits: {info.available_splits}")
@@ -105,11 +101,11 @@ print(f"Events columns: {list(events.columns)}")
 print(f"Rows: {len(events)}")
 
 # %%
-# Per-category counts
+# Images per category
 # -------------------
-# ``files_per_category`` is the number of images taken from each
-# category, so the slice is balanced. ``class_name`` is the class name
-# ImageNet publishes, synonyms included.
+# ``files_per_category`` applies to every category, so each one holds
+# three images. ``class_name`` is the class name ImageNet publishes,
+# synonyms included.
 
 counts = events.groupby(["synset_id", "class_name"]).size()
 for (synset, name), count in counts.items():

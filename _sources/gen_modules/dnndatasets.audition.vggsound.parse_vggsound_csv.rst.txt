@@ -1,0 +1,6 @@
+﻿parse\_vggsound\_csv
+====================
+
+.. currentmodule:: dnndatasets.audition.vggsound
+
+.. autofunction:: parse_vggsound_csv

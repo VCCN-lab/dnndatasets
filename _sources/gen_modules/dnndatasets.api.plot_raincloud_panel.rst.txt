@@ -1,0 +1,6 @@
+﻿plot\_raincloud\_panel
+======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: plot_raincloud_panel

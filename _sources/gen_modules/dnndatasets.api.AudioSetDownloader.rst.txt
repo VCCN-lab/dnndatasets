@@ -1,0 +1,8 @@
+﻿AudioSetDownloader
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: AudioSetDownloader
+   :members:
+   :show-inheritance:

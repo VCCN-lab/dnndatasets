@@ -1,0 +1,6 @@
+﻿register\_dataset
+=================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: register_dataset

@@ -1,0 +1,8 @@
+﻿Ucf101Downloader
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Ucf101Downloader
+   :members:
+   :show-inheritance:

@@ -21,40 +21,31 @@
 Food-101: category subset
 =========================
 
-This example downloads three Food-101 categories at five images each
-and reads the written set back with the package's own readers. Start
-here if you are new to dnndatasets: the set shows the three things
-every stimulus set carries.
+This example downloads five images each of three Food-101 categories
+and reads the set back. If you are new to dnndatasets, start here.
 
-Food-101 ships 101 food categories at 1 000 images each. A prototype
-usually needs a handful of categories and few enough images per
-category to fit in a laptop's memory. You build such a slice with
-:class:`~dnndatasets.Food101SubsetConfig` and
-:class:`~dnndatasets.DownloadConfig`.
+Food-101 has 101 food categories with 1,000 images each. You choose
+categories and the number of images per category with
+:class:`~dnndatasets.api.Food101SubsetConfig`, and hand it to the
+downloader in a :class:`~dnndatasets.api.DownloadConfig`.
 
-Every stimulus set has a directory named after its selection, a layout
-shared by every dataset, and an events file listing every image.
-Everything printed below comes from the files the downloader wrote.
-
-.. GENERATED FROM PYTHON SOURCE LINES 22-27
-
-Imports
--------
-The downloader and its subset configuration build the set;
-:func:`~dnndatasets.dataset_tree`, :func:`~dnndatasets.load_dataset_info`
-and :func:`~dnndatasets.load_events` read it back.
-
-.. GENERATED FROM PYTHON SOURCE LINES 27-35
+.. GENERATED FROM PYTHON SOURCE LINES 13-27
 
 .. code-block:: Python
+
 
     import os
     import tempfile
     from pathlib import Path
 
-    from dnndatasets.api import dataset_tree, load_dataset_info, load_events
-    from dnndatasets.base import DownloadConfig
-    from dnndatasets.vision.food101 import Food101Downloader, Food101SubsetConfig
+    from dnndatasets.api import (
+        DownloadConfig,
+        Food101Downloader,
+        Food101SubsetConfig,
+        dataset_tree,
+        load_dataset_info,
+        load_events,
+    )
 
 
 
@@ -63,19 +54,18 @@ and :func:`~dnndatasets.load_events` read it back.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-45
+.. GENERATED FROM PYTHON SOURCE LINES 28-36
 
-Specify the slice
------------------
-Pizza, sushi and ice cream: three foods that look nothing alike. Five
-images each keeps the total under twenty, and the seed keeps the
-exact five reproducible across runs. ``split="train"`` reads only
-Food-101's published training split.
+Subset
+------
+Name the categories and the number of images per category.
+``split="train"`` reads from Food-101's training split, and
+``random_seed`` fixes which five images you get.
 
-Each run of this example downloads to a fresh directory. A download
-refuses a directory that already holds a dataset.
+A download stops if its directory already holds a dataset, so each
+run of this example writes to a new directory.
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-70
+.. GENERATED FROM PYTHON SOURCE LINES 36-61
 
 .. code-block:: Python
 
@@ -86,7 +76,7 @@ refuses a directory that already holds a dataset.
     example_root = Path(os.environ.get("DNNDATASETS_EXAMPLE_DIR", default_root))
     example_root.mkdir(parents=True, exist_ok=True)
 
-    # The gallery shows this run directory as ``<data>``.
+    # In the output below, ``<data>`` stands for this directory.
     data_dir = Path(
         tempfile.mkdtemp(prefix="food101-basic-", dir=example_root)
     )
@@ -111,16 +101,16 @@ refuses a directory that already holds a dataset.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-77
+.. GENERATED FROM PYTHON SOURCE LINES 62-68
 
 Download
 --------
-The slice comes from Food-101's Hugging Face mirror. The first run
-fetches the split's parquet files and caches them, and the fifteen
-images are extracted from those files. Later runs read the cache.
-The result names the set's directory and counts the images written.
+The images come from Food-101's copy on the Hugging Face Hub. The
+first run downloads the training split's parquet files and caches
+them; later runs read the cache. The result holds the set's directory
+and the number of images written.
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-86
+.. GENERATED FROM PYTHON SOURCE LINES 68-77
 
 .. code-block:: Python
 
@@ -152,19 +142,18 @@ The result names the set's directory and counts the images written.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-96
+.. GENERATED FROM PYTHON SOURCE LINES 78-86
 
-Written set
------------
-The directory name, ``ds-food101_split-train_cat-3_fpc-5``, encodes
-the selection: the split, the number of categories and the files per
-category. Inside, the images sit under ``stimuli/<split>/<category>/``,
-next to one events file per split, the citation files under
-``sourcedata/``, ``dataset_description.json`` and ``checksums.tsv``.
-:func:`~dnndatasets.dataset_tree` draws the layout and summarizes
-crowded directories.
+Set layout
+----------
+The directory name, ``ds-food101_split-train_cat-3_fpc-5``, records
+the split, the number of categories and the images per category.
+:func:`~dnndatasets.api.dataset_tree` prints the layout every dataset
+shares: the images under ``stimuli/<split>/<category>/``, one events
+file per split, the citation files under ``sourcedata/``,
+``dataset_description.json`` and ``checksums.tsv``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-99
+.. GENERATED FROM PYTHON SOURCE LINES 86-89
 
 .. code-block:: Python
 
@@ -215,18 +204,17 @@ crowded directories.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-108
+.. GENERATED FROM PYTHON SOURCE LINES 90-97
 
 Events file
 -----------
-:func:`~dnndatasets.load_dataset_info` lists the set's splits, one per
-events file, and :func:`~dnndatasets.load_events` reads one as a
-DataFrame. Each row is one image: its category folder, numeric label
-and readable class name, its split, its position in the source split
-(``identifier``, repeated in ``source_ref``) and its file. Reading the
-events file is the quickest way to check the subset's contents.
+:func:`~dnndatasets.api.load_dataset_info` lists the set's splits, and
+:func:`~dnndatasets.api.load_events` reads the events file of one split as
+a DataFrame. Each row describes one image: its category folder, label
+and class name, its split, its position in the source split
+(``identifier``, repeated in ``source_ref``) and its file.
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-117
+.. GENERATED FROM PYTHON SOURCE LINES 97-106
 
 .. code-block:: Python
 
@@ -255,16 +243,15 @@ events file is the quickest way to check the subset's contents.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 118-124
+.. GENERATED FROM PYTHON SOURCE LINES 107-112
 
-Per-category counts
+Images per category
 -------------------
-``files_per_category`` applies to each category, so the slice is
-balanced: every category below holds five images. ``class_name`` is
-the category with its underscores replaced, so ``ice_cream`` reads
-``ice cream``.
+``files_per_category`` applies to every category, so each one holds
+five images. ``class_name`` spells the category with spaces:
+``ice_cream`` becomes ``ice cream``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 124-131
+.. GENERATED FROM PYTHON SOURCE LINES 112-119
 
 .. code-block:: Python
 
@@ -296,7 +283,7 @@ the category with its underscores replaced, so ``ice_cream`` reads
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.144 seconds)
+   **Total running time of the script:** (0 minutes 4.542 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_food101_basic.py:

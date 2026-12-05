@@ -1,0 +1,6 @@
+﻿match\_datasets\_by\_property
+=============================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: match_datasets_by_property

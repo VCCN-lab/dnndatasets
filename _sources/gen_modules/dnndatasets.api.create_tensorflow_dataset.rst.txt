@@ -1,0 +1,6 @@
+﻿create\_tensorflow\_dataset
+===========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: create_tensorflow_dataset

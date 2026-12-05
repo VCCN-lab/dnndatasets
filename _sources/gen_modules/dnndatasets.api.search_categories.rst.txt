@@ -1,0 +1,6 @@
+﻿search\_categories
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: search_categories

@@ -1,0 +1,6 @@
+﻿print\_category\_search\_results
+================================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: print_category_search_results

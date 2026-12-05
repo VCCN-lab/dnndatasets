@@ -1,0 +1,6 @@
+﻿get\_download\_cache\_dir
+=========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: get_download_cache_dir

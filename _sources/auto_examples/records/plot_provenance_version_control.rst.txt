@@ -22,28 +22,22 @@ Provenance and version control
 ==============================
 
 This example builds a small Food-101 set, reads the record it keeps
-about its own construction, and places it under DataLad version
-control. Use it when you need to rebuild a set later or show how it
-was made.
+of its own construction, and places it under DataLad version control.
 
-A list of classes is not enough to rebuild a set. The record also
-states how the classes were chosen, under which seed, and which of the
-source's splits each item came from. You read it with
-:func:`~dnndatasets.load_dataset_info`.
+To rebuild a set you need more than its list of classes. The record
+also states how the classes were chosen, under which seed, and which
+of the source's splits each item came from. You read it with
+:func:`~dnndatasets.api.load_dataset_info`.
 
 .. note::
 
    Version control needs the ``version-control`` extra and the
    ``git-annex`` binary.
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-24
-
-Imports
--------
-
-.. GENERATED FROM PYTHON SOURCE LINES 24-34
+.. GENERATED FROM PYTHON SOURCE LINES 18-32
 
 .. code-block:: Python
+
 
     import os
     import subprocess
@@ -51,9 +45,12 @@ Imports
     import warnings
     from pathlib import Path
 
-    from dnndatasets.api import load_dataset_info
-    from dnndatasets.base import DownloadConfig
-    from dnndatasets.vision.food101 import Food101Downloader, Food101SubsetConfig
+    from dnndatasets.api import (
+        DownloadConfig,
+        Food101Downloader,
+        Food101SubsetConfig,
+        load_dataset_info,
+    )
 
 
 
@@ -62,16 +59,16 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-41
+.. GENERATED FROM PYTHON SOURCE LINES 33-39
 
-Build the set
--------------
-Three named categories with four images each, split three to one
+Subset
+------
+Name three categories with four images each, split three to one
 between Food-101's ``train`` and ``test`` splits. ``split_ratios``
-names the splits and sizes them, so ``splits`` stays unset.
+names the splits and sizes them, so leave ``splits`` unset.
 ``version_control=True`` places the finished set under DataLad.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-70
+.. GENERATED FROM PYTHON SOURCE LINES 39-68
 
 .. code-block:: Python
 
@@ -126,18 +123,18 @@ names the splits and sizes them, so ``splits`` stays unset.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-79
+.. GENERATED FROM PYTHON SOURCE LINES 69-77
 
-Recorded specification
-----------------------
-:func:`~dnndatasets.load_dataset_info` returns the ``SubsetInfo``
-record as ``subset_info``. ``SplitOrigin`` says where each split's
-items came from, here Food-101's own published splits.
-``SplitRatios`` sets how many items per class come from each: three
-of the four from ``train`` and one from ``test``. ``ItemSelection``
-says the items were drawn under the seed.
+Subset record
+-------------
+:func:`~dnndatasets.api.load_dataset_info` returns the ``SubsetInfo``
+record as ``subset_info``. ``SplitOrigin`` gives the source of each
+split's items, here Food-101's published splits. ``SplitRatios``
+gives how many items per class come from each: three of the four
+from ``train`` and one from ``test``. ``ItemSelection`` shows that
+the items were drawn under the seed.
 
-.. GENERATED FROM PYTHON SOURCE LINES 79-86
+.. GENERATED FROM PYTHON SOURCE LINES 77-84
 
 .. code-block:: Python
 
@@ -171,15 +168,15 @@ says the items were drawn under the seed.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-92
+.. GENERATED FROM PYTHON SOURCE LINES 85-90
 
 Generator record
 ----------------
-``GeneratedBy`` names the package version that built the set. It
-keeps the configuration under its parameter names, so you can pass it
-back as keyword arguments to rebuild the set.
+``GeneratedBy`` names the package version that built the set and
+keeps the configuration under its parameter names. You can pass that
+configuration back as keyword arguments to rebuild the set.
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-101
+.. GENERATED FROM PYTHON SOURCE LINES 90-99
 
 .. code-block:: Python
 
@@ -215,16 +212,16 @@ back as keyword arguments to rebuild the set.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-108
+.. GENERATED FROM PYTHON SOURCE LINES 100-106
 
-Read the history
-----------------
-The set directory is a DataLad dataset. The layout, events files
-and description are committed to git. The images go to git-annex,
-which records a checksum per file without committing its bytes. You
-read the history with git itself.
+Commit history
+--------------
+The set directory is a DataLad dataset. The layout, events files and
+description are committed to git. The images go to git-annex, which
+records a checksum per file without committing its bytes. You read
+the history with git.
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-125
+.. GENERATED FROM PYTHON SOURCE LINES 106-123
 
 .. code-block:: Python
 
@@ -255,7 +252,7 @@ read the history with git itself.
 
 
     Commit:
-    7255cea Add stimulus set built with dnndatasets 0.1.0
+    73540f3 Add stimulus set built with dnndatasets 0.1.0
 
     The commit message records the configuration:
       Add stimulus set built with dnndatasets 0.1.0
@@ -270,14 +267,15 @@ read the history with git itself.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 126-130
+.. GENERATED FROM PYTHON SOURCE LINES 124-129
 
-Metadata in git, stimuli in the annex
--------------------------------------
-``git ls-files`` lists the files git tracks. The description and events
-files are committed directly, and the images are annexed symlinks.
+Tracked files
+-------------
+``git ls-files`` lists the files git tracks. The description and
+events files are committed directly, and the images are annexed
+symlinks.
 
-.. GENERATED FROM PYTHON SOURCE LINES 130-146
+.. GENERATED FROM PYTHON SOURCE LINES 129-145
 
 .. code-block:: Python
 
@@ -318,7 +316,7 @@ files are committed directly, and the images are annexed symlinks.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.433 seconds)
+   **Total running time of the script:** (0 minutes 5.003 seconds)
 
 
 .. _sphx_glr_download_auto_examples_records_plot_provenance_version_control.py:

@@ -22,48 +22,39 @@ AudioSet: labeled segments without audio
 ========================================
 
 This example downloads the AudioSet ``eval`` index and lists three
-segments for each of three classes. Use it when you want AudioSet
-labels for your own pipeline; you obtain the audio yourself.
+segments for each of three classes. The set holds labels, not audio;
+you obtain the audio from YouTube yourself, under YouTube's terms.
 
 AudioSet labels ten-second YouTube segments with 527 sound classes
-from the AudioSet ontology. Google publishes it as a segment CSV per
-split, a class vocabulary, the ontology and VGGish embeddings. Google
-publishes no audio: the clips stay on YouTube, and their copyright
-stays with the people who uploaded them.
+from the AudioSet ontology. Google publishes a segment CSV per split,
+a class vocabulary, the ontology and VGGish embeddings, and no audio:
+the clips stay on YouTube, and their copyright stays with the people
+who uploaded them. You select classes with
+:class:`~dnndatasets.api.AudioSetSubsetConfig` and read the set back with
+:func:`~dnndatasets.api.dataset_tree`, ``parse_segments_csv``,
+``parse_class_labels`` and :func:`~dnndatasets.api.load_events`.
 
-A download therefore writes labels, not audio. It copies the published
-index under ``sourcedata/audioset/`` with its licenses and a record of
-where it was fetched, and lists the selected segments in one events
-file per split. Getting the audio from YouTube, under YouTube's terms,
-is your own step.
-
-You read the set back with :func:`~dnndatasets.dataset_tree`, the
-package's own parsers and :func:`~dnndatasets.load_events`. The output
-shows a set with no ``stimuli/`` directory, segments carrying several
-labels each, and how those labels count towards the per-class number.
-
-.. GENERATED FROM PYTHON SOURCE LINES 28-30
-
-Imports
--------
-
-.. GENERATED FROM PYTHON SOURCE LINES 30-44
+.. GENERATED FROM PYTHON SOURCE LINES 18-36
 
 .. code-block:: Python
+
 
     import os
     import tempfile
     from pathlib import Path
 
-    from dnndatasets.api import dataset_tree, load_events
-    from dnndatasets.audition.audioset import (
+    from dnndatasets.api import (
         AudioSetDownloader,
         AudioSetSubsetConfig,
+        DownloadConfig,
+        dataset_tree,
+        load_events,
+    )
+    from dnndatasets.audition.audioset import (
         parse_class_labels,
         parse_segments_csv,
         published_segment_count,
     )
-    from dnndatasets.base import DownloadConfig
 
 
 
@@ -72,17 +63,17 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-52
+.. GENERATED FROM PYTHON SOURCE LINES 37-44
 
-Choose the classes
-------------------
-Name classes by their ontology identifier, as the vocabulary spells
+Classes
+-------
+You name classes by their ontology identifier, as the vocabulary spells
 them: ``/m/09x0r`` is Speech, ``/m/04rlf`` Music and ``/m/0bt9lr``
 Dog. ``files_per_category=3`` lists at most three segments for each.
 ``eval`` is the default split and the smallest; ``unbalanced_train``
 alone is a 101 MB CSV of about two million rows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-72
+.. GENERATED FROM PYTHON SOURCE LINES 44-64
 
 .. code-block:: Python
 
@@ -113,17 +104,17 @@ alone is a 101 MB CSV of about two million rows.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-80
+.. GENERATED FROM PYTHON SOURCE LINES 65-72
 
 Download
 --------
 The split's segment CSV, the class vocabulary and the ontology are
 fetched whole, and the segments are selected from them.
-``num_segments`` counts the segments listed. ``num_stimuli`` counts
-the rows of the events files, as it does for every dataset; here each
+``num_segments`` counts the segments listed, and ``num_stimuli``
+counts the rows of the events files, as for every dataset. Here each
 row is a segment.
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-89
+.. GENERATED FROM PYTHON SOURCE LINES 72-81
 
 .. code-block:: Python
 
@@ -144,9 +135,9 @@ row is a segment.
 
  .. code-block:: none
 
-    eval_segments.csv:   0%|          | 0.00/1.14M [00:00<?, ?B/s]    eval_segments.csv: 100%|██████████| 1.14M/1.14M [00:00<00:00, 120MB/s]
-    class_labels_indices.csv:   0%|          | 0.00/14.7k [00:00<?, ?B/s]    class_labels_indices.csv: 100%|██████████| 14.7k/14.7k [00:00<00:00, 13.4MB/s]
-    ontology.json: 0.00B [00:00, ?B/s]    ontology.json: 343kB [00:00, 15.2MB/s]
+    eval_segments.csv:   0%|          | 0.00/1.14M [00:00<?, ?B/s]    eval_segments.csv:   4%|▍         | 49.2k/1.14M [00:00<00:02, 391kB/s]    eval_segments.csv:   8%|▊         | 90.1k/1.14M [00:00<00:02, 384kB/s]    eval_segments.csv:  19%|█▊        | 213k/1.14M [00:00<00:01, 699kB/s]     eval_segments.csv:  34%|███▍      | 393k/1.14M [00:00<00:00, 1.09MB/s]    eval_segments.csv:  64%|██████▍   | 737k/1.14M [00:00<00:00, 1.88MB/s]    eval_segments.csv: 100%|██████████| 1.14M/1.14M [00:00<00:00, 1.87MB/s]
+    class_labels_indices.csv:   0%|          | 0.00/14.7k [00:00<?, ?B/s]    class_labels_indices.csv: 100%|██████████| 14.7k/14.7k [00:00<00:00, 18.1MB/s]
+    ontology.json: 0.00B [00:00, ?B/s]    ontology.json: 343kB [00:00, 77.1MB/s]
     Set: ds-audioset_cat-m09x0r+m04rlf+m0bt9lr_fpc-3
     Segments listed: 7
     num_stimuli: 7
@@ -155,17 +146,17 @@ row is a segment.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-97
+.. GENERATED FROM PYTHON SOURCE LINES 82-89
 
-Written set
------------
-There is no ``stimuli/`` directory. The published files sit under
+Set layout
+----------
+The set has no ``stimuli/`` directory. The published files sit under
 ``sourcedata/audioset/``, next to ``LICENSE`` and ``README.txt``.
 ``LICENSE`` names the two licenses that apply: CC BY 4.0 for the
 segments and the vocabulary, CC BY-SA 4.0 for the ontology.
 ``README.txt`` records where and when the files were fetched.
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-100
+.. GENERATED FROM PYTHON SOURCE LINES 89-92
 
 .. code-block:: Python
 
@@ -202,15 +193,15 @@ segments and the vocabulary, CC BY-SA 4.0 for the ontology.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-106
+.. GENERATED FROM PYTHON SOURCE LINES 93-98
 
 Published index
 ---------------
-Each segment CSV states its own coverage in a comment line. Where that
-figure disagrees with the dataset page, the package goes by the CSV.
-The vocabulary maps every class identifier to its display name.
+Each segment CSV states its own coverage in a comment line, and
+dnndatasets goes by that figure where it disagrees with the dataset
+page. The vocabulary maps every class identifier to its display name.
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-118
+.. GENERATED FROM PYTHON SOURCE LINES 98-110
 
 .. code-block:: Python
 
@@ -244,18 +235,17 @@ The vocabulary maps every class identifier to its display name.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-127
+.. GENERATED FROM PYTHON SOURCE LINES 111-118
 
 Events file
 -----------
 One row per segment: the YouTube identifier, the start and end
 second, and every class the segment carries. ``category`` holds the
-display names and ``label_ids`` the identifiers, in the same order.
-Both are separated by ``;``, since a display name may contain a
-comma. ``source_ref`` names the segment as
-``<video_id>@<start>-<end>``.
+display names and ``label_ids`` the identifiers, in the same order,
+both separated by ``;`` since a display name may contain a comma.
+``source_ref`` names the segment as ``<video_id>@<start>-<end>``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 127-136
+.. GENERATED FROM PYTHON SOURCE LINES 118-127
 
 .. code-block:: Python
 
@@ -286,15 +276,15 @@ comma. ``source_ref`` names the segment as
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-142
+.. GENERATED FROM PYTHON SOURCE LINES 128-133
 
 Labels per segment
 ------------------
 A kept segment keeps its whole label set, so the rows carry more
-classes than the three you requested. The count below is the number
-of labels on each listed segment.
+classes than the three you requested. Below is the number of labels
+on each listed segment.
 
-.. GENERATED FROM PYTHON SOURCE LINES 142-146
+.. GENERATED FROM PYTHON SOURCE LINES 133-137
 
 .. code-block:: Python
 
@@ -319,17 +309,17 @@ of labels on each listed segment.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 147-154
+.. GENERATED FROM PYTHON SOURCE LINES 138-145
 
-Per-class counts
-----------------
-A segment counts towards each requested class it carries. Once any of
-its requested classes has its three, the segment is skipped. A
-segment labeled Speech and Music therefore uses one place of each,
-and a class can end with fewer than three. The other classes on a
-kept segment are neither counted nor capped.
+Segments per class
+------------------
+A segment counts towards each requested class it carries, and is
+skipped once any of its requested classes has its three. A segment
+labeled Speech and Music uses one place of each, so a class can end
+with fewer than three. The other classes on a kept segment are
+neither counted nor capped.
 
-.. GENERATED FROM PYTHON SOURCE LINES 154-158
+.. GENERATED FROM PYTHON SOURCE LINES 145-149
 
 .. code-block:: Python
 
@@ -355,7 +345,7 @@ kept segment are neither counted nor capped.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.901 seconds)
+   **Total running time of the script:** (0 minutes 1.873 seconds)
 
 
 .. _sphx_glr_download_auto_examples_audition_plot_audioset_index.py:

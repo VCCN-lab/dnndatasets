@@ -1,0 +1,6 @@
+﻿compare\_manifests
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: compare_manifests

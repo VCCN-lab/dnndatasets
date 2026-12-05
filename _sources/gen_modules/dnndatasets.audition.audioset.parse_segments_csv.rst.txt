@@ -1,0 +1,6 @@
+﻿parse\_segments\_csv
+====================
+
+.. currentmodule:: dnndatasets.audition.audioset
+
+.. autofunction:: parse_segments_csv

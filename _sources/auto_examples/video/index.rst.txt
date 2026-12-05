@@ -6,8 +6,8 @@ Video
 -----
 
 Video datasets: HMDB51 and UCF101. Each is published as one large zip
-archive, and dnndatasets reads only the clips you select from it, so
-a set of a few classes downloads only those clips.
+archive. dnndatasets reads only the clips you select from it, so a set
+of a few classes downloads only those clips.
 
 
 .. raw:: html
@@ -23,7 +23,7 @@ a set of a few classes downloads only those clips.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds two small HMDB51 sets with different actions and compares them on basic features read from the video containers. Use it to check that two video sets differ in content only, and not in format.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads two small HMDB51 sets with different actions and compares them on basic features read from the video containers. Use it to check that two video sets differ in content, not in format.">
 
 .. only:: html
 
@@ -40,7 +40,7 @@ a set of a few classes downloads only those clips.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads four UCF101 classes at two clips each and measures the size of the transfer. Use it when you need a few action classes without fetching the whole archive.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads two clips each of four UCF101 classes and measures the transfer.">
 
 .. only:: html
 
@@ -57,7 +57,7 @@ a set of a few classes downloads only those clips.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example draws three HMDB51 classes at two clips each, measures the size of the transfer, and builds a second set of the same classes that shares no clip with the first. Use it when you need a few action classes without fetching the whole archive.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads two clips each of three HMDB51 classes and measures the transfer. It then builds a second set of the same classes that shares no clip with the first.">
 
 .. only:: html
 

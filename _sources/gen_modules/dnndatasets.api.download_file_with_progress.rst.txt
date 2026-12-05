@@ -1,0 +1,6 @@
+﻿download\_file\_with\_progress
+==============================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: download_file_with_progress

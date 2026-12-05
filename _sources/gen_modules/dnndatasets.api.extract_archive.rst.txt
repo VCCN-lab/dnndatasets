@@ -1,0 +1,6 @@
+﻿extract\_archive
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: extract_archive

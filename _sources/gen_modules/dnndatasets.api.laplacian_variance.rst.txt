@@ -1,0 +1,6 @@
+﻿laplacian\_variance
+===================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: laplacian_variance

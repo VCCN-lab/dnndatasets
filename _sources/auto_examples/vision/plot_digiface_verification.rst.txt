@@ -22,42 +22,36 @@ DigiFace-1M: non-overlapping train and test identities
 ======================================================
 
 This example builds a DigiFace-1M training set and a test set that
-shares none of its identities. Use it to set up a face verification
-experiment, where the model sees identities at test time that it never
-trained on and decides if two images show the same person.
+shares none of its identities.
 
-Different random seeds do not guarantee different identities. The test
-set is therefore built with ``exclude_existing_dataset``, which reads
-the identities of the training set on disk and leaves them out. The
-events files, read with :func:`~dnndatasets.load_events`, confirm it:
-the last lines print the identities the two sets share, none, and a
-``Disjoint`` flag.
+In a face verification experiment, the model sees identities at test
+time that it never trained on and decides if two images show the same
+person. Different random seeds do not guarantee different identities,
+so you build the test set with ``exclude_existing_dataset``, which
+reads the identities of the training set on disk and leaves them out.
+:func:`~dnndatasets.api.load_events` reads both sets back.
 
 .. note::
 
-   The archive holding the identities is fetched whole, about 2.9 GB
-   for subset 1. Every DigiFace example reads it from one shared cache
-   directory, so it is fetched once.
+   A download fetches the whole archive that holds your identities,
+   about 2.9 GB for subset 1. Every DigiFace example reads it from one
+   shared cache directory, so it is fetched once.
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-27
-
-Imports
--------
-
-.. GENERATED FROM PYTHON SOURCE LINES 27-39
+.. GENERATED FROM PYTHON SOURCE LINES 21-34
 
 .. code-block:: Python
+
 
     import os
     import tempfile
     from pathlib import Path
 
-    from dnndatasets.api import load_events
-    from dnndatasets.base import DownloadConfig
-    from dnndatasets.vision.digiface1m72 import (
+    from dnndatasets.api import (
         DigiFace1M72Downloader,
         DigiFace1M72SubsetConfig,
+        DownloadConfig,
         get_digiface1m72_config,
+        load_events,
     )
 
 
@@ -67,14 +61,14 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-44
+.. GENERATED FROM PYTHON SOURCE LINES 35-39
 
-Download location
------------------
-Both sets come from the first archive and go to directories of their
-own, with the archive read from the shared cache.
+Run directory
+-------------
+Both sets draw from the first archive, read from the shared cache,
+and each writes to a directory of its own.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-55
+.. GENERATED FROM PYTHON SOURCE LINES 39-50
 
 .. code-block:: Python
 
@@ -96,14 +90,14 @@ own, with the archive read from the shared cache.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-60
+.. GENERATED FROM PYTHON SOURCE LINES 51-55
 
-Download the training pool
---------------------------
-Three identities, five images each. Any identity in this set is one
-the model learns, so none of them may appear on the test side.
+Training set
+------------
+Three identities with five images each. The model learns these
+identities, so none of them may appear in the test set.
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-76
+.. GENERATED FROM PYTHON SOURCE LINES 55-71
 
 .. code-block:: Python
 
@@ -141,17 +135,17 @@ the model learns, so none of them may appear on the test side.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-84
+.. GENERATED FROM PYTHON SOURCE LINES 72-79
 
-Download the held-out verification pool
----------------------------------------
-Two identities, three images each. ``exclude_existing_dataset`` reads
-the identities out of the training set on disk, and the draw replaces
-any of them with an identity the training set does not hold.
-``get_digiface1m72_config`` attaches that exclusion to the subset
-configuration.
+Test set
+--------
+Two identities with three images each. ``get_digiface1m72_config``
+attaches ``exclude_existing_dataset`` to the subset configuration.
+The exclusion reads the identities of the training set on disk, and
+the draw replaces any of them with an identity the training set does
+not hold.
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-97
+.. GENERATED FROM PYTHON SOURCE LINES 79-92
 
 .. code-block:: Python
 
@@ -186,13 +180,13 @@ configuration.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-101
+.. GENERATED FROM PYTHON SOURCE LINES 93-96
 
 Identity sets
 -------------
-The identities read back from the two events files.
+The identities in each events file, and those the two sets share.
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-114
+.. GENERATED FROM PYTHON SOURCE LINES 96-109
 
 .. code-block:: Python
 
@@ -229,7 +223,7 @@ The identities read back from the two events files.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.698 seconds)
+   **Total running time of the script:** (0 minutes 2.587 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface_verification.py:

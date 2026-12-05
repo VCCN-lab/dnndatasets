@@ -1,0 +1,8 @@
+﻿DigiFace1M72Downloader
+======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DigiFace1M72Downloader
+   :members:
+   :show-inheritance:

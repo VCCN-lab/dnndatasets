@@ -1,0 +1,6 @@
+﻿read\_manifest
+==============
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: read_manifest

@@ -3,48 +3,40 @@ AudioSet: labeled segments without audio
 ========================================
 
 This example downloads the AudioSet ``eval`` index and lists three
-segments for each of three classes. Use it when you want AudioSet
-labels for your own pipeline; you obtain the audio yourself.
+segments for each of three classes. The set holds labels, not audio;
+you obtain the audio from YouTube yourself, under YouTube's terms.
 
 AudioSet labels ten-second YouTube segments with 527 sound classes
-from the AudioSet ontology. Google publishes it as a segment CSV per
-split, a class vocabulary, the ontology and VGGish embeddings. Google
-publishes no audio: the clips stay on YouTube, and their copyright
-stays with the people who uploaded them.
-
-A download therefore writes labels, not audio. It copies the published
-index under ``sourcedata/audioset/`` with its licenses and a record of
-where it was fetched, and lists the selected segments in one events
-file per split. Getting the audio from YouTube, under YouTube's terms,
-is your own step.
-
-You read the set back with :func:`~dnndatasets.dataset_tree`, the
-package's own parsers and :func:`~dnndatasets.load_events`. The output
-shows a set with no ``stimuli/`` directory, segments carrying several
-labels each, and how those labels count towards the per-class number.
+from the AudioSet ontology. Google publishes a segment CSV per split,
+a class vocabulary, the ontology and VGGish embeddings, and no audio:
+the clips stay on YouTube, and their copyright stays with the people
+who uploaded them. You select classes with
+:class:`~dnndatasets.api.AudioSetSubsetConfig` and read the set back with
+:func:`~dnndatasets.api.dataset_tree`, ``parse_segments_csv``,
+``parse_class_labels`` and :func:`~dnndatasets.api.load_events`.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import dataset_tree, load_events
-from dnndatasets.audition.audioset import (
+from dnndatasets.api import (
     AudioSetDownloader,
     AudioSetSubsetConfig,
+    DownloadConfig,
+    dataset_tree,
+    load_events,
+)
+from dnndatasets.audition.audioset import (
     parse_class_labels,
     parse_segments_csv,
     published_segment_count,
 )
-from dnndatasets.base import DownloadConfig
 
 # %%
-# Choose the classes
-# ------------------
-# Name classes by their ontology identifier, as the vocabulary spells
+# Classes
+# -------
+# You name classes by their ontology identifier, as the vocabulary spells
 # them: ``/m/09x0r`` is Speech, ``/m/04rlf`` Music and ``/m/0bt9lr``
 # Dog. ``files_per_category=3`` lists at most three segments for each.
 # ``eval`` is the default split and the smallest; ``unbalanced_train``
@@ -74,8 +66,8 @@ config = DownloadConfig(
 # --------
 # The split's segment CSV, the class vocabulary and the ontology are
 # fetched whole, and the segments are selected from them.
-# ``num_segments`` counts the segments listed. ``num_stimuli`` counts
-# the rows of the events files, as it does for every dataset; here each
+# ``num_segments`` counts the segments listed, and ``num_stimuli``
+# counts the rows of the events files, as for every dataset. Here each
 # row is a segment.
 
 result = AudioSetDownloader(config=config).download()
@@ -87,9 +79,9 @@ print(f"num_stimuli: {result['num_stimuli']}")
 print(f"Splits: {result['splits']}")
 
 # %%
-# Written set
-# -----------
-# There is no ``stimuli/`` directory. The published files sit under
+# Set layout
+# ----------
+# The set has no ``stimuli/`` directory. The published files sit under
 # ``sourcedata/audioset/``, next to ``LICENSE`` and ``README.txt``.
 # ``LICENSE`` names the two licenses that apply: CC BY 4.0 for the
 # segments and the vocabulary, CC BY-SA 4.0 for the ontology.
@@ -100,9 +92,9 @@ print(dataset_tree(dataset_dir))
 # %%
 # Published index
 # ---------------
-# Each segment CSV states its own coverage in a comment line. Where that
-# figure disagrees with the dataset page, the package goes by the CSV.
-# The vocabulary maps every class identifier to its display name.
+# Each segment CSV states its own coverage in a comment line, and
+# dnndatasets goes by that figure where it disagrees with the dataset
+# page. The vocabulary maps every class identifier to its display name.
 
 source = dataset_dir / "sourcedata" / "audioset"
 segments = parse_segments_csv(source / "eval_segments.csv")
@@ -120,10 +112,9 @@ for mid in requested:
 # -----------
 # One row per segment: the YouTube identifier, the start and end
 # second, and every class the segment carries. ``category`` holds the
-# display names and ``label_ids`` the identifiers, in the same order.
-# Both are separated by ``;``, since a display name may contain a
-# comma. ``source_ref`` names the segment as
-# ``<video_id>@<start>-<end>``.
+# display names and ``label_ids`` the identifiers, in the same order,
+# both separated by ``;`` since a display name may contain a comma.
+# ``source_ref`` names the segment as ``<video_id>@<start>-<end>``.
 
 events = load_events(dataset_dir, split="eval")
 
@@ -137,20 +128,20 @@ print(
 # Labels per segment
 # ------------------
 # A kept segment keeps its whole label set, so the rows carry more
-# classes than the three you requested. The count below is the number
-# of labels on each listed segment.
+# classes than the three you requested. Below is the number of labels
+# on each listed segment.
 
 labels_per_row = events["label_ids"].str.split(";").str.len()
 print(labels_per_row.value_counts().sort_index().to_string())
 
 # %%
-# Per-class counts
-# ----------------
-# A segment counts towards each requested class it carries. Once any of
-# its requested classes has its three, the segment is skipped. A
-# segment labeled Speech and Music therefore uses one place of each,
-# and a class can end with fewer than three. The other classes on a
-# kept segment are neither counted nor capped.
+# Segments per class
+# ------------------
+# A segment counts towards each requested class it carries, and is
+# skipped once any of its requested classes has its three. A segment
+# labeled Speech and Music uses one place of each, so a class can end
+# with fewer than three. The other classes on a kept segment are
+# neither counted nor capped.
 
 for mid in requested:
     carrying = [mid in ids.split(";") for ids in events["label_ids"]]

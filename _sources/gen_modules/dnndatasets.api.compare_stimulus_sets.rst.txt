@@ -1,0 +1,6 @@
+﻿compare\_stimulus\_sets
+=======================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: compare_stimulus_sets

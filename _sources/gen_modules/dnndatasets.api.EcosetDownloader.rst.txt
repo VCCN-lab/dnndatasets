@@ -1,0 +1,8 @@
+﻿EcosetDownloader
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: EcosetDownloader
+   :members:
+   :show-inheritance:

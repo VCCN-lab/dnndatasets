@@ -1381,7 +1381,6 @@ Resources
 
 - **Documentation**: https://VCCN-lab.github.io/dnndatasets
 - **Issues**: https://github.com/VCCN-lab/dnndatasets/issues
-- **Discussions**: https://github.com/VCCN-lab/dnndatasets/discussions
 
 Questions
 ^^^^^^^^^

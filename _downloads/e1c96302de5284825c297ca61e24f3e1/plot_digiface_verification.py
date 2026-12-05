@@ -3,44 +3,39 @@ DigiFace-1M: non-overlapping train and test identities
 ======================================================
 
 This example builds a DigiFace-1M training set and a test set that
-shares none of its identities. Use it to set up a face verification
-experiment, where the model sees identities at test time that it never
-trained on and decides if two images show the same person.
+shares none of its identities.
 
-Different random seeds do not guarantee different identities. The test
-set is therefore built with ``exclude_existing_dataset``, which reads
-the identities of the training set on disk and leaves them out. The
-events files, read with :func:`~dnndatasets.load_events`, confirm it:
-the last lines print the identities the two sets share, none, and a
-``Disjoint`` flag.
+In a face verification experiment, the model sees identities at test
+time that it never trained on and decides if two images show the same
+person. Different random seeds do not guarantee different identities,
+so you build the test set with ``exclude_existing_dataset``, which
+reads the identities of the training set on disk and leaves them out.
+:func:`~dnndatasets.api.load_events` reads both sets back.
 
 .. note::
 
-   The archive holding the identities is fetched whole, about 2.9 GB
-   for subset 1. Every DigiFace example reads it from one shared cache
-   directory, so it is fetched once.
+   A download fetches the whole archive that holds your identities,
+   about 2.9 GB for subset 1. Every DigiFace example reads it from one
+   shared cache directory, so it is fetched once.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
-from dnndatasets.api import load_events
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.digiface1m72 import (
+from dnndatasets.api import (
     DigiFace1M72Downloader,
     DigiFace1M72SubsetConfig,
+    DownloadConfig,
     get_digiface1m72_config,
+    load_events,
 )
 
 # %%
-# Download location
-# -----------------
-# Both sets come from the first archive and go to directories of their
-# own, with the archive read from the shared cache.
+# Run directory
+# -------------
+# Both sets draw from the first archive, read from the shared cache,
+# and each writes to a directory of its own.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -53,10 +48,10 @@ run_dir = Path(
 )
 
 # %%
-# Download the training pool
-# --------------------------
-# Three identities, five images each. Any identity in this set is one
-# the model learns, so none of them may appear on the test side.
+# Training set
+# ------------
+# Three identities with five images each. The model learns these
+# identities, so none of them may appear in the test set.
 
 train_config = DownloadConfig(
     data_dir=run_dir / "train",
@@ -74,13 +69,13 @@ train_result = DigiFace1M72Downloader(config=train_config).download()
 train_dir = Path(train_result["dataset_dir"])
 
 # %%
-# Download the held-out verification pool
-# ---------------------------------------
-# Two identities, three images each. ``exclude_existing_dataset`` reads
-# the identities out of the training set on disk, and the draw replaces
-# any of them with an identity the training set does not hold.
-# ``get_digiface1m72_config`` attaches that exclusion to the subset
-# configuration.
+# Test set
+# --------
+# Two identities with three images each. ``get_digiface1m72_config``
+# attaches ``exclude_existing_dataset`` to the subset configuration.
+# The exclusion reads the identities of the training set on disk, and
+# the draw replaces any of them with an identity the training set does
+# not hold.
 
 test_config = DownloadConfig(
     data_dir=run_dir / "test",
@@ -97,7 +92,7 @@ test_dir = Path(test_result["dataset_dir"])
 # %%
 # Identity sets
 # -------------
-# The identities read back from the two events files.
+# The identities in each events file, and those the two sets share.
 
 identities = {}
 for name, dataset_dir in (("Train", train_dir), ("Test", test_dir)):

@@ -2,43 +2,41 @@
 FSD50K: multi-label clips
 =========================
 
-This example downloads a small selection of the FSD50K evaluation split
-and counts the labels its clips carry. Use it to see how a multi-label
-selection behaves before you build a larger one.
+This example downloads clips of three FSD50K categories from the
+evaluation split and counts the labels the clips carry.
 
 FSD50K clips carry one or more labels from the AudioSet ontology. A
-clip kept for one of its labels keeps all of them, so a multi-label
-selection holds more labels than you asked for. Here three categories
-are selected, and every label of every kept clip comes along. The
-labels are read with :func:`~dnndatasets.load_events` from the events
-file the download wrote.
+clip kept for one of its labels keeps all of them, so the set holds
+more labels than the categories you select. You select categories with
+:class:`~dnndatasets.api.Fsd50kSubsetConfig` and read the labels with
+:func:`~dnndatasets.api.load_events`.
 
 .. note::
 
-   FSD50K is published on Zenodo as archives with no per-category
-   download. The evaluation audio is a two-part split archive of
-   several GB. It is fetched, merged and unpacked once into a cache
-   directory that later runs reuse. Merging needs the ``zip`` command
-   line tool.
+   FSD50K is published on Zenodo as archives, with no download per
+   category. The evaluation audio is a split archive in two parts,
+   several GB in all. It is fetched, merged and unpacked once into a
+   cache directory that later runs reuse. Merging needs the ``zip``
+   command line tool.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from collections import Counter
 from pathlib import Path
 
-from dnndatasets.api import load_events
-from dnndatasets.audition.fsd50k import Fsd50kDownloader, Fsd50kSubsetConfig
-from dnndatasets.base import DownloadConfig
+from dnndatasets.api import (
+    DownloadConfig,
+    Fsd50kDownloader,
+    Fsd50kSubsetConfig,
+    load_events,
+)
 
 # %%
-# Select categories in a multi-label set
-# --------------------------------------
-# Three of the 200 categories, drawn under the seed, and three clips
-# for each. A clip is kept when any of its labels is among the three,
+# Subset
+# ------
+# You draw three of the 200 categories under the seed and ask for three
+# clips each. A clip is kept when any of its labels is among the three,
 # and its full label set is written out. A clip counts towards every
 # label it carries. A selected category that labels fewer clips than
 # ``files_per_category`` raises an error.
@@ -72,8 +70,8 @@ config = DownloadConfig(
 # The ground truth and the evaluation audio come from the Zenodo
 # record. Each file is checked against the MD5 sum the record
 # publishes, and a mismatch raises an error. ``samples_per_split``
-# counts the clips written per split, and ``vocabulary`` is the
-# dataset's full class list.
+# counts the clips written per split, and ``vocabulary`` lists every
+# class of the dataset.
 
 result = Fsd50kDownloader(config=config).download()
 dataset_dir = Path(result["dataset_dir"])
@@ -84,14 +82,14 @@ print(f"Clips per split: {result['samples_per_split']}")
 print(f"Vocabulary: {len(result['vocabulary'])} classes")
 
 # %%
-# Written events
-# --------------
+# Events file
+# -----------
 # The published ground truth separates labels with commas. The events
-# file separates them with semicolons, the separator the package uses
-# for every multi-valued column. The row printed is the clip carrying
-# the most labels. The published ground truth also gives a clip the
-# ontology classes above its own: a clip labeled ``Meow`` also carries
-# ``Cat``, ``Domestic_animals_and_pets`` and ``Animal``.
+# file separates them with semicolons, as in every multi-valued column
+# dnndatasets writes. The row printed is the clip with the most labels.
+# The ground truth also gives a clip the ontology classes above its
+# own: a clip labeled ``Meow`` also carries ``Cat``,
+# ``Domestic_animals_and_pets`` and ``Animal``.
 
 events = load_events(dataset_dir, split="eval")
 labels = events["labels"].str.split(";")
@@ -104,7 +102,7 @@ print(f"\nA multi-label row reads:\n  {most_labeled}")
 # %%
 # Labels per clip
 # ---------------
-# The number of labels each written clip carries.
+# The number of labels on each clip in the set.
 
 labels_per_clip = labels.str.len().value_counts().sort_index()
 for count, clips in labels_per_clip.items():
@@ -113,9 +111,9 @@ for count, clips in labels_per_clip.items():
 # %%
 # Label frequencies
 # -----------------
-# Every label the written clips carry, with the number of clips it
-# labels. The three selected categories label at least three clips
-# each. The other labels came along with the clips kept for them.
+# Every label on the clips in the set, with the number of clips it
+# labels. Each selected category labels at least three clips; the
+# other labels came along with the clips kept for them.
 
 frequencies = Counter(label for clip in labels for label in clip)
 print(

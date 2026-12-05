@@ -1,0 +1,8 @@
+﻿FilterResult
+============
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: FilterResult
+   :members:
+   :show-inheritance:

@@ -2,18 +2,17 @@
 ImageNet-1K: semantic groups
 ============================
 
-This example selects ImageNet-1K categories by semantic group, such as
-fish or tools, streams two groups, and compares their images on basic
+This example selects ImageNet-1K categories by semantic group, streams
+the fish and the tools group, and compares their images on basic
 features. Use it when your experiment needs "all fish" or "every tool"
-and you do not want to write out every synset ID by hand.
+without a list of synset IDs.
 
-ImageNet's 1 000 categories sit in a WordNet hierarchy: mammals, birds,
-fish, vehicles, food. ``semantic_categories`` expands a group the
-package defines into its categories. Two groups can differ in
-resolution or luminance as well as in content.
-:func:`~dnndatasets.compare_stimulus_sets` and
-:func:`~dnndatasets.plot_stimulus_comparison` show how large those
-differences are before you compare a model on the two groups.
+ImageNet's 1,000 categories sit in a WordNet hierarchy, and
+``semantic_categories`` expands a group the package defines into its
+categories. Two groups can differ in resolution or luminance as well as
+in content. :func:`~dnndatasets.api.compare_stimulus_sets` and
+:func:`~dnndatasets.api.plot_stimulus_comparison` show these differences
+before you compare a model on the two groups.
 
 .. note::
 
@@ -22,9 +21,6 @@ differences are before you compare a model on the two groups.
    available, for example as the ``HF_TOKEN`` environment variable.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
@@ -32,22 +28,20 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 from dnndatasets.api import (
+    DownloadConfig,
+    ImageNet1KDownloader,
+    ImageNet1KSubsetConfig,
     compare_stimulus_sets,
     load_events,
     plot_stimulus_comparison,
 )
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.imagenet1k import (
-    IMAGENET1K_SEMANTIC_CATEGORIES,
-    ImageNet1KDownloader,
-    ImageNet1KSubsetConfig,
-)
+from dnndatasets.vision.imagenet1k import IMAGENET1K_SEMANTIC_CATEGORIES
 
 # %%
-# Available groups
-# ----------------
-# The groups the package defines, with the number of categories each
-# one expands to.
+# Semantic groups
+# ---------------
+# ``IMAGENET1K_SEMANTIC_CATEGORIES`` lists the groups you can request,
+# with the number of categories in each.
 
 print("Available semantic categories:")
 for category_name, info in IMAGENET1K_SEMANTIC_CATEGORIES.items():
@@ -58,12 +52,12 @@ for category_name, info in IMAGENET1K_SEMANTIC_CATEGORIES.items():
     )
 
 # %%
-# Download two groups
-# -------------------
-# ``semantic_categories`` expands a group into every category it holds:
-# 16 for fish, 14 for tools. Two validation images per category keep
-# each set small. Each group is a stimulus set of its own, in a
-# directory of its own.
+# Download
+# --------
+# Pass a group to ``semantic_categories`` to download every category it
+# holds: 16 for fish, 14 for tools. Each group takes two validation
+# images per category and becomes a stimulus set in a directory of its
+# own.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -94,11 +88,11 @@ for group in ("fish", "tools"):
     group_dirs[group] = Path(result["dataset_dir"])
 
 # %%
-# Written groups
-# --------------
-# Each group's events file lists the categories it expanded to. The
-# directory name carries the group as ``group-fish`` and the number of
-# categories as ``cat-16``.
+# Categories per group
+# --------------------
+# The events file of each group lists the categories it expanded to.
+# The directory name carries the group as ``group-fish`` and the number
+# of categories as ``cat-16``.
 
 for group, dataset_dir in group_dirs.items():
     events = load_events(dataset_dir, split="validation")
@@ -108,12 +102,12 @@ for group, dataset_dir in group_dirs.items():
     print(f"  first categories: {names[:4]}")
 
 # %%
-# Compare the features
-# --------------------
-# :func:`~dnndatasets.compare_stimulus_sets` reads the stimuli each
-# set's events files name, detects that both hold images, and
+# Feature means
+# -------------
+# :func:`~dnndatasets.api.compare_stimulus_sets` reads the stimuli named in
+# each set's events files, detects that both hold images, and
 # summarizes resolution, aspect ratio, luminance and contrast per set.
-# The table prints the mean of every feature per group and the
+# The table lists the mean of every feature per group and the
 # difference, fish minus tools. Width and height are in pixels,
 # luminance and contrast on the 0 to 255 gray scale.
 
@@ -134,10 +128,9 @@ for feature in sorted(comparison["sets"]["a"]):
     )
 
 # %%
-# Plot the distributions
-# ----------------------
-# A difference of means hides how the values spread.
-# :func:`~dnndatasets.plot_stimulus_comparison` draws each feature as a
+# Feature distributions
+# ---------------------
+# :func:`~dnndatasets.api.plot_stimulus_comparison` draws each feature as a
 # raincloud per group: a half violin for the distribution, a box for
 # its quartiles, and one point per image. Overlapping clouds mean the
 # groups differ little in that feature. Separated clouds mean a model

@@ -1,0 +1,8 @@
+﻿Hmdb51SubsetConfig
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Hmdb51SubsetConfig
+   :members:
+   :show-inheritance:

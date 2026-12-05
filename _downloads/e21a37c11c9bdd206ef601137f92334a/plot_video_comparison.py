@@ -2,44 +2,39 @@
 Video: stimulus set comparison
 ==============================
 
-This example builds two small HMDB51 sets with different actions and
-compares them on basic features read from the video containers. Use it
-to check that two video sets differ in content only, and not in format.
+This example downloads two small HMDB51 sets with different actions
+and compares them on basic features read from the video containers.
+Use it to check that two video sets differ in content, not in format.
 
-Clips of different resolution, frame rate or length are the video
-equivalent of comparing images at two resolutions. Such a difference
-is easy to mistake for an effect of your manipulation.
-:func:`~dnndatasets.compare_stimulus_sets` reports the mean and spread
+A difference in resolution, frame rate or clip length is easy to
+mistake for an effect of your manipulation.
+:func:`~dnndatasets.api.compare_stimulus_sets` reports the mean and spread
 of every feature in each set, and
-:func:`~dnndatasets.plot_stimulus_comparison` draws their
-distributions.
-
-Both sets are downloaded. HMDB51's publisher distributes it as RAR
-archives. The Hugging Face mirror read here holds it as a single zip of
-AVI clips in one directory per class, read by byte range, so only the
-selected clips of the 2.1 GB archive are transferred.
+:func:`~dnndatasets.api.plot_stimulus_comparison` draws their
+distributions. Only the selected clips of the 2.1 GB HMDB51 archive
+are downloaded.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from dnndatasets.api import compare_stimulus_sets, plot_stimulus_comparison
-from dnndatasets.base import DownloadConfig
-from dnndatasets.video.hmdb51 import Hmdb51Downloader, Hmdb51SubsetConfig
+from dnndatasets.api import (
+    DownloadConfig,
+    Hmdb51Downloader,
+    Hmdb51SubsetConfig,
+    compare_stimulus_sets,
+    plot_stimulus_comparison,
+)
 
 # %%
-# Build two sets
-# --------------
-# Two actions each, two clips per action. The seed fixes which clips,
-# so the comparison is the same on every rebuild. Set A holds gestures
-# made in place and set B holds riding, so the two differ in content as
-# a manipulation would.
+# Two sets
+# --------
+# Each set holds two actions with two clips each, and ``random_seed``
+# fixes which clips you get. Set A holds gestures made in place and set
+# B holds riding.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -65,9 +60,9 @@ for classes in (["wave", "clap"], ["ride_horse", "ride_bike"]):
 first, second = set_dirs
 
 # %%
-# Compare the sets
-# ----------------
-# The comparison reads each set's events files and takes its features
+# Comparison
+# ----------
+# The comparison reads each set's events files and takes the features
 # from the container metadata, without decoding any frames.
 #
 # .. note::
@@ -83,9 +78,10 @@ print(f"Clips: {result['n_stimuli']}")
 # %%
 # Feature differences
 # -------------------
-# Each feature's mean in both sets, and the difference of the means.
-# HMDB51 clips are height-normalized but not width-normalized, so width
-# and duration vary between any two selections while height does not.
+# The table lists each feature's mean in both sets and the difference
+# of the means. HMDB51 clips are height-normalized but not
+# width-normalized, so width and duration vary between any two
+# selections while height does not.
 
 header = f"{'feature':12s} {'set A':>12s} {'set B':>12s} {'A - B':>12s}"
 print(f"\n{header}")
@@ -101,9 +97,8 @@ for feature in sorted(result["sets"]["a"]):
 # %%
 # Spread
 # ------
-# A difference of means says little without its spread. The table lists
-# each feature's standard deviation within each set, followed by the
-# range of the clip durations.
+# This table lists each feature's standard deviation within each set,
+# followed by the range of the clip durations.
 
 header = f"{'feature':12s} {'sd A':>12s} {'sd B':>12s}"
 print(f"\n{header}")
@@ -121,12 +116,12 @@ for name in ("a", "b"):
     )
 
 # %%
-# Plot the distributions
-# ----------------------
-# :func:`~dnndatasets.plot_stimulus_comparison` draws every feature as a
+# Distributions
+# -------------
+# :func:`~dnndatasets.api.plot_stimulus_comparison` draws every feature as a
 # raincloud per set: a half violin for the distribution, a box for its
 # quartiles, and one point per clip. With two clips per action the
-# clouds are thin, but the points show each clip.
+# violins are narrow, and the points show each clip.
 
 fig = plot_stimulus_comparison(first, second, labels=("set A", "set B"))
 plt.show()

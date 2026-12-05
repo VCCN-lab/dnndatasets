@@ -1,0 +1,6 @@
+﻿dnndatasets.api.UnknownDatasetError
+===================================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoexception:: UnknownDatasetError

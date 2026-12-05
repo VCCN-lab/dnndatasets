@@ -1,0 +1,6 @@
+﻿compute\_image\_stats
+=====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: compute_image_stats

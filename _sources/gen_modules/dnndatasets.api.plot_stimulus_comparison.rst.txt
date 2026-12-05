@@ -1,0 +1,6 @@
+﻿plot\_stimulus\_comparison
+==========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: plot_stimulus_comparison

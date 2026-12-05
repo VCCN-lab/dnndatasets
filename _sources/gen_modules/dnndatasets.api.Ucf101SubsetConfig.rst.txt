@@ -1,0 +1,8 @@
+﻿Ucf101SubsetConfig
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Ucf101SubsetConfig
+   :members:
+   :show-inheritance:

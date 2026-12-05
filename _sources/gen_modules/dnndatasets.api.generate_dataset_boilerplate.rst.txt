@@ -1,0 +1,6 @@
+﻿generate\_dataset\_boilerplate
+==============================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: generate_dataset_boilerplate

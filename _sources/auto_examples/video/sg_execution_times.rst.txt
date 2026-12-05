@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:40.870** total execution time for 3 files **from auto_examples/video**:
+**00:33.464** total execution time for 3 files **from auto_examples/video**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_video_plot_hmdb51_classes.py` (``plot_hmdb51_classes.py``)
-     - 00:17.662
+     - 00:13.635
      - 0.0
    * - :ref:`sphx_glr_auto_examples_video_plot_video_comparison.py` (``plot_video_comparison.py``)
-     - 00:12.483
+     - 00:11.062
      - 0.0
    * - :ref:`sphx_glr_auto_examples_video_plot_ucf101_classes.py` (``plot_ucf101_classes.py``)
-     - 00:10.724
+     - 00:08.767
      - 0.0

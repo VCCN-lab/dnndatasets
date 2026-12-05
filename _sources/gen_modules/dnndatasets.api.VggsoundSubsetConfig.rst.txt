@@ -1,0 +1,8 @@
+﻿VggsoundSubsetConfig
+====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: VggsoundSubsetConfig
+   :members:
+   :show-inheritance:

@@ -1,0 +1,6 @@
+﻿generate\_boilerplate\_from\_download
+=====================================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: generate_boilerplate_from_download

@@ -1,0 +1,6 @@
+﻿format\_bytes
+=============
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: format_bytes

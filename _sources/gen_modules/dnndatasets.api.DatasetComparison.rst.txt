@@ -1,0 +1,8 @@
+﻿DatasetComparison
+=================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: DatasetComparison
+   :members:
+   :show-inheritance:

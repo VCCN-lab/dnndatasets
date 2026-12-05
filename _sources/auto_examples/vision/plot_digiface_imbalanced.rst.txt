@@ -21,35 +21,25 @@
 DigiFace-1M: balanced and imbalanced identity pools
 ===================================================
 
-This example builds a balanced DigiFace-1M pool and a skewed one, then
-measures the skew from the events files. Use it when you want to test
-how a face recognition model copes with uneven identity counts.
+This example builds a balanced DigiFace-1M pool and a skewed one, and
+measures the skew from their events files.
 
-Real face recognition data is rarely balanced: some identities carry
-hundreds of photos, others only a handful. A direct test is to train
-on a skewed pool from the start. ``files_per_category`` sets one count
-for every identity in a download, so the skewed pool is assembled from
-two downloads with different counts.
-
-The events files, read with :func:`~dnndatasets.load_events`, give the
-images per identity. The ratio of the largest identity to the
-smallest, printed last, is 1.0 for the balanced pool and 2.5 for the
-skewed one.
+Real face recognition data is rarely balanced: some identities have
+hundreds of photos, others only a handful. ``files_per_category`` sets
+one count for every identity in a download, so you assemble the skewed
+pool from two downloads with different counts.
+:func:`~dnndatasets.api.load_events` reads the images per identity back.
 
 .. note::
 
-   The archive holding the identities is fetched whole, about 2.9 GB
-   for subset 1. Every DigiFace example reads it from one shared cache
-   directory, so it is fetched once.
+   A download fetches the whole archive that holds your identities,
+   about 2.9 GB for subset 1. Every DigiFace example reads it from one
+   shared cache directory, so it is fetched once.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-30
-
-Imports
--------
-
-.. GENERATED FROM PYTHON SOURCE LINES 30-44
+.. GENERATED FROM PYTHON SOURCE LINES 20-35
 
 .. code-block:: Python
+
 
     import os
     import tempfile
@@ -57,12 +47,12 @@ Imports
 
     import pandas as pd
 
-    from dnndatasets.api import load_events
-    from dnndatasets.base import DownloadConfig
-    from dnndatasets.vision.digiface1m72 import (
+    from dnndatasets.api import (
         DigiFace1M72Downloader,
         DigiFace1M72SubsetConfig,
+        DownloadConfig,
         get_digiface1m72_config,
+        load_events,
     )
 
 
@@ -72,14 +62,14 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-49
+.. GENERATED FROM PYTHON SOURCE LINES 36-40
 
-Download location
------------------
-Every pool comes from the first archive and goes to a directory of
-its own, with the archive read from the shared cache.
+Run directory
+-------------
+Every download draws from the first archive, read from the shared
+cache, and writes to a directory of its own.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-60
+.. GENERATED FROM PYTHON SOURCE LINES 40-51
 
 .. code-block:: Python
 
@@ -101,14 +91,14 @@ its own, with the archive read from the shared cache.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-65
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
 
-Download the balanced pool
---------------------------
-Three identities, five images each. Every class carries the same
-weight when a loss is averaged over the batch.
+Balanced pool
+-------------
+Three identities with five images each. Every identity carries the
+same weight when a loss is averaged over the batch.
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-81
+.. GENERATED FROM PYTHON SOURCE LINES 56-72
 
 .. code-block:: Python
 
@@ -146,17 +136,17 @@ weight when a loss is averaged over the batch.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-89
+.. GENERATED FROM PYTHON SOURCE LINES 73-80
 
-Download the imbalanced pool
-----------------------------
-Two identities with five images, then two further identities with two
-images. Different seeds do not guarantee different identities, so the
-second part is built with ``get_digiface1m72_config`` and
-``exclude_existing_dataset`` pointing at the first. That leaves the
-first part's identities out.
+Imbalanced pool
+---------------
+Two identities with five images, then two more with two images.
+Different seeds do not guarantee different identities, so you build
+the second part with ``get_digiface1m72_config`` and point
+``exclude_existing_dataset`` at the first. The second part then
+leaves out the first part's identities.
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-113
+.. GENERATED FROM PYTHON SOURCE LINES 80-104
 
 .. code-block:: Python
 
@@ -208,16 +198,16 @@ first part's identities out.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-120
+.. GENERATED FROM PYTHON SOURCE LINES 105-111
 
 Images per identity
 -------------------
 The counts come from the events files. The ratio of the largest
-identity to the smallest is the skew a trainer sees. The imbalanced
-pool holds four identities, none of them in both parts, as the
-exclusion above guarantees.
+identity to the smallest is the skew a trainer sees: 1.0 for the
+balanced pool and 2.5 for the imbalanced one, whose four identities
+appear in only one part each.
 
-.. GENERATED FROM PYTHON SOURCE LINES 120-134
+.. GENERATED FROM PYTHON SOURCE LINES 111-125
 
 .. code-block:: Python
 
@@ -263,7 +253,7 @@ exclusion above guarantees.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.604 seconds)
+   **Total running time of the script:** (0 minutes 3.875 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface_imbalanced.py:

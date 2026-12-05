@@ -1,0 +1,6 @@
+﻿filter\_classes\_by\_population
+===============================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: filter_classes_by_population

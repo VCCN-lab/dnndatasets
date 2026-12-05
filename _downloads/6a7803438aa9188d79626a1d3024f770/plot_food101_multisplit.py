@@ -3,42 +3,35 @@ Food-101: both published splits in one download
 ===============================================
 
 This example downloads Food-101's ``train`` and ``test`` splits in one
-call and reads both back with one loader. Use it when your training
-loop needs both splits in the same layout, so that swapping one for
-the other changes nothing but the file being read.
+call and reads both back with one
+:class:`~dnndatasets.api.DNNDatasetLoader`.
 
-Food-101 publishes exactly two splits. Asking for both writes them
-side by side under a single dataset directory, with the same directory
-structure, the same events columns and the same label mapping.
-
-You download five categories at three images per split, list the
-splits the set holds, and read both events files with one
-:class:`~dnndatasets.DNNDatasetLoader`. The output shows that
-``files_per_category`` applies to each split, and that the two splits
-agree on every category's label.
+Food-101 publishes two splits. When you request both, they are written
+side by side in one dataset directory, with the same layout, the same
+events columns and the same labels. ``files_per_category`` applies to
+each split.
 """
 
-# %%
-# Imports
-# -------
 import os
 import tempfile
 from pathlib import Path
 
 import pandas as pd
 
-from dnndatasets.api import DNNDatasetLoader
-from dnndatasets.base import DownloadConfig
-from dnndatasets.vision.food101 import Food101Downloader, Food101SubsetConfig
+from dnndatasets.api import (
+    DNNDatasetLoader,
+    DownloadConfig,
+    Food101Downloader,
+    Food101SubsetConfig,
+)
 
 # %%
-# Request both splits
-# -------------------
-# ``splits`` takes the names Food-101 publishes. Any other name is
-# refused here, before a download starts.
-#
-# Five categories at three images each, per split, is thirty images in
-# total, small enough to run while the documentation builds.
+# Subset
+# ------
+# Pass the split names to ``splits``. It takes the names Food-101
+# publishes, and any other name raises an error before a download
+# starts. Five categories at three images per split give thirty
+# images.
 
 # Downloads go to DNNDATASETS_EXAMPLE_DIR if you set it, and to
 # ~/.cache/dnndatasets otherwise.
@@ -72,8 +65,8 @@ config = DownloadConfig(
 # %%
 # Download
 # --------
-# Both splits are read in one call. The set's directory name joins
-# them as ``split-train+test``, in the order you requested them.
+# One call reads both splits. The set's directory name joins them as
+# ``split-train+test``, in the order you requested them.
 
 result = Food101Downloader(config=config).download()
 dataset_dir = Path(result["dataset_dir"])
@@ -85,13 +78,12 @@ print(
 )
 
 # %%
-# One events file per split
-# -------------------------
-# A loader lists the set's splits from its events files, one
-# ``events_<split>.tsv`` each, and reads each split by name. The two
-# have the same columns, so a training loop written for one reads the
-# other unchanged. Each category holds three images in each split: the
-# count is per split, not shared between them.
+# Events files
+# ------------
+# The loader lists the set's splits from its events files, one
+# ``events_<split>.tsv`` each, and reads each split by name. Both have
+# the same columns. Each category holds three images in each split:
+# the count is per split, not shared between them.
 
 loader = DNNDatasetLoader(dataset_dir)
 print(f"Splits: {loader.info.available_splits}")
@@ -105,12 +97,11 @@ for split in loader.info.available_splits:
         print(f"  {category}: {count}")
 
 # %%
-# Shared label mapping
-# --------------------
-# Both splits index the same categories with the same labels, so a
-# model trained on one split and evaluated on the other agrees with
-# itself on the meaning of label 3. The loader holds each split it has
-# read, so the two tables are combined without reading the files again.
+# Label mapping
+# -------------
+# Both splits give each category the same label. The loader keeps each
+# split it has read, and combining the two tables does not read the
+# files again.
 
 merged = pd.concat(
     loader.load_events(split) for split in loader.info.available_splits

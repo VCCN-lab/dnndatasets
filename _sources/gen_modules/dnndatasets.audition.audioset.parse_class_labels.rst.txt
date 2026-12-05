@@ -1,0 +1,6 @@
+﻿parse\_class\_labels
+====================
+
+.. currentmodule:: dnndatasets.audition.audioset
+
+.. autofunction:: parse_class_labels

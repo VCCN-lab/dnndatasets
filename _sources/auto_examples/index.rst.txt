@@ -5,27 +5,25 @@ Examples gallery
 
 This gallery shows you how to build stimulus sets with dnndatasets,
 one dataset at a time. Each example downloads a small part of its
-source, builds a set from it and prints what ended up on disk, so you
-can follow along on a laptop. The ecoset example is the one exception:
-it stops at the password the ecoset license asks for.
+source, builds a set from it and prints the files it wrote. The ecoset
+example stops at the password the ecoset license asks for.
 
 The examples are grouped by modality. The last group reads the record
-every set keeps about how it was made, and compares two sets with each
-other.
+each set keeps of how it was built, and compares two sets.
 
 Download location
 -----------------
 
-By default the examples write to ``~/.cache/dnndatasets``. To put the
-downloads somewhere with more room, point the
-``DNNDATASETS_EXAMPLE_DIR`` environment variable at that directory:
+By default the examples write to ``~/.cache/dnndatasets``. To write
+the downloads somewhere else, set the ``DNNDATASETS_EXAMPLE_DIR``
+environment variable to that directory:
 
 .. code-block:: console
 
    export DNNDATASETS_EXAMPLE_DIR=/path/with/space
 
-Each run writes its set into a fresh directory and leaves it there, so
-you can open the files once the example has finished.
+Each run writes its set to a new directory and keeps it, so you can
+open the files after the example has finished.
 
 Access tokens and caches
 ------------------------
@@ -39,8 +37,8 @@ Access tokens and caches
    In your own code you can also pass the token as
    ``DownloadConfig(auth_token=...)``.
 
-DigiFace-1M and FSD50K come as archives of several gigabytes each.
-Their examples keep the archives in ``digiface-cache``,
+DigiFace-1M and FSD50K are published as archives of several gigabytes
+each. Their examples keep the archives in ``digiface-cache``,
 ``digiface5-cache`` and ``fsd50k-cache`` inside the download
 directory. Each archive is fetched once, and later runs read it from
 there.
@@ -73,7 +71,7 @@ spread a set over several splits, and build balanced and imbalanced
 pools. ImageNet-1K streams from a gated Hugging Face mirror, THINGS
 reads only the images you select from its archive on OSF, and
 DigiFace reads its archives from a shared cache. The ecoset example
-takes you up to the password its license requires.
+stops at the password its license requires.
 
 
 .. raw:: html
@@ -89,7 +87,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads three DigiFace-1M identities at five images each and reads the written set back. Use it as a first look at the dataset before you build the slice your face recognition experiment needs: a number of identities and a number of images per identity.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads five images each of three DigiFace-1M identities and reads the set back.">
 
 .. only:: html
 
@@ -106,7 +104,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds three DigiFace-1M support sets from the same five identities, at one, three and five images per identity. Use it to set up a few-shot face recognition experiment, where you ask how well a model tells identities apart after seeing only a handful of examples per person.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds three DigiFace-1M support sets from the same five identities, with one, three and five images per identity.">
 
 .. only:: html
 
@@ -123,7 +121,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a balanced DigiFace-1M pool and a skewed one, then measures the skew from the events files. Use it when you want to test how a face recognition model copes with uneven identity counts.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a balanced DigiFace-1M pool and a skewed one, and measures the skew from their events files.">
 
 .. only:: html
 
@@ -140,7 +138,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a DigiFace-1M training set and a test set that shares none of its identities. Use it to set up a face verification experiment, where the model sees identities at test time that it never trained on and decides if two images show the same person.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a DigiFace-1M training set and a test set that shares none of its identities.">
 
 .. only:: html
 
@@ -157,7 +155,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example draws four identities from the first DigiFace-1M5 archive and reads the written set back. Use it for identity recognition across a large population, where you want many identities with few images each.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example draws four identities from the first DigiFace-1M5 archive and reads the set back. Use it for identity recognition across a large population, with many identities and few images each.">
 
 .. only:: html
 
@@ -174,7 +172,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads three Food-101 categories at five images each and reads the written set back with the package&#x27;s own readers. Start here if you are new to dnndatasets: the set shows the three things every stimulus set carries.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads five images each of three Food-101 categories and reads the set back. If you are new to dnndatasets, start here.">
 
 .. only:: html
 
@@ -191,7 +189,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads Food-101&#x27;s train and test splits in one call and reads both back with one loader. Use it when your training loop needs both splits in the same layout, so that swapping one for the other changes nothing but the file being read.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads Food-101&#x27;s train and test splits in one call and reads both back with one DNNDatasetLoader.">
 
 .. only:: html
 
@@ -208,7 +206,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a skewed pool of Food-101 categories and a balanced control, then measures the skew from the events files. Use it when you want to test how a classifier copes with uneven class counts.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a skewed pool of Food-101 categories and a balanced control, and measures the skew of each. You can use the pair to test how a classifier copes with uneven class counts.">
 
 .. only:: html
 
@@ -225,7 +223,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a training pool of Western dishes and a test pool of Asian dishes, then checks from the events files that the two share no category. Use it when you want to measure how a food classifier copes with a cuisine it never saw in training.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a training pool of Western dishes and a test pool of Asian dishes, and checks that the two share no category. You can use such a pair to test a food classifier on a cuisine it never saw in training.">
 
 .. only:: html
 
@@ -242,7 +240,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example selects three ImageNet-1K categories by WordNet synset ID, streams three validation images of each from the Hugging Face mirror, and reads the written set back. Use it when you need a handful of specific categories and a few images per category, not the full 150 GB benchmark of 1 000 categories.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example streams three validation images each of three ImageNet-1K categories, chosen by WordNet synset ID, and reads the set back. Use it when you need a few specific categories, not the full 150 GB benchmark of 1,000 categories.">
 
 .. only:: html
 
@@ -259,7 +257,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example streams three ImageNet-1K categories from both the train and the validation split and reads the two events files back with one DNNDatasetLoader. Use it when your training loop needs train for gradient steps and validation for the early-stopping check.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example streams three ImageNet-1K categories from the train and the validation split and reads both events files back with one DNNDatasetLoader. Use it when you train on one split and check early stopping on the other.">
 
 .. only:: html
 
@@ -276,7 +274,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example streams two ImageNet-1K sets with disjoint categories and checks that they share neither a category nor an image. Use it for zero-shot and transfer evaluations, which only mean something when the test categories never appear in training. A model that has seen the test classes can memorize them, and the reported accuracy does not separate that from generalization.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example streams two ImageNet-1K sets with disjoint categories and checks that they share neither a category nor an image. Use it for zero-shot and transfer evaluations, where the test categories must not appear in training.">
 
 .. only:: html
 
@@ -293,7 +291,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example selects ImageNet-1K categories by semantic group, such as fish or tools, streams two groups, and compares their images on basic features. Use it when your experiment needs &quot;all fish&quot; or &quot;every tool&quot; and you do not want to write out every synset ID by hand.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example selects ImageNet-1K categories by semantic group, streams the fish and the tools group, and compares their images on basic features. Use it when your experiment needs &quot;all fish&quot; or &quot;every tool&quot; without a list of synset IDs.">
 
 .. only:: html
 
@@ -310,7 +308,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example shows how a gated dataset declares the credential it needs, how a download without it is refused, and the selection that follows once you have a password. It does not download anything, since a download needs the password.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example shows the credential ecoset needs, the error a download raises without it, and a subset you can download once you have the password. It downloads nothing, since a download needs the password.">
 
 .. only:: html
 
@@ -327,7 +325,7 @@ takes you up to the password its license requires.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example compares the two THINGS image editions, then downloads four concepts of the CC0 edition and reads the written set back. Use it when you want to probe a model on THINGS images and set the result beside human data.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example compares the two THINGS image editions, then downloads four concepts of the CC0 edition and reads the set back. Use it to probe a model on THINGS images and set the result beside human data.">
 
 .. only:: html
 
@@ -355,8 +353,8 @@ Sound datasets: ESC-50, FSD50K, Natural-Sounds-165, AudioSet and
 VGGSound. They range from single-label environmental sounds and
 multi-label sound events to Natural-Sounds-165, a stimulus set from
 auditory fMRI. AudioSet and VGGSound are published as lists of labeled
-YouTube segments without audio, and their examples build sets that
-list the segments with their labels.
+YouTube segments without audio. Their examples build sets that list
+the segments with their labels.
 
 
 .. raw:: html
@@ -372,7 +370,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds ESC-50 stimulus sets from its published folds and compares two of them on basic audio features. Use it when you want results you can compare with published ones on ESC-50.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds ESC-50 sets from its published folds and compares two of them on basic audio features.">
 
 .. only:: html
 
@@ -389,7 +387,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the FSD50K evaluation split and counts the labels its clips carry. Use it to see how a multi-label selection behaves before you build a larger one.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads clips of three FSD50K categories from the evaluation split and counts the labels the clips carry.">
 
 .. only:: html
 
@@ -406,7 +404,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads the AudioSet eval index and lists three segments for each of three classes. Use it when you want AudioSet labels for your own pipeline; you obtain the audio yourself.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads the AudioSet eval index and lists three segments for each of three classes. The set holds labels, not audio; you obtain the audio from YouTube yourself, under YouTube&#x27;s terms.">
 
 .. only:: html
 
@@ -423,7 +421,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example lists the published categories of Natural-Sounds-165, downloads two of them, and reads back the clips with load_events. Use it when you want the stimuli of Norman-Haignere et al. (2015) grouped by the categories listeners gave them.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example lists the published categories of Natural-Sounds-165, downloads two of them and reads the clips back.">
 
 .. only:: html
 
@@ -440,7 +438,7 @@ list the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the VGGSound test split and reads the written set back. Use it when you want VGGSound labels for your own pipeline; you fetch the audio yourself.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the VGGSound test split and reads the set back. The set lists YouTube segments with their labels; you fetch the audio yourself.">
 
 .. only:: html
 
@@ -465,8 +463,8 @@ Video
 -----
 
 Video datasets: HMDB51 and UCF101. Each is published as one large zip
-archive, and dnndatasets reads only the clips you select from it, so
-a set of a few classes downloads only those clips.
+archive. dnndatasets reads only the clips you select from it, so a set
+of a few classes downloads only those clips.
 
 
 .. raw:: html
@@ -482,7 +480,7 @@ a set of a few classes downloads only those clips.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds two small HMDB51 sets with different actions and compares them on basic features read from the video containers. Use it to check that two video sets differ in content only, and not in format.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads two small HMDB51 sets with different actions and compares them on basic features read from the video containers. Use it to check that two video sets differ in content, not in format.">
 
 .. only:: html
 
@@ -499,7 +497,7 @@ a set of a few classes downloads only those clips.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads four UCF101 classes at two clips each and measures the size of the transfer. Use it when you need a few action classes without fetching the whole archive.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads two clips each of four UCF101 classes and measures the transfer.">
 
 .. only:: html
 
@@ -516,7 +514,7 @@ a set of a few classes downloads only those clips.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example draws three HMDB51 classes at two clips each, measures the size of the transfer, and builds a second set of the same classes that shares no clip with the first. Use it when you need a few action classes without fetching the whole archive.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads two clips each of three HMDB51 classes and measures the transfer. It then builds a second set of the same classes that shares no clip with the first.">
 
 .. only:: html
 
@@ -541,9 +539,9 @@ Records and comparison
 ----------------------
 
 Every set keeps a record of how it was built. These examples show you
-how to read that record, how to place a set under version control with
-DataLad, and how to compare two sets on basic stimulus features before
-you trust a difference between them.
+how to read that record, place a set under version control with
+DataLad, and compare two sets on basic stimulus features before you
+trust a difference between them.
 
 
 .. raw:: html
@@ -559,7 +557,7 @@ you trust a difference between them.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example compares two small Food-101 sets, savory dishes and desserts, on their image properties and class counts. Use it before you train or evaluate on two image datasets side by side: a difference in resolution, file size, color, sharpness or class balance can matter more than either dataset on its own.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example compares two small Food-101 sets, savory dishes and desserts, on their image properties and class counts.">
 
 .. only:: html
 
@@ -576,7 +574,7 @@ you trust a difference between them.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a small Food-101 set, reads the record it keeps about its own construction, and places it under DataLad version control. Use it when you need to rebuild a set later or show how it was made.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds a small Food-101 set, reads the record it keeps of its own construction, and places it under DataLad version control.">
 
 .. only:: html
 

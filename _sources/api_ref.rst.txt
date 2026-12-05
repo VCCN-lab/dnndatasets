@@ -11,6 +11,265 @@ In your own code, import public names from :mod:`dnndatasets.api`.
 .. contents:: **List of modules**
    :local:
 
+.. _ref_public:
+
+:mod:`dnndatasets.api` - Public names
+-------------------------------------
+
+.. py:module:: dnndatasets.api
+
+You import the names below from :mod:`dnndatasets.api`, for example
+``from dnndatasets.api import load_events``. Each name links to a
+page with its full signature and parameters.
+
+.. currentmodule:: dnndatasets.api
+
+Downloaders and subset configurations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each dataset has a downloader and a subset configuration that selects
+the part of the dataset a set holds.
+
+**Images**
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   ImageNet1KDownloader
+   ImageNet1KSubsetConfig
+   Food101Downloader
+   Food101SubsetConfig
+   EcosetDownloader
+   EcosetSubsetConfig
+   ThingsDownloader
+   ThingsSubsetConfig
+   DigiFace1M72Downloader
+   DigiFace1M72SubsetConfig
+   DigiFace1M5Downloader
+   DigiFace1M5SubsetConfig
+
+**Sounds**
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   Esc50Downloader
+   Esc50SubsetConfig
+   Fsd50kDownloader
+   Fsd50kSubsetConfig
+   NaturalSounds165Downloader
+   NaturalSounds165SubsetConfig
+   AudioSetDownloader
+   AudioSetSubsetConfig
+   VggsoundDownloader
+   VggsoundSubsetConfig
+
+**Videos**
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   Hmdb51Downloader
+   Hmdb51SubsetConfig
+   Ucf101Downloader
+   Ucf101SubsetConfig
+
+Configuration helpers
+~~~~~~~~~~~~~~~~~~~~~
+
+These functions return a complete ``DownloadConfig`` from keyword
+arguments.
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   get_imagenet1k_config
+   get_imagenet1k_wordnet_config
+   get_food101_config
+   get_digiface1m72_config
+
+Configuration and base classes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   DownloadConfig
+   SubsetConfig
+   DatasetInfo
+   BaseDatasetDownloader
+   BaseDatasetInfo
+
+Registry
+~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   create_dataset_downloader
+   list_available_datasets
+   print_available_datasets
+   get_dataset_info
+   get_all_dataset_info
+   register_dataset
+   subset_config_class
+   build_subset_config
+   UnknownDatasetError
+
+Category search across datasets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   search_categories
+   print_category_search_results
+   CategoryMatch
+   MultiDatasetDownloader
+
+Reading a set
+~~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   load_dataset_info
+   load_events
+   dataset_tree
+   DNNDatasetLoader
+   DNNDatasetInfo
+   create_pytorch_dataloader
+   create_tensorflow_dataset
+
+Manifests
+~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   read_manifest
+   verify_manifest
+   compare_manifests
+
+Citations
+~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   generate_dataset_boilerplate
+   generate_boilerplate_from_download
+   save_citation_boilerplate_on_download
+
+Stimulus set comparison
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   describe_stimulus_set
+   compare_stimulus_sets
+   stimulus_features
+   plot_stimulus_comparison
+   plot_raincloud_panel
+
+Image diagnostics
+~~~~~~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   run_diagnostics
+   compare_datasets
+   plot_comparison
+   DatasetDiagnostics
+   DatasetComparison
+   compute_image_stats
+   laplacian_variance
+   compute_class_populations
+   compute_pool_populations
+
+Filters
+~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   filter_images_by_quality
+   filter_classes_by_population
+   match_datasets_by_property
+   FilterResult
+
+Shared items
+~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   find_near_duplicates
+   near_duplicates
+   identical_items
+
+Download utilities
+~~~~~~~~~~~~~~~~~~
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   download_file_with_progress
+   extract_archive
+   format_bytes
+   get_download_cache_dir
+   verify_file_integrity
+
+.. currentmodule:: dnndatasets
+
+Access errors
+~~~~~~~~~~~~~
+
+A download from a dataset that needs a credential raises this error
+when the credential is missing. You import it from
+``dnndatasets.access``.
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   ~access.DatasetAccessError
+
+Dataset module helpers
+~~~~~~~~~~~~~~~~~~~~~~
+
+These functions read the index files AudioSet and VGGSound publish,
+and check whether a dataset is released under an agreement. You
+import each from the module in its full name, for example
+``from dnndatasets.audition.vggsound import parse_vggsound_csv``.
+
+.. autosummary::
+   :toctree: gen_modules/
+   :nosignatures:
+
+   ~audition.audioset.parse_segments_csv
+   ~audition.audioset.parse_class_labels
+   ~audition.audioset.published_segment_count
+   ~audition.vggsound.parse_vggsound_csv
+   ~access.requires_agreement
+
 .. _ref_base:
 
 :mod:`dnndatasets.base` - Base classes and configuration
@@ -37,6 +296,7 @@ It provides:
   ``download()``.
 
 .. autoclass:: dnndatasets.base.BaseDatasetInfo
+   :no-index:
    :members:
    :undoc-members:
    :show-inheritance:
@@ -47,6 +307,7 @@ DatasetInfo
 Dataclass holding the metadata the package records about a dataset.
 
 .. autoclass:: dnndatasets.base.DatasetInfo
+   :no-index:
    :show-inheritance:
 
 SubsetConfig
@@ -57,6 +318,7 @@ first N samples or a list of categories. Each dataset has its own
 subclass.
 
 .. autoclass:: dnndatasets.base.SubsetConfig
+   :no-index:
    :show-inheritance:
 
 DownloadConfig
@@ -66,6 +328,7 @@ Settings for a download: the data directory, BIDS-like naming, and
 download behavior.
 
 .. autoclass:: dnndatasets.base.DownloadConfig
+   :no-index:
    :show-inheritance:
 
 .. _ref_naming:

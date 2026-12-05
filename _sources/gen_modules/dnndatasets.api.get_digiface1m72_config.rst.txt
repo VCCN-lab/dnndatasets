@@ -1,0 +1,6 @@
+﻿get\_digiface1m72\_config
+=========================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: get_digiface1m72_config

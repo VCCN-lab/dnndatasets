@@ -1,0 +1,6 @@
+﻿build\_subset\_config
+=====================
+
+.. currentmodule:: dnndatasets.api
+
+.. autofunction:: build_subset_config

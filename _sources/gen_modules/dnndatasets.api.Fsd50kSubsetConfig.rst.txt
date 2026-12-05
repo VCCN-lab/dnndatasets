@@ -1,0 +1,8 @@
+﻿Fsd50kSubsetConfig
+==================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Fsd50kSubsetConfig
+   :members:
+   :show-inheritance:

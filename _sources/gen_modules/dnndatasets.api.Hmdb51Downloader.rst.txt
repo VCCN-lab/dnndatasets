@@ -1,0 +1,8 @@
+﻿Hmdb51Downloader
+================
+
+.. currentmodule:: dnndatasets.api
+
+.. autoclass:: Hmdb51Downloader
+   :members:
+   :show-inheritance:
