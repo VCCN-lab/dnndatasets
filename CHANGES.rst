@@ -1,8 +1,25 @@
 =======
 Changes
 =======
-Version 0.1.0 (Current Development)
-===================================
+Unreleased
+==========
+
+Citation System
+---------------
+
+- The LaTeX methods paragraph cites the source once, with ``\citep``
+  in the sentence naming it, and closes the dataset description with
+  a full stop
+- The methods paragraph counts and names categories given as a list
+  (up to 20; a longer list is referred to ``SubsetInfo``), and states
+  the seed the items were drawn under, or that they were read in the
+  source's order, as the set's ``dataset_description.json`` records it
+- Split ratios such as 2/3 and 1/3 are written as fractions
+- The BibTeX entry for ImageNet-1K names all twelve authors and gives
+  volume, issue, pages and DOI
+
+Version 0.1.0
+=============
 
 Command-line interface
 ----------------------

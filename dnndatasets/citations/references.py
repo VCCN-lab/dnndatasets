@@ -1,15 +1,14 @@
 """Bibliographic references for the source datasets.
 
-Each entry is transcribed from the citation the dataset already
-declares in its :class:`DatasetInfo`, and carries nothing that string
-does not. Two datasets name only a first author, and those are
-rendered with BibTeX's ``and others``: the full author list is not in
-the metadata this package holds.
+Each entry is transcribed from the citation and the authors the dataset
+declares in its :class:`DatasetInfo`. ImageNet-1K's entry also carries
+the volume, issue, pages and DOI of its article as the publisher
+records them.
 
-Titles keep the capitalisation of the declared citation, and page ranges
-are written with the en dash BibTeX expects. A field absent from a
-declared citation is absent here: UCF101's report names no institution,
-and none is given.
+Titles keep the capitalization of the declared citation, and page ranges
+are written with the en dash BibTeX expects. Any other field absent
+from a declared citation is absent here: UCF101's report names no
+institution, and none is given.
 """
 
 import re
@@ -198,10 +197,18 @@ REFERENCES: Dict[str, Reference] = {
     ),
     "imagenet1k": Reference(
         entry_type="article",
-        author="Russakovsky and others",
+        author=(
+            "Russakovsky, O. and Deng, J. and Su, H. and Krause, J. and "
+            "Satheesh, S. and Ma, S. and Huang, Z. and Karpathy, A. and "
+            "Khosla, A. and Bernstein, M. and Berg, A. C. and Fei-Fei, L."
+        ),
         title="ImageNet Large Scale Visual Recognition Challenge",
         journal="IJCV",
+        volume="115",
+        number="3",
+        pages="211--252",
         year=2015,
+        doi="10.1007/s11263-015-0816-y",
     ),
     "natural_sounds_165": Reference(
         entry_type="article",

@@ -12,6 +12,7 @@ from .dataset_boilerplate import (
     DatasetBoilerplateGenerator,
     BoilerplateConfig,
     config_from_downloader,
+    recorded_item_selection,
 )
 
 # Body of README.txt in every citation directory, filled by
@@ -426,13 +427,17 @@ def save_citation_boilerplate_on_download(
 
     Notes
     -----
-    The directory the files were written to is reported through the
-    downloader's ``log``, so it is printed only when the download
+    How the items were drawn is read from the set's own
+    ``dataset_description.json``, which the download has written by
+    then. The directory the files were written to is reported through
+    the downloader's ``log``, so it is printed only when the download
     configuration has ``verbose`` set.
     """
+    config = _extract_boilerplate_config(downloader)
+    config.item_selection = recorded_item_selection(dataset_dir)
     citation_files = create_citation_files(
         dataset_dir,
-        _extract_boilerplate_config(downloader),
+        config,
         downloader.info.name,
         dataset_info_fields(downloader.info),
     )
