@@ -8,14 +8,36 @@ distributed across the splits: what a reader needs to repeat the
 selection.
 """
 
+import json
 import re
+from types import SimpleNamespace
 
 import pytest
 
+from dnndatasets.api import (
+    DownloadConfig,
+    ImageNet1KDownloader,
+    ImageNet1KSubsetConfig,
+    generate_boilerplate_from_download,
+    save_citation_boilerplate_on_download,
+)
 from dnndatasets.citations.dataset_boilerplate import (
     BoilerplateConfig,
     DatasetBoilerplateGenerator,
+    config_from_downloader,
 )
+
+# Eight ImageNet-1K classes, two from each of four semantic groups.
+_LISTED = [
+    "n02099601",
+    "n02504458",
+    "n01531178",
+    "n01843383",
+    "n04285008",
+    "n03930630",
+    "n03481172",
+    "n04154565",
+]
 
 
 @pytest.fixture
@@ -141,3 +163,151 @@ def test_the_narrative_names_a_split_the_ratios_left_out(generator):
 
     assert "train (90)" in narrative
     assert "validation (10)" in narrative
+
+
+@pytest.fixture
+def listed():
+    """A specification naming its categories, split 2/3 to 1/3."""
+    return BoilerplateConfig(
+        dataset_name="imagenet1k",
+        splits=["train", "validation"],
+        categories=list(_LISTED),
+        files_per_category=6,
+        split_ratios={"train": 2 / 3, "validation": 1 / 3},
+        category_selection_mode="sequential",
+        random_seed=42,
+        item_selection="seeded",
+    )
+
+
+def test_the_latex_description_ends_its_sentence(listed):
+    """A declared description without a full stop is closed before the
+    paragraph that follows it."""
+    generator = DatasetBoilerplateGenerator(
+        "imagenet1k",
+        {
+            "name": "imagenet1k",
+            "description": "1000 object categories",
+            "citation": "Russakovsky et al. IJCV 2015",
+        },
+    )
+
+    latex = generator.generate_latex(listed)
+
+    assert "1000 object categories. We used" in latex
+
+
+def test_the_latex_section_cites_the_source_once_inline(generator, listed):
+    """With a citation, the LaTeX section cites the source with one
+    ``\\citep`` inside the first sentence, in place of the free-text
+    citation."""
+    section = generator.generate_latex_section(listed, include_citation=True)
+
+    assert section.count("\\citep") == 1
+    assert "We used ImageNet-1K \\citep{imagenet1k}." in section
+    assert "Russakovsky et al." not in section
+    assert not any(
+        line.startswith(" \\citep") for line in section.splitlines()
+    )
+
+
+def test_a_listed_selection_is_counted_and_named(generator, listed):
+    """Categories given as a list are counted and named; the selection
+    mode, which a list leaves without effect, is not described."""
+    narrative = generator.narrative(listed)
+
+    assert "We selected 8 categories" in narrative
+    for synset in _LISTED:
+        assert synset in narrative
+    assert "taken in order" not in narrative
+
+
+def test_the_seed_is_named_where_it_drew_the_items(generator, listed):
+    """The seed is named for items drawn under it, and a set read in
+    the source's order says so."""
+    assert "seed=42" in generator.narrative(listed)
+
+    listed.item_selection = "source-order"
+    narrative = generator.narrative(listed)
+
+    assert "seed=42" not in narrative
+    assert "in the order the source lists them" in narrative
+
+
+def test_simple_ratios_are_written_as_fractions(generator, listed):
+    """Ratios of 2/3 and 1/3 read as fractions, not as six-digit
+    decimals."""
+    narrative = generator.narrative(listed)
+
+    assert "train (4) and validation (2)" in narrative
+    assert "a ratio of 2/3 to 1/3" in narrative
+    assert "0.666667" not in narrative
+
+
+def test_a_downloader_passes_its_listed_categories_on():
+    """The categories an ImageNet-1K configuration lists reach the
+    boilerplate configuration."""
+    downloader = SimpleNamespace(
+        info=SimpleNamespace(name="imagenet1k", version=None),
+        config=SimpleNamespace(
+            subset_config=ImageNet1KSubsetConfig(
+                categories=list(_LISTED), files_per_category=6
+            )
+        ),
+    )
+
+    assert config_from_downloader(downloader).categories == _LISTED
+
+
+def test_the_written_paragraph_names_the_seed_the_record_carries(tmp_path):
+    """The paragraph written at download time takes the item selection
+    from the set's own record, and names the seed it was drawn
+    under."""
+    downloader = ImageNet1KDownloader(
+        config=DownloadConfig(
+            data_dir=tmp_path,
+            subset_config=ImageNet1KSubsetConfig(
+                categories=list(_LISTED),
+                files_per_category=6,
+                splits=["train", "validation"],
+                split_ratios={"train": 2 / 3, "validation": 1 / 3},
+                random_seed=42,
+            ),
+        )
+    )
+    dataset_dir = tmp_path / "ds-imagenet1k"
+    dataset_dir.mkdir()
+    record = {"Name": "imagenet1k", "SubsetInfo": {"ItemSelection": "seeded"}}
+    (dataset_dir / "dataset_description.json").write_text(json.dumps(record))
+
+    save_citation_boilerplate_on_download(downloader, dataset_dir, {})
+
+    citation = dataset_dir / "sourcedata" / "citation"
+    for name in ("boilerplate.tex", "boilerplate.txt"):
+        assert "seed=42" in (citation / name).read_text(), name
+
+
+def test_a_rebuilt_paragraph_names_the_listing_and_seed(tmp_path):
+    """A paragraph rebuilt from a written record names the listed
+    categories and the seed the record says drew the items."""
+    record = {
+        "Name": "imagenet1k",
+        "HowToAcknowledge": "Russakovsky et al. IJCV 2015",
+        "GeneratedBy": [
+            {
+                "Name": "DNNDatasets",
+                "Configuration": {
+                    "categories": list(_LISTED),
+                    "files_per_category": 6,
+                    "random_seed": 42,
+                },
+            }
+        ],
+        "SubsetInfo": {"ItemSelection": "seeded"},
+    }
+    (tmp_path / "dataset_description.json").write_text(json.dumps(record))
+
+    paragraph = generate_boilerplate_from_download(tmp_path)
+
+    assert "We selected 8 categories" in paragraph
+    assert "seed=42" in paragraph
