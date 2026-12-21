@@ -4,6 +4,14 @@ Changes
 Unreleased
 ==========
 
+Reading a set
+-------------
+
+- ``set_categories(dataset_dir)`` reports the categories a set holds,
+  each with the directory its stimuli are in below ``stimuli/`` and
+  their number, read from the ``category`` column of the events files;
+  a set without that column is refused
+
 Naming
 ------
 

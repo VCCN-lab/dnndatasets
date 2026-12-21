@@ -76,6 +76,7 @@ from dnndatasets.diagnostics.api import (
     stimulus_features,
     run_diagnostics,
 )
+from dnndatasets.events import set_categories
 from dnndatasets.registry import (
     UnknownDatasetError,
     build_subset_config,
@@ -192,6 +193,7 @@ __all__ = [
     "list_available_datasets",
     "load_dataset_info",
     "load_events",
+    "set_categories",
     "match_datasets_by_property",
     "plot_comparison",
     "plot_raincloud_panel",

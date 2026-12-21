@@ -9,11 +9,15 @@ see a row with no file.
 
 A reader following those rows finds nothing at some of them, or reads
 the set as the number of rows and silently gets fewer stimuli.
+
+The events rows also name each stimulus's category, in
+:data:`CATEGORY_COLUMN`; :func:`set_categories` reports the categories
+of a set with the directory their stimuli are in.
 """
 
 import csv
-from pathlib import Path
-from typing import Any, List, Optional
+from pathlib import Path, PurePosixPath
+from typing import Any, Dict, List, Optional, Tuple
 
 #: What an events row calls the stimulus it describes.
 COLUMN = "stim_file"
@@ -23,6 +27,13 @@ PATTERN = "events_*.tsv"
 
 #: What the events file of a set written without splits is called.
 COMBINED = "events.tsv"
+
+#: What an events row calls the category of its stimulus, in every
+#: dataset; the events sidecar names what the source calls it.
+CATEGORY_COLUMN = "category"
+
+#: What separates the categories of a stimulus that has several.
+CATEGORY_SEPARATOR = ";"
 
 
 def events_files(dataset_dir: Any) -> List[Path]:
@@ -94,3 +105,84 @@ def verify_events(dataset_dir: Any) -> Optional[None]:
         f"{missing[0]}. The manifest cannot see this, since it reads "
         f"the files that are there."
     )
+
+
+def set_categories(dataset_dir: Any) -> List[Dict[str, Any]]:
+    """The categories a set holds, read from its events rows.
+
+    Each category is reported with the directory its stimuli are in
+    below ``stimuli/``, without the split directory a set with splits
+    writes first, and with how many stimuli it has there. A stimulus
+    with several categories counts for each, and a stimulus named by
+    several events files counts once.
+
+    Parameters
+    ----------
+    dataset_dir : str or Path
+        Root of the set.
+
+    Returns
+    -------
+    list of dict
+        ``category``, ``directory`` (empty for stimuli kept directly in
+        ``stimuli/``) and ``stimuli``, sorted by category and
+        directory; empty for a set without events files.
+
+    Raises
+    ------
+    ValueError
+        If an events file has no :data:`CATEGORY_COLUMN`, as in a set
+        written before every dataset recorded its categories there.
+    """
+    stimuli: Dict[Tuple[str, str], set] = {}
+    for events in events_files(dataset_dir):
+        split = _split_of(events)
+        for stim_file, categories in _category_rows(events):
+            directory = _category_directory(stim_file, split)
+            for category in categories:
+                key = (category, directory)
+                stimuli.setdefault(key, set()).add(stim_file)
+    return [
+        {"category": category, "directory": directory, "stimuli": len(files)}
+        for (category, directory), files in sorted(stimuli.items())
+    ]
+
+
+def _category_rows(events: Path) -> List[Tuple[str, List[str]]]:
+    """Each row's stimulus and categories, refusing a file without
+    :data:`CATEGORY_COLUMN`."""
+    with open(events, newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        if CATEGORY_COLUMN not in (reader.fieldnames or []):
+            raise ValueError(
+                f"The {CATEGORY_COLUMN!r} column is missing from "
+                f"{events.name} in {events.parent}; the set was written "
+                f"before every dataset recorded its categories there."
+            )
+        return [
+            (row[COLUMN], _categories_of(row[CATEGORY_COLUMN]))
+            for row in reader
+        ]
+
+
+def _categories_of(value: str) -> List[str]:
+    """The categories an events value names, without empty ones."""
+    return [name for name in value.split(CATEGORY_SEPARATOR) if name]
+
+
+def _split_of(events: Path) -> Optional[str]:
+    """The split an events file names, or None for ``events.tsv``."""
+    prefix = "events_"
+    if not events.stem.startswith(prefix):
+        return None
+    return events.stem[len(prefix) :]
+
+
+def _category_directory(stim_file: str, split: Optional[str]) -> str:
+    """The directory of a stimulus below ``stimuli/`` and its split."""
+    folders = list(PurePosixPath(stim_file).parts[:-1])
+    if folders and folders[0] == "stimuli":
+        folders = folders[1:]
+    if folders and folders[0] == split:
+        folders = folders[1:]
+    return "/".join(folders)
