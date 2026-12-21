@@ -376,16 +376,27 @@ def test_an_esc50_category_the_source_does_not_hold_is_refused(tmp_path):
         )
 
 
-def test_esc50_names_a_category_selection_apart():
+def test_esc50_names_a_category_selection_apart(tmp_path):
     """Sets differing only in the categories named are written under
-    different directory names."""
-    suffixes = {
-        Esc50SubsetConfig(categories=["dog"]).to_suffix(),
-        Esc50SubsetConfig(categories=["rain"]).to_suffix(),
-        Esc50SubsetConfig().to_suffix(),
+    different directory names: ``cat-`` counts the categories, and the
+    request id tells two selections of one category apart."""
+    selections = [
+        Esc50SubsetConfig(categories=["dog"]),
+        Esc50SubsetConfig(categories=["rain"]),
+        Esc50SubsetConfig(),
+    ]
+    names = {
+        Esc50Downloader(
+            config=DownloadConfig(
+                data_dir=str(tmp_path), subset_config=selection, verbose=False
+            )
+        )
+        .get_dataset_dir()
+        .name
+        for selection in selections
     }
 
-    assert len(suffixes) == 3
+    assert len(names) == 3
 
 
 def test_a_generic_configuration_naming_esc50_categories_is_honoured(
