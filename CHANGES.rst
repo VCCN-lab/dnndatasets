@@ -4,6 +4,14 @@ Changes
 Unreleased
 ==========
 
+Command-line interface
+----------------------
+
+- ``download ecoset --password-file PATH`` reads the archive password
+  from a file and sets ``DownloadConfig.password``; a final line break
+  is not part of the password, and an empty file is refused. Other
+  datasets refuse the flag
+
 Citation System
 ---------------
 

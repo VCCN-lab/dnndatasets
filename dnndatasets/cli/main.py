@@ -288,8 +288,9 @@ def _add_category_and_access_flags(
 
     ``--n-categories`` is read by FSD50K, VGGSound, ImageNet-1K,
     ecoset, THINGS, HMDB51 and UCF101, ``--include-features`` by
-    AudioSet and ``--auth-token`` by ImageNet-1K. A flag given for a
-    dataset that does not read it is refused when the command runs.
+    AudioSet, ``--auth-token`` by ImageNet-1K and ``--password-file``
+    by ecoset. A flag given for a dataset that does not read it is
+    refused when the command runs.
     """
     parser_download.add_argument(
         "--n-categories",
@@ -315,6 +316,13 @@ def _add_category_and_access_flags(
         help=(
             "Hugging Face token for imagenet1k, whose terms are "
             "accepted on the Hub; HF_TOKEN is read when not given"
+        ),
+    )
+    parser_download.add_argument(
+        "--password-file",
+        help=(
+            "File holding the ecoset archive password, issued once its "
+            "licence is accepted; a final line break is not part of it"
         ),
     )
 
@@ -610,7 +618,7 @@ _FLAGS_READ = {
     "natural-sounds-165": frozenset(
         {"supercategories", "files_per_supercategory"}
     ),
-    "ecoset": _CATEGORY_FLAGS | {"splits"},
+    "ecoset": _CATEGORY_FLAGS | {"splits", "password_file"},
     "things": _CATEGORY_FLAGS,
     "hmdb51": _CATEGORY_FLAGS,
     "ucf101": _CATEGORY_FLAGS,
@@ -817,9 +825,27 @@ def _download_config(args: argparse.Namespace, split_list: list[str] | None):
         config_kwargs["cache_dir"] = args.cache_dir
     if args.auth_token is not None:
         config_kwargs["auth_token"] = args.auth_token
+    if args.password_file is not None:
+        config_kwargs["password"] = _read_password(args.password_file)
 
     config = DownloadConfig(**config_kwargs)
     return config
+
+
+def _read_password(path: str) -> str:
+    """Return the password a file holds, without its final line break.
+
+    Raises
+    ------
+    FileNotFoundError
+        If the file does not exist.
+    ValueError
+        If the file holds no password.
+    """
+    password = Path(path).read_text(encoding="utf-8").rstrip("\r\n")
+    if not password:
+        raise ValueError(f"The password file {path} is empty.")
+    return password
 
 
 def _downloader_for(
