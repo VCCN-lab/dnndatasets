@@ -183,10 +183,8 @@ this order. ``edition-`` is always written.
      - Always; the edition read.
      - ``edition-cc0``
    * - ``cat-``
-     - ``categories`` names concepts: the first three joined with
-       ``+``, then ``+<n>more`` for the rest, each stripped of every
-       character that is not a letter or a digit.
-     - ``cat-aardvark+zucchini``
+     - ``categories`` names concepts; the number of concepts named.
+     - ``cat-2``
    * - ``cat-``
      - ``num_categories`` is given and ``categories`` is not; the
        value counts the concepts.

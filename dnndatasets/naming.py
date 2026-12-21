@@ -71,28 +71,27 @@ def split_entity(splits: Any) -> str:
     return "split-" + "+".join(entity_value(name) for name in splits)
 
 
-def category_entity(categories: Sequence[Any], named: int = 3) -> str:
-    """The ``cat-`` part naming the categories a set keeps.
-
-    The first ``named`` categories are written, joined with ``+`` in
-    the order given, and any past them are counted as ``+Nmore``.
+def category_entity(categories: Sequence[Any]) -> str:
+    """The ``cat-`` part counting the categories a set keeps.
 
     Parameters
     ----------
     categories : sequence
         The category names or identifiers, at least one.
-    named : int, optional
-        How many categories are written out.
 
     Returns
     -------
     str
-        The part, e.g. ``cat-dog+rooster`` or ``cat-a+b+c+2more``.
+        The part, e.g. ``cat-2`` for two categories.
+
+    Raises
+    ------
+    ValueError
+        If ``categories`` is empty.
     """
-    joined = "+".join(entity_value(name) for name in categories[:named])
-    if len(categories) > named:
-        joined += f"+{len(categories) - named}more"
-    return f"cat-{joined}"
+    if not categories:
+        raise ValueError("A cat- part needs at least one category.")
+    return f"cat-{len(categories)}"
 
 
 def fraction_entity(fraction: float) -> str:
@@ -291,7 +290,7 @@ def create_dataset_name(
 
         >>> create_dataset_name('cifar100',
         ...                      categories=['vehicles', 'animals'])
-        'ds-cifar100_cat-vehicles+animals'
+        'ds-cifar100_cat-2'
 
         >>> create_dataset_name('imagenet', split='train',
         ...                      num_identities=1000)
@@ -304,7 +303,7 @@ def create_dataset_name(
     if subset:
         parts.append(subset)
     if categories:
-        parts.append(_category_part(categories))
+        parts.append(category_entity(categories))
     return "_".join(parts)
 
 
@@ -335,25 +334,6 @@ def _subset_part(
     return None
 
 
-def _category_part(categories: List[str]) -> str:
-    """Return the ``cat-`` part naming up to five categories.
-
-    Parameters
-    ----------
-    categories : List[str]
-        Category names; any past the fifth are counted, not named.
-
-    Returns
-    -------
-    str
-        The part, e.g. ``cat-vehicles+animals``.
-    """
-    cat_str = "+".join(categories[:5])
-    if len(categories) > 5:
-        cat_str += f"+{len(categories)-5}more"
-    return f"cat-{cat_str}"
-
-
 def structural_problem(name: str) -> Optional[str]:
     """Describe what stops ``name`` being read back, or return None.
 
@@ -367,20 +347,36 @@ def structural_problem(name: str) -> Optional[str]:
             "prefix, so there is no dataset name to read"
         )
     for part in name.split("_")[1:]:
-        seed = part[len("seed-") :] if part.startswith("seed-") else None
-        if seed is not None and not seed.isdigit():
-            return f"seed {seed!r} in {name!r} is not a whole number"
-        if not part.startswith("subset-"):
-            continue
-        span = part[len("subset-") :]
-        if "to" not in span:
-            continue
-        start, end = span.split("to", 1)
-        if not (start.isdigit() and end.isdigit()):
+        problem = _part_problem(part, name)
+        if problem:
+            return problem
+    return None
+
+
+def _part_problem(part: str, name: str) -> Optional[str]:
+    """Describe what stops one part of ``name`` being read, or None.
+
+    A ``seed-`` and a ``cat-`` part hold a whole number, and a
+    ``subset-`` range two whole numbers separated by ``to``.
+    """
+    for key, meaning in (("seed-", "seed"), ("cat-", "category count")):
+        value = part[len(key) :] if part.startswith(key) else None
+        if value is not None and not value.isdigit():
             return (
-                f"subset range {span!r} in {name!r} is not two whole "
-                "numbers separated by 'to'"
+                f"{key} part {part!r} in {name!r} is not a whole number, "
+                f"the {meaning}"
             )
+    if not part.startswith("subset-"):
+        return None
+    span = part[len("subset-") :]
+    if "to" not in span:
+        return None
+    start, end = span.split("to", 1)
+    if not (start.isdigit() and end.isdigit()):
+        return (
+            f"subset range {span!r} in {name!r} is not two whole "
+            "numbers separated by 'to'"
+        )
     return None
 
 
@@ -404,9 +400,8 @@ def parse_dataset_name(name: str) -> Dict[str, any]:
     {'prefix': 'ds', 'dataset': 'digiface1m',
      'subset_start': 0, 'subset_end': 2000}
 
-    >>> parse_dataset_name('ds-cifar100_cat-vehicles+animals')
-    {'prefix': 'ds', 'dataset': 'cifar100',
-     'categories': ['vehicles', 'animals']}
+    >>> parse_dataset_name('ds-cifar100_cat-2')
+    {'prefix': 'ds', 'dataset': 'cifar100', 'num_categories': 2}
 
     >>> parse_dataset_name('ds-food101_split-train+test')
     {'prefix': 'ds', 'dataset': 'food101', 'splits': ['train', 'test']}
@@ -454,12 +449,9 @@ def _parse_component(part: str, result: Dict[str, Any]) -> None:
             result["subset_start"] = int(start)
             result["subset_end"] = int(end)
 
-    # Parse categories (e.g., cat-vehicles+animals)
+    # Parse the category count (e.g., cat-10)
     elif part.startswith("cat-"):
-        cat_str = part.replace("cat-", "")
-        # Remove "Xmore" suffix if present
-        cat_str = re.sub(r"\+\d+more$", "", cat_str)
-        result["categories"] = cat_str.split("+")
+        result["num_categories"] = int(part[len("cat-") :])
 
     # Parse split names (e.g., split-train+validation)
     elif part.startswith("split-"):
@@ -561,7 +553,7 @@ def get_dataset_summary(path: Path) -> Dict[str, any]:
             for k in [
                 "subset_start",
                 "subset_end",
-                "categories",
+                "num_categories",
                 "num_samples",
             ]
         ),
@@ -572,7 +564,7 @@ def get_dataset_summary(path: Path) -> Dict[str, any]:
         summary["subset_size"] = parsed["subset_end"] - parsed["subset_start"]
 
     # Copy additional parsed fields to summary
-    for key in ["categories", "splits", "sample_fraction"]:
+    for key in ["num_categories", "splits", "sample_fraction"]:
         if key in parsed:
             summary[key] = parsed[key]
 

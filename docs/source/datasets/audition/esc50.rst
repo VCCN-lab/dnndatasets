@@ -167,13 +167,9 @@ this order. A download of all of ESC-50 is written ``ds-esc50`` alone.
        together.
      - ``fold-12``
    * - ``cat-``
-     - ``categories`` is given: the first three names in the order
-       given, with everything but letters and digits removed and
-       joined with ``+``, and any further names counted as
-       ``+<n>more``. Otherwise ``num_categories`` is given, and the
-       value is the count.
-     - ``cat-dog+rain``, ``cat-dog+rain+brushingteeth+1more``,
-       ``cat-10``
+     - ``categories`` or ``num_categories`` is given; the number of
+       categories.
+     - ``cat-2``, ``cat-10``
    * - ``fpc-``
      - ``files_per_category`` is given.
      - ``fpc-5``

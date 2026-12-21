@@ -4,6 +4,16 @@ Changes
 Unreleased
 ==========
 
+Naming
+------
+
+- The ``cat-`` part of a set name is the number of categories the set
+  keeps, ``cat-2`` for two listed categories as for ``num_categories=2``;
+  the listed categories are recorded in ``dataset_description.json``
+  and the events files. ``parse_dataset_name`` and
+  ``get_dataset_summary`` read it as ``num_categories``, and a ``cat-``
+  part that is not a whole number is a structural problem
+
 Command-line interface
 ----------------------
 

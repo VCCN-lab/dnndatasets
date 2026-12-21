@@ -140,9 +140,9 @@ class ThingsSubsetConfig(SubsetConfig):
         """The directory-name fragment for this selection.
 
         ``edition-`` names the edition, followed by the parts the
-        generic configuration writes, such as ``cat-`` naming the
-        concepts, then ``cat-N`` for a count of concepts when none is
-        named, and ``fpc-`` for the images taken per concept.
+        generic configuration writes, such as ``cat-`` counting the
+        concepts, whether they are named or counted, and ``fpc-`` for
+        the images taken per concept.
         """
         parts = [f"edition-{entity_value(self.edition)}"]
         selection = super().to_suffix(include_split=include_split)
