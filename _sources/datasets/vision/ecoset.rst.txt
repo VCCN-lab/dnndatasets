@@ -29,12 +29,12 @@ Downloading ecoset takes two steps:
 1. Read the README and license agreement on the Code Ocean capsule at
    https://codeocean.com/capsule/9570390, which gives the password.
 2. Pass that password to the downloader as
-   ``DownloadConfig(password=...)``.
+   ``DownloadConfig(password=...)``, or on the command line as a file
+   holding it with ``--password-file``.
 
 A download without a password raises ``DatasetAccessError`` before
 the archive is contacted, and the message names the page where you
-accept the terms. The command line has no option for a password, so
-you download ecoset from Python.
+accept the terms.
 
 The archive is a single 154 GB zip of 1,503,109 stored, encrypted
 entries, and no per-category download is published. The downloader
@@ -81,19 +81,17 @@ under a seed, set ``splits``, ``num_categories`` and
       :sync: cli
 
       The command line reads ``--categories``, ``--n-categories``,
-      ``--n-per-category``, ``--splits`` and ``--random-seed`` for
-      ecoset.
-
-      .. warning::
-
-         The command line has no option for the archive password. A
-         command such as the one below stops with the access error
-         that names the capsule.
+      ``--n-per-category``, ``--splits``, ``--random-seed`` and
+      ``--password-file`` for ecoset. ``--password-file`` names a file
+      holding the archive password; a final line break is not part of
+      the password. Keep the file readable by you alone.
 
       .. code-block:: bash
 
+         install -m 0600 /dev/stdin ~/.config/dnndatasets/ecoset_password
          dnndatasets download ecoset --splits val --n-categories 10 \
-             --n-per-category 20
+             --n-per-category 20 \
+             --password-file ~/.config/dnndatasets/ecoset_password
 
 Selection parameters
 --------------------

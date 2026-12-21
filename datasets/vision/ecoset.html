@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ecoset &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
+  <title>ecoset &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=1e260681"></script>
+      <script src="../../_static/documentation_options.js?v=db5af1bf"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -714,11 +714,12 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#refused-requests">Refused Requests</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-fixes">Download Fixes</a></li>
@@ -731,7 +732,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id2">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -813,12 +814,12 @@ with the package.</p>
 <li><p>Read the README and license agreement on the Code Ocean capsule at
 <a class="reference external" href="https://codeocean.com/capsule/9570390">https://codeocean.com/capsule/9570390</a>, which gives the password.</p></li>
 <li><p>Pass that password to the downloader as
-<code class="docutils literal notranslate"><span class="pre">DownloadConfig(password=...)</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">DownloadConfig(password=...)</span></code>, or on the command line as a file
+holding it with <code class="docutils literal notranslate"><span class="pre">--password-file</span></code>.</p></li>
 </ol>
 <p>A download without a password raises <code class="docutils literal notranslate"><span class="pre">DatasetAccessError</span></code> before
 the archive is contacted, and the message names the page where you
-accept the terms. The command line has no option for a password, so
-you download ecoset from Python.</p>
+accept the terms.</p>
 <p>The archive is a single 154 GB zip of 1,503,109 stored, encrypted
 entries, and no per-category download is published. The downloader
 reads the archive’s directory once. It then fetches only the byte
@@ -859,16 +860,14 @@ Python</label><div class="sd-tab-content docutils">
 <label class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-1">
 Command line</label><div class="sd-tab-content docutils">
 <p>The command line reads <code class="docutils literal notranslate"><span class="pre">--categories</span></code>, <code class="docutils literal notranslate"><span class="pre">--n-categories</span></code>,
-<code class="docutils literal notranslate"><span class="pre">--n-per-category</span></code>, <code class="docutils literal notranslate"><span class="pre">--splits</span></code> and <code class="docutils literal notranslate"><span class="pre">--random-seed</span></code> for
-ecoset.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The command line has no option for the archive password. A
-command such as the one below stops with the access error
-that names the capsule.</p>
-</div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnndatasets<span class="w"> </span>download<span class="w"> </span>ecoset<span class="w"> </span>--splits<span class="w"> </span>val<span class="w"> </span>--n-categories<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--n-per-category<span class="w"> </span><span class="m">20</span>
+<code class="docutils literal notranslate"><span class="pre">--n-per-category</span></code>, <code class="docutils literal notranslate"><span class="pre">--splits</span></code>, <code class="docutils literal notranslate"><span class="pre">--random-seed</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--password-file</span></code> for ecoset. <code class="docutils literal notranslate"><span class="pre">--password-file</span></code> names a file
+holding the archive password; a final line break is not part of
+the password. Keep the file readable by you alone.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0600</span><span class="w"> </span>/dev/stdin<span class="w"> </span>~/.config/dnndatasets/ecoset_password
+dnndatasets<span class="w"> </span>download<span class="w"> </span>ecoset<span class="w"> </span>--splits<span class="w"> </span>val<span class="w"> </span>--n-categories<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--n-per-category<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--password-file<span class="w"> </span>~/.config/dnndatasets/ecoset_password
 </pre></div>
 </div>
 </div>
