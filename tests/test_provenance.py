@@ -15,6 +15,7 @@ regenerated from them. Both description writers, the one on
 published repository through ``GeneratedBy[0]["CodeURL"]``.
 """
 
+import dataclasses
 import json
 from importlib.metadata import version
 from pathlib import Path
@@ -226,3 +227,49 @@ def test_the_written_description_names_the_repository(
 
     payload = json.loads(Path(description_path).read_text())
     assert payload["GeneratedBy"][0]["CodeURL"] == REPOSITORY
+
+
+def _licensed(stub, license, license_id):
+    """``stub`` describing a source distributed under ``license``."""
+
+    class Licensed(stub):
+        """The stub with its source's licence stated."""
+
+        @property
+        def info(self) -> DatasetInfo:
+            """Return the stub's metadata with the licence."""
+            return dataclasses.replace(
+                _stub_info(),
+                license=license,
+                license_id=license_id,
+                license_url="https://example.org/terms",
+            )
+
+    return Licensed
+
+
+@pytest.mark.parametrize("stub", [InfoStub, DownloaderStub])
+@pytest.mark.parametrize(
+    "license, license_id, written",
+    [
+        ("CC BY 4.0", "CC-BY-4.0", "CC-BY-4.0"),
+        ("Research Use Only", "custom", "Research Use Only"),
+        ("CC-BY (clips vary)", "mixed", "CC-BY (clips vary)"),
+    ],
+    ids=["spdx", "custom", "mixed"],
+)
+def test_both_writers_state_the_licence_and_no_bids_version(
+    stub, license, license_id, written, download_config, tmp_path
+):
+    """Both description writers name the source's licence by its SPDX
+    identifier where it has one and by its terms otherwise, and leave
+    BIDSVersion out, as every set the package writes does."""
+    dataset_dir = tmp_path / "ds-stub"
+    dataset_dir.mkdir()
+
+    writer = _licensed(stub, license, license_id)(download_config)
+    description_path = writer.write_dataset_description(dataset_dir)
+
+    payload = json.loads(Path(description_path).read_text())
+    assert payload["License"] == written
+    assert "BIDSVersion" not in payload

@@ -223,3 +223,12 @@ def test_a_video_set_records_the_revision_it_read(name, video_hub, tmp_path):
         "RepoType": "dataset",
         "Host": "https://huggingface.co",
     }
+
+
+def test_a_set_under_custom_terms_names_them(video_hub, tmp_path):
+    """UCF101 has no SPDX identifier, so its set states the terms it is
+    distributed under, without a BIDSVersion."""
+    description = _download_video("ucf101", video_hub, tmp_path)
+
+    assert description["License"] == "Research use; see the UCF101 terms"
+    assert "BIDSVersion" not in description

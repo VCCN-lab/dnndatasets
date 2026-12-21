@@ -47,8 +47,9 @@ def esc50_hub(monkeypatch, hub_api):
     return reads
 
 
-def _esc50_source_version(tmp_path, revision=None):
-    """Download one fold against the stand-in and read its record."""
+def _esc50_description(tmp_path, revision=None):
+    """Download one fold against the stand-in and read its
+    description."""
     from dnndatasets.audition.esc50 import (
         Esc50Downloader,
         Esc50SubsetConfig,
@@ -63,7 +64,21 @@ def _esc50_source_version(tmp_path, revision=None):
         )
     ).download()
     description = Path(result["dataset_dir"]) / "dataset_description.json"
-    return json.loads(description.read_text()).get("SourceVersion")
+    return json.loads(description.read_text())
+
+
+def _esc50_source_version(tmp_path, revision=None):
+    """Download one fold against the stand-in and read its record."""
+    return _esc50_description(tmp_path, revision).get("SourceVersion")
+
+
+def test_an_esc50_set_names_its_licence_by_identifier(esc50_hub, tmp_path):
+    """ESC-50 is distributed under CC BY-NC-SA 4.0, and its set names
+    the licence by the SPDX identifier, without a BIDSVersion."""
+    description = _esc50_description(tmp_path)
+
+    assert description["License"] == "CC-BY-NC-SA-4.0"
+    assert "BIDSVersion" not in description
 
 
 def test_esc50_records_the_revision_it_read(esc50_hub, tmp_path):

@@ -219,7 +219,7 @@ def test_ns165_configuration_refuses_files_per_category():
 
 
 def test_a_generic_configuration_reaches_ns165_under_its_own_fields(
-    tmp_path,
+    tmp_path, readable_name
 ):
     """A generic ``categories`` and ``files_per_category`` arrive as
     ``supercategories`` and ``files_per_supercategory``, and nothing
@@ -235,12 +235,14 @@ def test_a_generic_configuration_reaches_ns165_under_its_own_fields(
     assert own.files_per_supercategory == 1
     assert getattr(own, "categories", None) is None
     assert getattr(own, "files_per_category", None) is None
-    assert downloader.get_dataset_dir().name == (
+    assert readable_name(downloader.get_dataset_dir()) == (
         "ds-natural-sounds-165_super-1_fps-1"
     )
 
 
-def test_the_command_line_selects_ns165_supercategories(monkeypatch, tmp_path):
+def test_the_command_line_selects_ns165_supercategories(
+    monkeypatch, tmp_path, readable_name
+):
     """``--supercategories`` and ``--files-per-supercategory`` reach
     the Natural-Sounds-165 configuration, and the download starts."""
     seen = {}
@@ -271,7 +273,7 @@ def test_the_command_line_selects_ns165_supercategories(monkeypatch, tmp_path):
     )
     assert seen["subset"].supercategories == ["Music"]
     assert seen["subset"].files_per_supercategory == 1
-    assert seen["name"] == "ds-natural-sounds-165_super-1_fps-1"
+    assert readable_name(seen["name"]) == "ds-natural-sounds-165_super-1_fps-1"
 
 
 # 2. DigiFace-1M72 several splits without split_ratios.
@@ -399,11 +401,13 @@ def test_audioset_selections_by_fraction_are_named_apart(tmp_path):
     ids=["default", "fpc"],
 )
 def test_audioset_names_without_categories_are_kept(
-    tmp_path, subset_config, expected
+    tmp_path, subset_config, expected, readable_name
 ):
     """A selection naming no categories and no fraction keeps the
-    name it has today."""
-    assert _dir_name(tmp_path, AudioSetDownloader, subset_config) == expected
+    readable parts of its name."""
+    name = _dir_name(tmp_path, AudioSetDownloader, subset_config)
+
+    assert readable_name(name) == expected
 
 
 # 5. DigiFace-1M5 refuses to overwrite an existing set.
@@ -579,9 +583,13 @@ def test_auth_token_is_refused_where_it_is_not_read(
     ],
     ids=["default", "folds", "categories", "counts"],
 )
-def test_esc50_names_are_kept(tmp_path, subset_config, expected):
-    """ESC-50 directory names are the ones written today."""
-    assert _dir_name(tmp_path, Esc50Downloader, subset_config) == expected
+def test_esc50_names_are_kept(
+    tmp_path, subset_config, expected, readable_name
+):
+    """ESC-50 directory names keep their readable parts."""
+    name = _dir_name(tmp_path, Esc50Downloader, subset_config)
+
+    assert readable_name(name) == expected
 
 
 def test_esc50_declares_its_five_folds(tmp_path):
@@ -649,7 +657,7 @@ _KEPT_NAMES = [
     (
         Food101Downloader,
         Food101SubsetConfig(splits=["train"], num_categories=5),
-        "ds-food101_split-train_cat-5",
+        "ds-food101_split-train_cat-5_seed-42",
     ),
     (
         ImageNet1KDownloader,
@@ -664,12 +672,12 @@ _KEPT_NAMES = [
     (
         DigiFace1M5Downloader,
         DigiFace1M5SubsetConfig(num_identities=10),
-        "ds-digiface1m5_ids-10",
+        "ds-digiface1m5_ids-10_seed-42",
     ),
     (
         DigiFace1M72Downloader,
         DigiFace1M72SubsetConfig(num_identities=10),
-        "ds-digiface1m72_subset-1_ids-10",
+        "ds-digiface1m72_subset-1_ids-10_seed-42",
     ),
 ]
 
@@ -680,11 +688,13 @@ _KEPT_NAMES = [
     ids=[expected for _, _, expected in _KEPT_NAMES],
 )
 def test_names_without_cut_or_joined_splits_are_kept(
-    tmp_path, downloader_class, subset_config, expected
+    tmp_path, downloader_class, subset_config, expected, readable_name
 ):
-    """A name holding no cut splits and at most one split word is the
-    one written today."""
-    assert _dir_name(tmp_path, downloader_class, subset_config) == expected
+    """A name holding no cut splits and at most one split word keeps
+    its readable parts, followed by the seed where one is set."""
+    name = _dir_name(tmp_path, downloader_class, subset_config)
+
+    assert readable_name(name) == expected
 
 
 # 11. Split words joined with "+" in request order.
@@ -717,10 +727,12 @@ def test_names_without_cut_or_joined_splits_are_kept(
     ids=["ecoset", "fsd50k", "vggsound", "audioset"],
 )
 def test_split_words_are_joined_in_request_order(
-    tmp_path, downloader_class, subset_config, expected
+    tmp_path, downloader_class, subset_config, expected, readable_name
 ):
     """Several splits are written as ``split_entity`` writes them."""
-    assert _dir_name(tmp_path, downloader_class, subset_config) == expected
+    name = _dir_name(tmp_path, downloader_class, subset_config)
+
+    assert readable_name(name) == expected
 
 
 # 12. The ImageNet-1K revision is resolved with the configured token.

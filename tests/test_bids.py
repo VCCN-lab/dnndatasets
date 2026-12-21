@@ -238,6 +238,20 @@ def test_validate_valid_bids_structure(temp_dir):
     assert len(result["errors"]) == 0
 
 
+def test_a_written_description_draws_no_warning(temp_dir):
+    """A description as the package writes it, without BIDSVersion,
+    in a set holding stimuli, is valid and draws no warning."""
+    dataset_dir = temp_dir / "ds-test"
+    (dataset_dir / "stimuli").mkdir(parents=True)
+    desc = create_dataset_description(name="test-dataset", description="Test")
+    write_dataset_description(dataset_dir, desc)
+
+    result = validate_bids_structure(dataset_dir)
+
+    assert result["valid"] is True
+    assert result["warnings"] == []
+
+
 def test_validate_missing_description(temp_dir):
     """
     Test validating a BIDS dataset without description file, and a

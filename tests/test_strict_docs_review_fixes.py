@@ -287,7 +287,7 @@ def test_imagenet1k_is_named_as_a_stream_before_download(
     before = downloader.get_dataset_dir()
     written = _imagenet_written_dir(downloader, monkeypatch)
 
-    assert before.name.endswith("_stream")
+    assert "stream" in before.name.split("_")
     assert written == before
 
 
@@ -329,7 +329,7 @@ def test_food101_asked_to_stream_is_named_as_a_stream_before_download(
     with pytest.raises(_Stopped):
         downloader.download()
 
-    assert before.name.endswith("_stream")
+    assert "stream" in before.name.split("_")
     assert seen == [before]
 
 

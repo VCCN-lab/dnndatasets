@@ -197,6 +197,37 @@ def test_a_merge_removes_only_what_its_run_wrote(sources, data_dir):
     )
 
 
+def test_a_merged_description_states_no_bids_version(sources, data_dir):
+    """A merged set's description leaves BIDSVersion out, as every set
+    the package writes does."""
+    result = _queue(MultiDatasetDownloader(data_dir=data_dir)).download(
+        splits=["train"]
+    )
+
+    description = json.loads(
+        (Path(result["dataset_dir"]) / "dataset_description.json").read_text()
+    )
+    assert "BIDSVersion" not in description
+
+
+def test_merges_of_other_categories_get_their_own_names(
+    sources, data_dir, readable_name
+):
+    """Two merges of as many categories, one of them another, are
+    written to two directories, each name ending with its request
+    id."""
+    names = []
+    for categories in (["pizza", "sushi"], ["pizza", "ramen"]):
+        merger = MultiDatasetDownloader(data_dir=data_dir)
+        for category in categories:
+            merger.add_category("food101", category)
+        names.append(Path(merger.download(["train"])["dataset_dir"]).name)
+
+    for name in names:
+        readable_name(name)
+    assert names[0] != names[1]
+
+
 def test_a_quiet_merge_prints_nothing(sources, data_dir, capsys):
     """A merge with verbose output off prints nothing and asks each
     source download for no verbose output either."""

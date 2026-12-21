@@ -25,7 +25,7 @@ _EXCLUSION = {"exclude_items": ["a"], "exclude_items_from": "/previous"}
 #: Directory names of downloaders whose default selection is named.
 #: ImageNet-1K streams by default, and its name says so.
 _DEFAULT_NAMES = {
-    "food101": "ds-food101_split-train+test_cat-10",
+    "food101": "ds-food101_split-train+test_cat-10_seed-42",
     "imagenet1k": "ds-imagenet1k_split-train_cat-30_stream",
 }
 
@@ -42,13 +42,13 @@ _DEFAULT_NAMES = {
         pytest.param(
             "digiface1m5",
             {"num_identities": 1000},
-            "ids-1000",
+            "ids-1000_seed-42",
             id="digiface1m5",
         ),
         pytest.param(
             "digiface1m72",
             {"num_identities": 500},
-            "subset-1_ids-500",
+            "subset-1_ids-500_seed-42",
             id="digiface1m72",
         ),
         pytest.param(
@@ -78,7 +78,7 @@ _DEFAULT_NAMES = {
                 "num_categories": 5,
                 "files_per_category": 4,
             },
-            "split-train_cat-5_fpc-4",
+            "split-train_cat-5_fpc-4_seed-42",
             id="food101",
         ),
         pytest.param(
@@ -90,7 +90,7 @@ _DEFAULT_NAMES = {
         pytest.param(
             "hmdb51",
             {"num_classes": 2, "clips_per_class": 1},
-            "cat-2_cpc-1",
+            "cat-2_cpc-1_seed-42",
             id="hmdb51",
         ),
         pytest.param(
@@ -131,12 +131,13 @@ _DEFAULT_NAMES = {
     ],
 )
 def test_the_directory_name_carries_the_selection(
-    name, fields, suffix, tmp_path
+    name, fields, suffix, tmp_path, readable_name
 ):
     """Without a subset configuration a set is written to ``ds-<name>``
     in the data directory, followed by the default selection where a
     dataset has one; a selection appends its suffix, which joins the
-    parts of the selection with underscores."""
+    parts of the selection with underscores, ending with the seed where
+    one is set. Every name then ends with its request id."""
     plain = create_dataset_downloader(
         name, config=DownloadConfig(data_dir=str(tmp_path))
     )
@@ -148,10 +149,11 @@ def test_the_directory_name_carries_the_selection(
         ),
     )
 
-    assert plain.get_dataset_dir() == tmp_path / _DEFAULT_NAMES.get(
+    assert plain.get_dataset_dir().parent == tmp_path
+    assert readable_name(plain.get_dataset_dir()) == _DEFAULT_NAMES.get(
         name, f"ds-{name}"
     )
-    assert chosen.get_dataset_dir() == tmp_path / f"ds-{name}_{suffix}"
+    assert readable_name(chosen.get_dataset_dir()) == f"ds-{name}_{suffix}"
 
 
 @pytest.mark.parametrize(

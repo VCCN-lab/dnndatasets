@@ -10,6 +10,7 @@ reported.
 """
 
 import shutil
+import stat
 import sys
 import tempfile
 from pathlib import Path
@@ -43,10 +44,15 @@ def private_root():
 
     pytest's ``tmp_path`` lives under the system temporary directory,
     which is one of those roots, so a test that needs a path the
-    refusal accepts cannot use it.
+    refusal accepts cannot use it. git-annex leaves its objects and
+    their directories read-only, so everything is made writable before
+    the directory is removed.
     """
     root = Path(tempfile.mkdtemp(prefix="dnndatasets-vc-", dir=Path.home()))
     yield root
+    for path in [root, *root.rglob("*")]:
+        if not path.is_symlink():
+            path.chmod(path.stat().st_mode | stat.S_IWUSR)
     shutil.rmtree(root)
 
 
@@ -169,3 +175,32 @@ def test_a_set_under_the_callers_own_directory_is_accepted(
         result = place_under_version_control(dataset_dir)
 
         assert result["dataset_dir"] == str(dataset_dir)
+
+
+@pytest.mark.skipif(
+    shutil.which("git-annex") is None, reason="git-annex is not installed"
+)
+def test_a_versioned_set_verifies_against_its_manifest(private_root):
+    """A set placed under version control after its manifest was
+    written verifies clean: what DataLad adds (its repository and the
+    attributes file) is not part of the set the manifest describes,
+    and a file of the set changed afterwards is still reported."""
+    pytest.importorskip("datalad.api")
+    from dnndatasets.checksums import verify_manifest, write_manifest
+
+    dataset_dir = private_root / "ds-stub"
+    (dataset_dir / "stimuli").mkdir(parents=True)
+    (dataset_dir / "stimuli" / "a.jpg").write_bytes(b"stimulus")
+    (dataset_dir / "dataset_description.json").write_text('{"Name": "stub"}')
+    write_manifest(dataset_dir)
+
+    place_under_version_control(dataset_dir, configuration={"seed": 42})
+
+    assert (dataset_dir / ".git").is_dir()
+    assert verify_manifest(dataset_dir) == {}
+
+    (dataset_dir / "dataset_description.json").write_text('{"Name": "x"}')
+
+    assert verify_manifest(dataset_dir) == {
+        "dataset_description.json": "changed"
+    }

@@ -7,6 +7,7 @@ Fixtures are functions that provide test data or set up test environments.
 
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from types import SimpleNamespace
@@ -407,6 +408,27 @@ def write_text():
         return path
 
     return write
+
+
+#: The part every set name ends with: ``id-`` and eight hex digits.
+REQUEST_ID = re.compile(r"_id-[0-9a-f]{8}$")
+
+
+@pytest.fixture
+def readable_name():
+    """Return a function giving a set name without its request id.
+
+    The function asserts that the name ends with the id, so a test
+    comparing the readable parts also checks that the id is there.
+    """
+
+    def readable(name):
+        """Strip the trailing ``_id-<8 hex>`` part of ``name``."""
+        name = getattr(name, "name", name)
+        assert REQUEST_ID.search(name), f"{name} carries no request id"
+        return REQUEST_ID.sub("", name)
+
+    return readable
 
 
 @pytest.fixture(scope="session", autouse=True)

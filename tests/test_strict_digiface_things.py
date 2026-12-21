@@ -15,6 +15,7 @@ the edition, the concepts and the images taken per concept. The
 configuration helper prints nothing.
 """
 
+import json
 import random
 import re
 import zipfile
@@ -425,17 +426,22 @@ def _things_dir(tmp_path, **fields):
     ],
 )
 def test_a_things_directory_names_the_edition_and_count(
-    tmp_path, fields, name
+    tmp_path, fields, name, readable_name
 ):
     """The directory name carries ``edition-`` first, then the concepts
     and ``fpc-`` for the images taken per concept."""
-    assert _things_dir(tmp_path, **fields) == tmp_path / name
+    written = _things_dir(tmp_path, **fields)
+
+    assert written.parent == tmp_path
+    assert readable_name(written) == name
 
 
 # THINGS: a count of concepts.
 
 
-def test_a_things_download_takes_a_count_of_concepts(things_archive, tmp_path):
+def test_a_things_download_takes_a_count_of_concepts(
+    things_archive, tmp_path, readable_name
+):
     """A count of two takes the first two concepts the archive holds,
     one image each, and the directory names the edition and the
     count."""
@@ -444,8 +450,24 @@ def test_a_things_download_takes_a_count_of_concepts(things_archive, tmp_path):
     stimuli = Path(result["dataset_dir"]) / "stimuli"
     assert result["concepts"] == 2
     assert result["images"] == 2
-    assert Path(result["dataset_dir"]).name == "ds-things_edition-cc0_cat-2"
+    assert readable_name(Path(result["dataset_dir"])) == (
+        "ds-things_edition-cc0_cat-2"
+    )
     assert sorted(p.name for p in stimuli.iterdir()) == ["acorn", "airbag"]
+
+
+def test_a_cc0_things_set_names_its_licence_by_identifier(
+    things_archive, tmp_path
+):
+    """The CC0 edition's set names its licence ``CC0-1.0``, without a
+    BIDSVersion."""
+    result = _things(tmp_path, num_categories=2).download()
+
+    description = json.loads(
+        (Path(result["dataset_dir"]) / "dataset_description.json").read_text()
+    )
+    assert description["License"] == "CC0-1.0"
+    assert "BIDSVersion" not in description
 
 
 def test_a_things_count_beyond_the_archive_is_refused(
@@ -459,14 +481,16 @@ def test_a_things_count_beyond_the_archive_is_refused(
         downloader.download()
 
 
-def test_a_things_directory_names_the_count_after_the_edition(tmp_path):
+def test_a_things_directory_names_the_count_after_the_edition(
+    tmp_path, readable_name
+):
     """``cat-`` carries the count, between ``edition-`` and ``fpc-``."""
     downloader = _things(
         tmp_path, edition="full", num_categories=5, files_per_category=3
     )
 
-    assert downloader.get_dataset_dir() == (
-        tmp_path / "ds-things_edition-full_cat-5_fpc-3"
+    assert readable_name(downloader.get_dataset_dir()) == (
+        "ds-things_edition-full_cat-5_fpc-3"
     )
 
 
