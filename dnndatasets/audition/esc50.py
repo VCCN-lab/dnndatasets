@@ -32,7 +32,7 @@ from ..bids import (
     create_events_files,
     write_dataset_description,
 )
-from ..naming import entity_value
+from ..naming import category_entity
 from ..provenance import generated_by, subset_info
 from ..sources import source_version
 
@@ -106,15 +106,15 @@ class Esc50SubsetConfig(SubsetConfig):
         """The directory-name fragment for this selection.
 
         Carries ``fold-`` only when the folds are not all five, then
-        ``cat-`` naming the categories, or counting them when a count
-        was asked for, and ``fpc-`` when a file count was asked for.
+        ``cat-`` counting the categories, listed or asked for as a
+        count, and ``fpc-`` when a file count was asked for.
         """
         parts: List[str] = []
         if list(self.folds) != list(range(1, ESC50_NUM_FOLDS + 1)):
             joined = "".join(str(f) for f in sorted(self.folds))
             parts.append(f"fold-{joined}")
         if self.categories:
-            parts.append(_named_categories_part(self.categories))
+            parts.append(category_entity(self.categories))
         elif self.num_categories is not None:
             parts.append(f"cat-{self.num_categories}")
         if self.files_per_category is not None:
@@ -548,17 +548,6 @@ def _held_categories(dataset: Any, names: List[str]) -> set:
             f"{sorted(held)}"
         )
     return set(names)
-
-
-def _named_categories_part(categories: List[str]) -> str:
-    """The ``cat-`` part naming up to three categories.
-
-    Any past the third are counted.
-    """
-    named = "+".join(entity_value(name) for name in categories[:3])
-    if len(categories) > 3:
-        named += f"+{len(categories) - 3}more"
-    return f"cat-{named}"
 
 
 def _audio_channels(audio_array: Any) -> int:
