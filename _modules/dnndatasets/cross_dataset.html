@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.cross_dataset &mdash; dnndatasets 0.1.0 documentation</title>
+  <title>dnndatasets.cross_dataset &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/documentation_options.js?v=1e260681"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -432,11 +432,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/audition/index.html">Audition</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/video/index.html">Video</a><ul>
@@ -710,7 +710,11 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#refused-requests">Refused Requests</a></li>
@@ -724,7 +728,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -782,6 +786,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_available_datasets</span><span class="p">,</span> <span class="n">_global_registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">DownloadConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.naming</span><span class="w"> </span><span class="kn">import</span> <span class="n">request_id</span><span class="p">,</span> <span class="n">seed_entity</span>
 
 
 <div class="viewcode-block" id="CategoryMatch">
@@ -1286,8 +1291,27 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="s2">&quot;Merging datasets...&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;=&#39;</span><span class="o">*</span><span class="mi">70</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_merge_datasets</span><span class="p">(</span><span class="n">splits</span><span class="p">)</span></div>
+        <span class="n">request</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_merge_request</span><span class="p">(</span><span class="n">splits</span><span class="p">,</span> <span class="n">files_per_category</span><span class="p">,</span> <span class="n">random_seed</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_merge_datasets</span><span class="p">(</span><span class="n">splits</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span></div>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_merge_request</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">splits</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+        <span class="n">files_per_category</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+        <span class="n">random_seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;What a merge was asked for: the categories queued from each</span>
+<span class="sd">        dataset, the splits, the files per category and the seed.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;datasets&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="n">name</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">categories</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">categories_to_download</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">},</span>
+            <span class="s2">&quot;splits&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">splits</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">splits</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">splits</span><span class="p">),</span>
+            <span class="s2">&quot;files_per_category&quot;</span><span class="p">:</span> <span class="n">files_per_category</span><span class="p">,</span>
+            <span class="s2">&quot;random_seed&quot;</span><span class="p">:</span> <span class="n">random_seed</span><span class="p">,</span>
+        <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_download_each_dataset</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -1454,8 +1478,14 @@
                     <span class="n">total_files</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="n">total_files</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_merge_datasets</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">splits</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Merge downloaded datasets into unified structure.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_merge_datasets</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">splits</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">request</span><span class="p">:</span> <span class="n">Dict</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Merge downloaded datasets into unified structure.</span>
+
+<span class="sd">        The merged set&#39;s name ends with the seed and the id of</span>
+<span class="sd">        ``request``, as :meth:`_merge_request` states it.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">splits</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">splits</span> <span class="o">=</span> <span class="p">[</span><span class="n">splits</span><span class="p">]</span>
 
@@ -1469,9 +1499,14 @@
             <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">categories_to_download</span><span class="p">[</span><span class="n">ds</span><span class="p">])</span> <span class="k">for</span> <span class="n">ds</span> <span class="ow">in</span> <span class="n">dataset_names</span>
         <span class="p">)</span>
 
-        <span class="n">dataset_dir_name</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset_prefix</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">merged_name</span><span class="si">}</span><span class="s2">_cat-</span><span class="si">{</span><span class="n">total_categories</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="p">)</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset_prefix</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">merged_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;cat-</span><span class="si">{</span><span class="n">total_categories</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">request</span><span class="p">[</span><span class="s2">&quot;random_seed&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">seed_entity</span><span class="p">(</span><span class="n">request</span><span class="p">[</span><span class="s2">&quot;random_seed&quot;</span><span class="p">]))</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">request_id</span><span class="p">(</span><span class="n">request</span><span class="p">))</span>
+        <span class="n">dataset_dir_name</span> <span class="o">=</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
         <span class="n">merged_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_dir</span> <span class="o">/</span> <span class="n">dataset_dir_name</span>
         <span class="n">merged_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -1601,7 +1636,6 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Write ``dataset_description.json`` of the merged dataset.&quot;&quot;&quot;</span>
     <span class="n">description</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">&quot;Name&quot;</span><span class="p">:</span> <span class="n">merged_name</span><span class="p">,</span>
-        <span class="s2">&quot;BIDSVersion&quot;</span><span class="p">:</span> <span class="s2">&quot;1.8.0&quot;</span><span class="p">,</span>
         <span class="s2">&quot;DatasetType&quot;</span><span class="p">:</span> <span class="s2">&quot;raw&quot;</span><span class="p">,</span>
         <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;Merged dataset from </span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dataset_names</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
         <span class="s2">&quot;SourceDatasets&quot;</span><span class="p">:</span> <span class="n">dataset_names</span><span class="p">,</span>

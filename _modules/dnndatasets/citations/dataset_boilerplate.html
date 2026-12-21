@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.citations.dataset_boilerplate &mdash; dnndatasets 0.1.0 documentation</title>
+  <title>dnndatasets.citations.dataset_boilerplate &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/documentation_options.js?v=1e260681"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -432,11 +432,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/audition/index.html">Audition</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/video/index.html">Video</a><ul>
@@ -710,7 +710,11 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#refused-requests">Refused Requests</a></li>
@@ -724,7 +728,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#id1">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -772,9 +776,17 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">fields</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.citations</span><span class="w"> </span><span class="kn">import</span> <span class="n">references</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.quotas</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_shares</span>
+
+<span class="c1">#: Listed categories up to this many are named in the paragraph; a</span>
+<span class="c1">#: longer list is counted and left to the dataset&#39;s description.</span>
+<span class="n">MAX_NAMED_CATEGORIES</span> <span class="o">=</span> <span class="mi">20</span>
+
+<span class="c1">#: Largest denominator a ratio is written as a fraction with.</span>
+<span class="n">_MAX_RATIO_DENOMINATOR</span> <span class="o">=</span> <span class="mi">12</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_escape_latex</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -782,6 +794,51 @@
     <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&amp;&quot;</span><span class="p">,</span> <span class="s2">&quot;%&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">,</span> <span class="s2">&quot;$&quot;</span><span class="p">):</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">character</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\\</span><span class="si">{</span><span class="n">character</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">text</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_full_stop</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return ``text`` ending in a full stop, question or exclamation.&quot;&quot;&quot;</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">text</span> <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="s2">&quot;!&quot;</span><span class="p">,</span> <span class="s2">&quot;?&quot;</span><span class="p">))</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">.&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ratio_text</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Write a split ratio as a short decimal, or as a simple fraction.</span>
+
+<span class="sd">    A ratio with at most two decimals keeps them (``0.75``); one a</span>
+<span class="sd">    fraction with a small denominator states exactly is written as that</span>
+<span class="sd">    fraction (``2/3``); anything else is rounded to two decimals.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="n">value</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">fraction</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">limit_denominator</span><span class="p">(</span><span class="n">_MAX_RATIO_DENOMINATOR</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">fraction</span><span class="p">)</span> <span class="o">-</span> <span class="n">value</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fraction</span><span class="o">.</span><span class="n">numerator</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">fraction</span><span class="o">.</span><span class="n">denominator</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recorded_item_selection</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return how a written set says its items were selected.</span>
+
+<span class="sd">    Read from ``SubsetInfo.ItemSelection`` in the set&#39;s</span>
+<span class="sd">    ``dataset_description.json``; None when the set has no description</span>
+<span class="sd">    or the description does not say.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dataset_dir : str or Path</span>
+<span class="sd">        Directory of a written set.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str or None</span>
+<span class="sd">        ``&#39;seeded&#39;``, ``&#39;source-order&#39;``, or None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;dataset_description.json&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">description</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">description</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;SubsetInfo&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ItemSelection&quot;</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">output_format</span><span class="p">,</span> <span class="n">include_citation</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -834,6 +891,7 @@
     <span class="n">version</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">splits</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">num_categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">category_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">category_ids</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">semantic_categories</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -849,6 +907,9 @@
     <span class="n">parent_category</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">max_depth</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">split_ratios</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># How the items were drawn, as the written set records it:</span>
+    <span class="c1"># &#39;seeded&#39; or &#39;source-order&#39;. None when it is not known.</span>
+    <span class="n">item_selection</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">config_from_downloader</span><span class="p">(</span><span class="n">downloader</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoilerplateConfig</span><span class="p">:</span>
@@ -971,7 +1032,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="n">_generator_info</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">dataset_info</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">narrative</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span> <span class="n">escape</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span>
+        <span class="n">escape</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">cite_key</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Describe a constructed dataset as a methods paragraph.</span>
 
@@ -984,25 +1048,49 @@
 <span class="sd">            The specification the dataset was built from.</span>
 <span class="sd">        escape : bool, optional</span>
 <span class="sd">            Escape the characters LaTeX reserves.</span>
+<span class="sd">        cite_key : str, optional</span>
+<span class="sd">            Cite the source with ``\\citep{cite_key}`` in place of its</span>
+<span class="sd">            free-text citation.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            The paragraph, ready to paste.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">sentences</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;We used </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;citation&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">]</span>
-        <span class="n">sentences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_selection_sentence</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
-        <span class="n">sentences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items_sentence</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_selection_sentence</span><span class="p">(</span><span class="n">config</span><span class="p">)]</span>
+        <span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_items_sentence</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">streaming</span><span class="p">:</span>
-            <span class="n">sentences</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;The dataset was downloaded in streaming mode&quot;</span><span class="p">)</span>
-        <span class="n">paragraph</span> <span class="o">=</span> <span class="s2">&quot;. &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">part</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">sentences</span> <span class="k">if</span> <span class="n">part</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span>
-        <span class="k">return</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="n">paragraph</span><span class="p">)</span> <span class="k">if</span> <span class="n">escape</span> <span class="k">else</span> <span class="n">paragraph</span>
+            <span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;The dataset was downloaded in streaming mode&quot;</span><span class="p">)</span>
+        <span class="n">sentences</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_source_sentence</span><span class="p">(</span><span class="n">escape</span><span class="p">,</span> <span class="n">cite_key</span><span class="p">)]</span>
+        <span class="n">sentences</span> <span class="o">+=</span> <span class="p">[</span><span class="n">_escape_latex</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">if</span> <span class="n">escape</span> <span class="k">else</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">body</span> <span class="k">if</span> <span class="n">s</span><span class="p">]</span>
+        <span class="k">return</span> <span class="s2">&quot;. &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sentences</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_source_sentence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">escape</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">cite_key</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Name the source and cite it, by key or by its free text.&quot;&quot;&quot;</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">cite_key</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="n">escape</span> <span class="k">else</span> <span class="n">name</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;We used </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="se">\\</span><span class="s2">citep</span><span class="se">{{</span><span class="si">{</span><span class="n">cite_key</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span>
+        <span class="n">sentence</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;We used </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s1">&#39;citation&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="k">return</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="n">sentence</span><span class="p">)</span> <span class="k">if</span> <span class="n">escape</span> <span class="k">else</span> <span class="n">sentence</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_listed_categories</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">list</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the categories the configuration lists, if it lists</span>
+<span class="sd">        any: by ID, by name, or in the inherited ``categories`` field.&quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">listed</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">category_ids</span><span class="p">,</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">category_names</span><span class="p">,</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">categories</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="n">listed</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">listed</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_selection_sentence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;How many categories were taken, from where, and how.&quot;&quot;&quot;</span>
-        <span class="n">count</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">num_categories</span> <span class="ow">or</span> <span class="p">(</span>
-            <span class="nb">len</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">category_ids</span><span class="p">)</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">category_ids</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="p">)</span>
+        <span class="n">listed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_listed_categories</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">num_categories</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">listed</span><span class="p">)</span> <span class="k">if</span> <span class="n">listed</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">count</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># An exclusion is a fact about the dataset whether or not</span>
             <span class="c1"># the count was recorded, so it is not lost with it.</span>
@@ -1014,6 +1102,8 @@
             <span class="k">return</span> <span class="s2">&quot;&quot;</span>
 
         <span class="n">clause</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;We selected </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> categories&quot;</span>
+        <span class="k">if</span> <span class="n">listed</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">clause</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_listing_clause</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">listed</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">parent_category</span><span class="p">:</span>
             <span class="n">clause</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; beneath the WordNet node &#39;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">parent_category</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
             <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">max_depth</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1031,15 +1121,48 @@
                 <span class="p">)</span>
         <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">category_selection_mode</span><span class="p">:</span>
             <span class="n">clause</span> <span class="o">+=</span> <span class="s2">&quot;, taken in order&quot;</span>
-        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="p">:</span>
-            <span class="n">clause</span> <span class="o">+=</span> <span class="p">(</span>
-                <span class="s2">&quot;, excluding the categories of the dataset at &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="n">clause</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exclusion_clause</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_exclusion_clause</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Name the dataset whose categories were held out, if any.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="s2">&quot;, excluding the categories of the dataset at &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">exclude_existing_dataset</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_listing_clause</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span> <span class="n">listed</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Name listed categories, or say where a long list is kept.</span>
+
+<span class="sd">        A listed selection takes the categories as given, so the</span>
+<span class="sd">        selection mode is left out.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">listed</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">MAX_NAMED_CATEGORIES</span><span class="p">:</span>
+            <span class="n">named</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot; (</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">listed</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">named</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">&quot;, listed under SubsetInfo in the dataset&#39;s &quot;</span>
+                <span class="s2">&quot;dataset_description.json&quot;</span>
             <span class="p">)</span>
-        <span class="k">return</span> <span class="n">clause</span>
+        <span class="k">return</span> <span class="n">named</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_exclusion_clause</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_drawing_clause</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Say how the items were drawn, where the set records it.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">item_selection</span> <span class="o">==</span> <span class="s2">&quot;seeded&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">random_seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span>
+                    <span class="s2">&quot; with a fixed random seed &quot;</span> <span class="sa">f</span><span class="s2">&quot;(seed=</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">random_seed</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="s2">&quot; at random&quot;</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">item_selection</span> <span class="o">==</span> <span class="s2">&quot;source-order&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;, in the order the source lists them&quot;</span>
+        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_items_sentence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;How many items per category, and how they were split.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;How many items per category, how drawn, and how split.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">total_files</span><span class="p">:</span>
                 <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;We sampled </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">total_files</span><span class="si">}</span><span class="s2"> items in total&quot;</span>
@@ -1047,7 +1170,7 @@
 
         <span class="n">sentence</span> <span class="o">=</span> <span class="p">(</span>
             <span class="sa">f</span><span class="s2">&quot;From each category we sampled </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span><span class="si">}</span><span class="s2"> &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;items&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;items</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_drawing_clause</span><span class="p">(</span><span class="n">config</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
         <span class="p">)</span>
         <span class="n">shares</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_shares</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">shares</span><span class="p">:</span>
@@ -1058,7 +1181,7 @@
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">splits</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>
                 <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">splits</span>
             <span class="p">)</span>
-            <span class="n">sentence</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot; of the </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2"> split(s)&quot;</span>
+            <span class="n">sentence</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;, from the </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2"> split(s)&quot;</span>
         <span class="k">return</span> <span class="n">sentence</span>
 
     <span class="nd">@staticmethod</span>
@@ -1080,8 +1203,8 @@
             <span class="k">return</span> <span class="s2">&quot;&quot;</span>
         <span class="n">named</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">)&quot;</span> <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
         <span class="n">budget</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">files_per_category</span>
-        <span class="n">ratios</span> <span class="o">=</span> <span class="s2">&quot;/&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">split_ratios</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">split</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">budget</span><span class="p">)</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">ratios</span> <span class="o">=</span> <span class="s2">&quot; to &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">_ratio_text</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">split_ratios</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="n">count</span> <span class="o">/</span> <span class="n">budget</span><span class="p">))</span>
             <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39; and &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">named</span><span class="p">)</span><span class="si">}</span><span class="s2"> splits at a ratio of </span><span class="si">{</span><span class="n">ratios</span><span class="si">}</span><span class="s2">&quot;</span>
@@ -1104,26 +1227,35 @@
             <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Version: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]:</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">],</span> <span class="s2">&quot;&quot;</span><span class="p">])</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">_full_stop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]),</span> <span class="s2">&quot;&quot;</span><span class="p">])</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">narrative</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
         <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">generate_latex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_latex</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">BoilerplateConfig</span><span class="p">,</span> <span class="n">cite_key</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate the LaTeX boilerplate.</span>
+
+<span class="sd">        The dataset&#39;s description comes first, closed with a full stop,</span>
+<span class="sd">        and the methods paragraph follows it.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        config : BoilerplateConfig</span>
 <span class="sd">            Configuration object containing dataset parameters.</span>
+<span class="sd">        cite_key : str, optional</span>
+<span class="sd">            Cite the source with ``\\citep{cite_key}`` in place of its</span>
+<span class="sd">            free-text citation.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            LaTeX-formatted boilerplate description.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">narrative</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">escape</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">narrative</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">escape</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cite_key</span><span class="o">=</span><span class="n">cite_key</span><span class="p">)]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]:</span>
-            <span class="n">parts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]))</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="n">_full_stop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">])</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">_escape_latex</span><span class="p">(</span><span class="n">description</span><span class="p">))</span>
         <span class="k">return</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">generate_latex_section</span><span class="p">(</span>
@@ -1141,23 +1273,20 @@
 <span class="sd">        section_title : str, optional</span>
 <span class="sd">            Title for the LaTeX section (default: &quot;Dataset&quot;).</span>
 <span class="sd">        include_citation : bool, optional</span>
-<span class="sd">            Whether to include citation commands (default: False).</span>
+<span class="sd">            Cite the source with ``\\citep`` in the sentence naming it,</span>
+<span class="sd">            keyed by the dataset name as in ``citation.bib``</span>
+<span class="sd">            (default: False).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        str</span>
 <span class="sd">            LaTeX-formatted section with boilerplate.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">subsection</span><span class="se">{{</span><span class="si">{</span><span class="n">section_title</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">generate_latex</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
-
+        <span class="n">cite_key</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">include_citation</span><span class="p">:</span>
-            <span class="c1"># Create a citation key from dataset name</span>
             <span class="n">cite_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; </span><span class="se">\\</span><span class="s2">citep</span><span class="se">{{</span><span class="si">{</span><span class="n">cite_key</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="p">)</span>
-
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">subsection</span><span class="se">{{</span><span class="si">{</span><span class="n">section_title</span><span class="si">}</span><span class="se">}}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">generate_latex</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">cite_key</span><span class="o">=</span><span class="n">cite_key</span><span class="p">))</span>
         <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">generate_citation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1230,10 +1359,11 @@
             <span class="p">)</span>
     <span class="n">recorded</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="s2">&quot;GeneratedBy&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Configuration&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">BoilerplateConfig</span><span class="p">)}</span>
-    <span class="n">declared</span> <span class="o">-=</span> <span class="p">{</span><span class="s2">&quot;dataset_name&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">}</span>
+    <span class="n">declared</span> <span class="o">-=</span> <span class="p">{</span><span class="s2">&quot;dataset_name&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">,</span> <span class="s2">&quot;item_selection&quot;</span><span class="p">}</span>
     <span class="k">return</span> <span class="n">BoilerplateConfig</span><span class="p">(</span>
         <span class="n">dataset_name</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
         <span class="n">version</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;DatasetVersion&quot;</span><span class="p">),</span>
+        <span class="n">item_selection</span><span class="o">=</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;SubsetInfo&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ItemSelection&quot;</span><span class="p">),</span>
         <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">recorded</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">declared</span><span class="p">},</span>
     <span class="p">)</span>
 

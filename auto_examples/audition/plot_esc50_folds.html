@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ESC-50: cross-validation folds &mdash; dnndatasets 0.1.0 documentation</title>
+  <title>ESC-50: cross-validation folds &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/documentation_options.js?v=1e260681"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -34,8 +34,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="FSD50K: multi-label clips" href="plot_fsd50k_multilabel.html" />
-    <link rel="prev" title="Audition" href="index.html" /> 
+    <link rel="next" title="Video" href="../video/index.html" />
+    <link rel="prev" title="FSD50K: multi-label clips" href="plot_fsd50k_multilabel.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -435,11 +435,11 @@
 </ul>
 </li>
 <li class="toctree-l3 current"><a class="reference internal" href="index.html">Audition</a><ul class="current">
-<li class="toctree-l4 current"><a class="current reference internal" href="#">ESC-50: cross-validation folds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
-<li class="toctree-l4"><a class="reference internal" href="plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="plot_vggsound_subset.html">VGGSound: index rows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">ESC-50: cross-validation folds</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../video/index.html">Video</a><ul>
@@ -713,7 +713,11 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#refused-requests">Refused Requests</a></li>
@@ -727,7 +731,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -761,8 +765,8 @@
               <a href="https://github.com/VCCN-Lab/dnndatasets/blob/main/docs/source/auto_examples/audition/plot_esc50_folds.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="index.html" class="btn btn-neutral float-left" title="Audition" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="plot_fsd50k_multilabel.html" class="btn btn-neutral float-right" title="FSD50K: multi-label clips" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="plot_fsd50k_multilabel.html" class="btn btn-neutral float-left" title="FSD50K: multi-label clips" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../video/index.html" class="btn btn-neutral float-right" title="Video" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
 </div>
@@ -971,8 +975,8 @@ spectral centroid, show how far the two folds overlap.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="Audition" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="plot_fsd50k_multilabel.html" class="btn btn-neutral float-right" title="FSD50K: multi-label clips" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="plot_fsd50k_multilabel.html" class="btn btn-neutral float-left" title="FSD50K: multi-label clips" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../video/index.html" class="btn btn-neutral float-right" title="Video" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -26,35 +26,18 @@ the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example builds ESC-50 sets from its published folds and compares two of them on basic audio features.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example lists the published categories of Natural-Sounds-165, downloads two of them and reads the clips back.">
 
 .. only:: html
 
-  .. image:: /auto_examples/audition/images/thumb/sphx_glr_plot_esc50_folds_thumb.png
+  .. image:: /auto_examples/audition/images/thumb/sphx_glr_plot_natural_sounds_165_thumb.png
     :alt:
 
-  :doc:`/auto_examples/audition/plot_esc50_folds`
+  :doc:`/auto_examples/audition/plot_natural_sounds_165`
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">ESC-50: cross-validation folds</div>
-    </div>
-
-
-.. raw:: html
-
-    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads clips of three FSD50K categories from the evaluation split and counts the labels the clips carry.">
-
-.. only:: html
-
-  .. image:: /auto_examples/audition/images/thumb/sphx_glr_plot_fsd50k_multilabel_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/audition/plot_fsd50k_multilabel`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">FSD50K: multi-label clips</div>
+      <div class="sphx-glr-thumbnail-title">Natural-Sounds-165: published categories</div>
     </div>
 
 
@@ -77,23 +60,6 @@ the segments with their labels.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example lists the published categories of Natural-Sounds-165, downloads two of them and reads the clips back.">
-
-.. only:: html
-
-  .. image:: /auto_examples/audition/images/thumb/sphx_glr_plot_natural_sounds_165_thumb.png
-    :alt:
-
-  :doc:`/auto_examples/audition/plot_natural_sounds_165`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Natural-Sounds-165: published categories</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="This example downloads a small selection of the VGGSound test split and reads the set back. The set lists YouTube segments with their labels; you fetch the audio yourself.">
 
 .. only:: html
@@ -109,6 +75,40 @@ the segments with their labels.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example downloads clips of three FSD50K categories from the evaluation split and counts the labels the clips carry.">
+
+.. only:: html
+
+  .. image:: /auto_examples/audition/images/thumb/sphx_glr_plot_fsd50k_multilabel_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/audition/plot_fsd50k_multilabel`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FSD50K: multi-label clips</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example builds ESC-50 sets from its published folds and compares two of them on basic audio features.">
+
+.. only:: html
+
+  .. image:: /auto_examples/audition/images/thumb/sphx_glr_plot_esc50_folds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/audition/plot_esc50_folds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ESC-50: cross-validation folds</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -119,9 +119,9 @@ the segments with their labels.
 .. toctree::
    :hidden:
 
-   /auto_examples/audition/plot_esc50_folds
-   /auto_examples/audition/plot_fsd50k_multilabel
-   /auto_examples/audition/plot_audioset_index
    /auto_examples/audition/plot_natural_sounds_165
+   /auto_examples/audition/plot_audioset_index
    /auto_examples/audition/plot_vggsound_subset
+   /auto_examples/audition/plot_fsd50k_multilabel
+   /auto_examples/audition/plot_esc50_folds
 

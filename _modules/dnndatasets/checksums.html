@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.checksums &mdash; dnndatasets 0.1.0 documentation</title>
+  <title>dnndatasets.checksums &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/documentation_options.js?v=1e260681"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -432,11 +432,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/audition/index.html">Audition</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/video/index.html">Video</a><ul>
@@ -710,7 +710,11 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#refused-requests">Refused Requests</a></li>
@@ -724,7 +728,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -788,6 +792,11 @@
 <span class="c1">#: Read in pieces, a published archive running to several GB.</span>
 <span class="n">CHUNK_SIZE</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span>
 
+<span class="c1">#: Entries at a set&#39;s top level that version control adds after the</span>
+<span class="c1">#: manifest is written: DataLad&#39;s repository and configuration, and</span>
+<span class="c1">#: the attributes file routing files to git or git-annex.</span>
+<span class="n">VERSION_CONTROL_ENTRIES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;.git&quot;</span><span class="p">,</span> <span class="s2">&quot;.datalad&quot;</span><span class="p">,</span> <span class="s2">&quot;.gitattributes&quot;</span><span class="p">})</span>
+
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ManifestEntry</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;What the manifest records about one file.&quot;&quot;&quot;</span>
@@ -806,11 +815,14 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_files_in</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Every file the set holds, the manifest itself aside.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Every file the set holds, leaving aside the manifest itself and</span>
+<span class="sd">    what version control adds (:data:`VERSION_CONTROL_ENTRIES`).&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span>
         <span class="n">path</span>
         <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">&quot;*&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">path</span> <span class="o">!=</span> <span class="n">root</span> <span class="o">/</span> <span class="n">MANIFEST</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+        <span class="ow">and</span> <span class="n">path</span> <span class="o">!=</span> <span class="n">root</span> <span class="o">/</span> <span class="n">MANIFEST</span>
+        <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VERSION_CONTROL_ENTRIES</span>
     <span class="p">)</span>
 
 

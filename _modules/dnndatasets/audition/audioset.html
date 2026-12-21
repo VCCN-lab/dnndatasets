@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.audition.audioset &mdash; dnndatasets 0.1.0 documentation</title>
+  <title>dnndatasets.audition.audioset &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../../_static/documentation_options.js?v=1e260681"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -432,11 +432,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/audition/index.html">Audition</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../../auto_examples/video/index.html">Video</a><ul>
@@ -710,7 +710,11 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#refused-requests">Refused Requests</a></li>
@@ -724,7 +728,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#id1">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -1388,7 +1392,7 @@
 <span class="sd">        counted classes has its number, so a class can end with</span>
 <span class="sd">        fewer.</span>
 <span class="sd">    include_features</span>
-<span class="sd">        Whether to fetch the 2.4 GB archive of published embeddings.</span>
+<span class="sd">        Whether to fetch the 2.6 GB archive of published embeddings.</span>
 <span class="sd">    region</span>
 <span class="sd">        Which of Google&#39;s three regions to read from.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -1491,7 +1495,7 @@
             <span class="n">license_url</span><span class="o">=</span><span class="n">AUDIOSET_HOMEPAGE</span><span class="p">,</span>
             <span class="n">citation</span><span class="o">=</span><span class="n">AUDIOSET_CITATION</span><span class="p">,</span>
             <span class="n">version</span><span class="o">=</span><span class="s2">&quot;v1&quot;</span><span class="p">,</span>
-            <span class="n">size_gb</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span>
+            <span class="n">size_gb</span><span class="o">=</span><span class="mf">2.7</span><span class="p">,</span>
             <span class="n">num_classes</span><span class="o">=</span><span class="n">AUDIOSET_NUM_CLASSES</span><span class="p">,</span>
             <span class="n">modality</span><span class="o">=</span><span class="s2">&quot;audio&quot;</span><span class="p">,</span>
             <span class="n">source_urls</span><span class="o">=</span><span class="p">(</span>
@@ -1646,7 +1650,7 @@
                 <span class="s2">&quot;Plakal, M.&quot;</span><span class="p">,</span>
                 <span class="s2">&quot;Ritter, M.&quot;</span><span class="p">,</span>
             <span class="p">],</span>
-            <span class="n">license</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">license</span><span class="p">,</span>
+            <span class="n">license</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">stated_license</span><span class="p">,</span>
             <span class="n">homepage</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">homepage</span><span class="p">,</span>
             <span class="n">citation</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">citation</span><span class="p">,</span>
             <span class="n">version</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>

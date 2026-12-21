@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.base &mdash; dnndatasets 0.1.0 documentation</title>
+  <title>dnndatasets.base &mdash; dnndatasets 0.1.1.dev4+g094add72a documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/documentation_options.js?v=1e260681"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -432,11 +432,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/audition/index.html">Audition</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_natural_sounds_165.html">Natural-Sounds-165: published categories</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_audioset_index.html">AudioSet: labeled segments without audio</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_vggsound_subset.html">VGGSound: index rows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_fsd50k_multilabel.html">FSD50K: multi-label clips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../auto_examples/audition/plot_esc50_folds.html">ESC-50: cross-validation folds</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../auto_examples/video/index.html">Video</a><ul>
@@ -710,7 +710,11 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0-current-development">Version 0.1.0 (Current Development)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../release-history.html#version-0-1-0">Version 0.1.0</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#directory-names">Directory Names</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#refused-requests">Refused Requests</a></li>
@@ -724,7 +728,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#dataset-diagnostics">Dataset Diagnostics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#download-access">Download Access</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-file-improvements">Events File Improvements</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#id1">Citation System</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#bug-fixes">Bug Fixes</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../release-history.html#datasets-downloaded-before-these-fixes">Datasets downloaded before these fixes</a></li>
 </ul>
@@ -774,7 +778,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.naming</span><span class="w"> </span><span class="kn">import</span> <span class="n">category_entity</span><span class="p">,</span> <span class="n">fraction_entity</span><span class="p">,</span> <span class="n">split_entity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.naming</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">category_entity</span><span class="p">,</span>
+    <span class="n">fraction_entity</span><span class="p">,</span>
+    <span class="n">request_parts</span><span class="p">,</span>
+    <span class="n">split_entity</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Union</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">dataclasses</span>
@@ -790,6 +799,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.exclusion</span><span class="w"> </span><span class="kn">import</span> <span class="n">excluded_refs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_revision</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.version_control</span><span class="w"> </span><span class="kn">import</span> <span class="n">place_under_version_control</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.vocabulary</span><span class="w"> </span><span class="kn">import</span> <span class="n">LICENSE_IDS_REQUIRING_URL</span>
 
 
 <div class="viewcode-block" id="DatasetInfo">
@@ -891,7 +901,22 @@
     <span class="c1"># read is recorded beside the items it took. Left unset for a</span>
     <span class="c1"># source fetched from its publisher over plain HTTP, which has no</span>
     <span class="c1"># revision to record.</span>
-    <span class="n">repo_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span></div>
+    <span class="n">repo_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stated_license</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The licence a set&#39;s description states.</span>
+
+<span class="sd">        The SPDX identifier where the source has one, and the terms</span>
+<span class="sd">        as ``license`` words them where its identifier is ``custom``</span>
+<span class="sd">        or ``mixed`` or not given.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">license_id</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">license_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">LICENSE_IDS_REQUIRING_URL</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">license_id</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">license</span></div>
 
 
 
@@ -1555,11 +1580,24 @@
                 <span class="p">)</span>
                 <span class="k">if</span> <span class="n">subset_suffix</span> <span class="o">!=</span> <span class="s2">&quot;full&quot;</span><span class="p">:</span>
                     <span class="n">dir_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dir_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">subset_suffix</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">dir_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_with_request_parts</span><span class="p">(</span>
+                <span class="n">dir_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subset_config</span>
+            <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Use simple dataset name</span>
             <span class="n">dir_name</span> <span class="o">=</span> <span class="n">base_name</span>
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">data_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">dir_name</span></div>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_with_request_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dir_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">subset_config</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;``dir_name`` followed by the seed, where one is set, and the</span>
+<span class="sd">        id of the request, so no two requests share a name.&quot;&quot;&quot;</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">request_parts</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">subset_config</span><span class="p">,</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;revision&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">dir_name</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="p">])</span>
 
 <div class="viewcode-block" id="BaseDatasetInfo.is_downloaded">
 <a class="viewcode-back" href="../../gen_modules/dnndatasets.api.BaseDatasetInfo.html#dnndatasets.base.BaseDatasetInfo.is_downloaded">[docs]</a>
@@ -1598,7 +1636,6 @@
         <span class="c1"># Build base description dict following BIDS specification</span>
         <span class="n">description</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">&quot;Name&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;BIDSVersion&quot;</span><span class="p">:</span> <span class="s2">&quot;1.8.0&quot;</span><span class="p">,</span>
             <span class="s2">&quot;DatasetType&quot;</span><span class="p">:</span> <span class="s2">&quot;raw&quot;</span><span class="p">,</span>
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
             <span class="s2">&quot;GeneratedBy&quot;</span><span class="p">:</span> <span class="p">[</span>
@@ -1612,8 +1649,8 @@
         <span class="p">}</span>
 
         <span class="c1"># Add optional fields if available in dataset info</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">license</span><span class="p">:</span>
-            <span class="n">description</span><span class="p">[</span><span class="s2">&quot;License&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">license</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">stated_license</span><span class="p">:</span>
+            <span class="n">description</span><span class="p">[</span><span class="s2">&quot;License&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">stated_license</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">homepage</span><span class="p">:</span>
             <span class="n">description</span><span class="p">[</span><span class="s2">&quot;HowToAcknowledge&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;See </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">homepage</span><span class="si">}</span><span class="s2">&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">citation</span><span class="p">:</span>
@@ -2095,6 +2132,11 @@
 <span class="sd">        first, as ``download()`` resolves it, so the name given before</span>
 <span class="sd">        a download is the name the download writes.</span>
 
+<span class="sd">        The name ends with ``seed-&lt;n&gt;`` where the selection was given a</span>
+<span class="sd">        seed, and always with ``id-`` and eight hex digits identifying</span>
+<span class="sd">        the whole request (see :func:`dnndatasets.naming.request_parts`),</span>
+<span class="sd">        so requests that differ in anything are written apart.</span>
+
 <span class="sd">        Returns:</span>
 <span class="sd">            Path to dataset directory with BIDS-like naming if enabled.</span>
 
@@ -2105,10 +2147,9 @@
 <span class="sd">                source supports.</span>
 
 <span class="sd">        Examples:</span>
-<span class="sd">            - Full dataset: dnndatasets/ds-digiface1m</span>
-<span class="sd">            - Subset by IDs: dnndatasets/ds-digiface1m_subset-0to2000</span>
-<span class="sd">            - Categories: dnndatasets/ds-cifar100_cat-vehicles+animals</span>
-<span class="sd">            - Split: dnndatasets/ds-imagenet_split-train_subset-0to1000</span>
+<span class="sd">            - Full dataset: ds-esc50_id-&lt;8 hex&gt;</span>
+<span class="sd">            - Folds: ds-esc50_fold-13_id-&lt;8 hex&gt;</span>
+<span class="sd">            - Seeded: ds-food101_split-train_cat-5_seed-42_id-&lt;8 hex&gt;</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">base_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span>
         <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="p">,</span> <span class="s2">&quot;retrieval_modes&quot;</span><span class="p">,</span> <span class="p">()):</span>
@@ -2130,6 +2171,7 @@
                 <span class="p">)</span>
                 <span class="k">if</span> <span class="n">subset_suffix</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;full&quot;</span><span class="p">):</span>
                     <span class="n">dir_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dir_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">subset_suffix</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">dir_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_with_request_parts</span><span class="p">(</span><span class="n">dir_name</span><span class="p">,</span> <span class="n">subset_config</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Legacy naming: just the dataset name</span>
             <span class="n">dir_name</span> <span class="o">=</span> <span class="n">base_name</span>
@@ -2275,7 +2317,6 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">description</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">&quot;Name&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;BIDSVersion&quot;</span><span class="p">:</span> <span class="s2">&quot;1.8.0&quot;</span><span class="p">,</span>
             <span class="s2">&quot;DatasetType&quot;</span><span class="p">:</span> <span class="s2">&quot;raw&quot;</span><span class="p">,</span>
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
             <span class="s2">&quot;GeneratedBy&quot;</span><span class="p">:</span> <span class="p">[</span>
@@ -2294,8 +2335,8 @@
 
         <span class="c1"># Written only when stated: the source&#39;s licence by its</span>
         <span class="c1"># metadata, its authors by the caller.</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">license</span><span class="p">:</span>
-            <span class="n">description</span><span class="p">[</span><span class="s2">&quot;License&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">license</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">stated_license</span><span class="p">:</span>
+            <span class="n">description</span><span class="p">[</span><span class="s2">&quot;License&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">stated_license</span>
         <span class="k">if</span> <span class="n">authors</span><span class="p">:</span>
             <span class="n">description</span><span class="p">[</span><span class="s2">&quot;Authors&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">authors</span><span class="p">)</span>
 
