@@ -246,3 +246,72 @@ def test_download_food101_still_applies_the_general_flags(captured_config):
     assert config.show_progress is False
     assert config.force_download is True
     assert str(config.cache_dir) == "/tmp/cache"
+
+
+def _download_args(arguments):
+    """Parse ``arguments`` as a ``download`` command line."""
+    from dnndatasets.cli.main import create_parser
+
+    return create_parser().parse_args(["download", *arguments])
+
+
+def test_download_reads_the_ecoset_password_from_a_file(
+    captured_config, tmp_path
+):
+    """--password-file hands the file's content to ecoset as password,
+    without the line break that ends the file."""
+    from dnndatasets.cli.main import cmd_download
+
+    password_file = tmp_path / "ecoset_password"
+    password_file.write_text("open sesame\n")
+
+    args = _download_args(["ecoset", "--password-file", str(password_file)])
+
+    assert cmd_download(args) == 0
+    assert captured_config["config"].password == "open sesame"
+
+
+def test_download_without_password_file_passes_no_password(captured_config):
+    """Without --password-file ecoset is configured without a password."""
+    from dnndatasets.cli.main import cmd_download
+
+    assert cmd_download(_download_args(["ecoset"])) == 0
+    assert captured_config["config"].password is None
+
+
+def test_download_refuses_password_file_for_other_datasets(
+    captured_config, tmp_path
+):
+    """Only ecoset reads --password-file."""
+    from dnndatasets.cli.main import cmd_download
+
+    password_file = tmp_path / "password"
+    password_file.write_text("open sesame\n")
+
+    args = _download_args(["things", "--password-file", str(password_file)])
+
+    with pytest.raises(ValueError, match="--password-file"):
+        cmd_download(args)
+
+
+def test_download_missing_password_file_raises(captured_config, tmp_path):
+    """A password file that does not exist raises."""
+    from dnndatasets.cli.main import cmd_download
+
+    missing = tmp_path / "missing"
+    args = _download_args(["ecoset", "--password-file", str(missing)])
+
+    with pytest.raises(FileNotFoundError):
+        cmd_download(args)
+
+
+def test_download_empty_password_file_raises(captured_config, tmp_path):
+    """A password file without a password is refused."""
+    from dnndatasets.cli.main import cmd_download
+
+    password_file = tmp_path / "password"
+    password_file.write_text("\n")
+    args = _download_args(["ecoset", "--password-file", str(password_file)])
+
+    with pytest.raises(ValueError, match="empty"):
+        cmd_download(args)

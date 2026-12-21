@@ -58,6 +58,7 @@ _EXPECTED = {
         ("--n-categories",): None,
         ("--include-features",): False,
         ("--auth-token",): None,
+        ("--password-file",): None,
     },
     "boilerplate": {
         "dataset_dir": None,
@@ -123,6 +124,7 @@ _BEHAVIOUR = {
         ("--n-categories",): ("_StoreAction", "int", None, None, False),
         ("--include-features",): ("_StoreTrueAction", None, None, 0, False),
         ("--auth-token",): ("_StoreAction", None, None, None, False),
+        ("--password-file",): ("_StoreAction", None, None, None, False),
     },
     "boilerplate": {
         "dataset_dir": ("_StoreAction", None, None, None, True),
