@@ -420,7 +420,7 @@ def _things_dir(tmp_path, **fields):
                 "categories": ["aardvark", "banana"],
                 "files_per_category": 3,
             },
-            "ds-things_edition-full_cat-aardvark+banana_fpc-3",
+            "ds-things_edition-full_cat-2_fpc-3",
             id="full-cat-fpc",
         ),
     ],
@@ -428,8 +428,8 @@ def _things_dir(tmp_path, **fields):
 def test_a_things_directory_names_the_edition_and_count(
     tmp_path, fields, name, readable_name
 ):
-    """The directory name carries ``edition-`` first, then the concepts
-    and ``fpc-`` for the images taken per concept."""
+    """The directory name carries ``edition-`` first, then the number
+    of concepts and ``fpc-`` for the images taken per concept."""
     written = _things_dir(tmp_path, **fields)
 
     assert written.parent == tmp_path

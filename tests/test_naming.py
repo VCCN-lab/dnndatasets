@@ -114,3 +114,66 @@ def test_a_value_that_is_only_separators_is_refused():
     """A value of separators alone leaves nothing, so it is refused."""
     with pytest.raises(ValueError, match="no characters"):
         entity_value("___")
+
+
+# The cat- part counts the categories.
+
+
+def test_the_category_part_counts_the_categories():
+    """``category_entity`` writes how many categories a set keeps."""
+    from dnndatasets.naming import category_entity
+
+    assert category_entity(["dog", "rooster"]) == "cat-2"
+    assert category_entity([f"c{index}" for index in range(25)]) == "cat-25"
+
+
+def test_the_category_part_needs_a_category():
+    """An empty category list has no ``cat-`` part."""
+    from dnndatasets.naming import category_entity
+
+    with pytest.raises(ValueError, match="category"):
+        category_entity([])
+
+
+def test_the_parser_reads_the_category_count():
+    """``cat-<n>`` reads back as ``num_categories``."""
+    from dnndatasets.naming import parse_dataset_name
+
+    parsed = parse_dataset_name(
+        "ds-food101_split-train_cat-10_seed-42_id-8934b562"
+    )
+
+    assert parsed["num_categories"] == 10
+    assert "categories" not in parsed
+
+
+def test_the_summary_states_the_category_count():
+    """``get_dataset_summary`` carries the count, and a set keeping a
+    count of categories is a subset."""
+    from pathlib import Path
+
+    from dnndatasets.naming import get_dataset_summary
+
+    summary = get_dataset_summary(Path("ds-esc50_cat-20_fpc-100"))
+
+    assert summary["num_categories"] == 20
+    assert summary["has_subset"] is True
+    assert "categories" not in summary
+
+
+@pytest.mark.parametrize(
+    "name", ["ds-esc50_cat-dog+rooster", "ds-things_cat-a+b+c+2more"]
+)
+def test_a_category_part_naming_categories_is_refused(name):
+    """A ``cat-`` part that is not a count is a structural problem, so
+    the name is neither valid nor parsed."""
+    from dnndatasets.naming import (
+        parse_dataset_name,
+        structural_problem,
+        validate_dataset_name,
+    )
+
+    assert "cat-" in structural_problem(name)
+    assert validate_dataset_name(name)[0] is False
+    with pytest.raises(ValueError, match="cat-"):
+        parse_dataset_name(name)

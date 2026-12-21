@@ -115,7 +115,7 @@ _DEFAULT_NAMES = {
         pytest.param(
             "things",
             {"categories": ["aardvark", "banana"]},
-            "edition-cc0_cat-aardvark+banana",
+            "edition-cc0_cat-2",
             id="things",
         ),
         pytest.param(

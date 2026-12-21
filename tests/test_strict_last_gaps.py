@@ -574,7 +574,7 @@ def test_auth_token_is_refused_where_it_is_not_read(
         (Esc50SubsetConfig(folds=[1, 3]), "ds-esc50_fold-13"),
         (
             Esc50SubsetConfig(categories=["dog", "rooster"]),
-            "ds-esc50_cat-dog+rooster",
+            "ds-esc50_cat-2",
         ),
         (
             Esc50SubsetConfig(num_categories=3, files_per_category=4),
