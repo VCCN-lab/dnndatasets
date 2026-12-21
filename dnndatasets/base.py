@@ -10,7 +10,12 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from .naming import category_entity, fraction_entity, split_entity
+from .naming import (
+    category_entity,
+    fraction_entity,
+    request_parts,
+    split_entity,
+)
 from typing import Any, Dict, List, Optional, Sequence, Union
 
 import dataclasses
@@ -26,6 +31,7 @@ from dnndatasets.provenance import CODE_URL, package_version
 from dnndatasets.exclusion import excluded_refs
 from dnndatasets.sources import resolve_revision
 from dnndatasets.version_control import place_under_version_control
+from dnndatasets.vocabulary import LICENSE_IDS_REQUIRING_URL
 
 
 @dataclass
@@ -126,6 +132,21 @@ class DatasetInfo:
     # source fetched from its publisher over plain HTTP, which has no
     # revision to record.
     repo_id: Optional[str] = None
+
+    @property
+    def stated_license(self) -> Optional[str]:
+        """The licence a set's description states.
+
+        The SPDX identifier where the source has one, and the terms
+        as ``license`` words them where its identifier is ``custom``
+        or ``mixed`` or not given.
+        """
+        if (
+            self.license_id
+            and self.license_id not in LICENSE_IDS_REQUIRING_URL
+        ):
+            return self.license_id
+        return self.license
 
 
 def require_choice(name: str, value: Any, allowed: Sequence[Any]) -> None:
@@ -775,10 +796,23 @@ class BaseDatasetInfo:
                 )
                 if subset_suffix != "full":
                     dir_name = f"{dir_name}_{subset_suffix}"
+            dir_name = self._with_request_parts(
+                dir_name, self.config.subset_config
+            )
         else:
             # Use simple dataset name
             dir_name = base_name
         return Path(self.config.data_dir) / dir_name
+
+    def _with_request_parts(self, dir_name: str, subset_config) -> str:
+        """``dir_name`` followed by the seed, where one is set, and the
+        id of the request, so no two requests share a name."""
+        parts = request_parts(
+            self.info.name,
+            subset_config,
+            getattr(self.config, "revision", None),
+        )
+        return "_".join([dir_name, *parts])
 
     def is_downloaded(self) -> bool:
         """Check if dataset is already downloaded."""
@@ -809,7 +843,6 @@ class BaseDatasetInfo:
         # Build base description dict following BIDS specification
         description = {
             "Name": self.info.name,
-            "BIDSVersion": "1.8.0",
             "DatasetType": "raw",
             "Description": self.info.description,
             "GeneratedBy": [
@@ -823,8 +856,8 @@ class BaseDatasetInfo:
         }
 
         # Add optional fields if available in dataset info
-        if self.info.license:
-            description["License"] = self.info.license
+        if self.info.stated_license:
+            description["License"] = self.info.stated_license
         if self.info.homepage:
             description["HowToAcknowledge"] = f"See {self.info.homepage}"
         if self.info.citation:
@@ -1285,6 +1318,11 @@ class BaseDatasetDownloader(BaseDatasetInfo, ABC):
         first, as ``download()`` resolves it, so the name given before
         a download is the name the download writes.
 
+        The name ends with ``seed-<n>`` where the selection was given a
+        seed, and always with ``id-`` and eight hex digits identifying
+        the whole request (see :func:`dnndatasets.naming.request_parts`),
+        so requests that differ in anything are written apart.
+
         Returns:
             Path to dataset directory with BIDS-like naming if enabled.
 
@@ -1295,10 +1333,9 @@ class BaseDatasetDownloader(BaseDatasetInfo, ABC):
                 source supports.
 
         Examples:
-            - Full dataset: dnndatasets/ds-digiface1m
-            - Subset by IDs: dnndatasets/ds-digiface1m_subset-0to2000
-            - Categories: dnndatasets/ds-cifar100_cat-vehicles+animals
-            - Split: dnndatasets/ds-imagenet_split-train_subset-0to1000
+            - Full dataset: ds-esc50_id-<8 hex>
+            - Folds: ds-esc50_fold-13_id-<8 hex>
+            - Seeded: ds-food101_split-train_cat-5_seed-42_id-<8 hex>
         """
         base_name = self.info.name
         if getattr(self.info, "retrieval_modes", ()):
@@ -1320,6 +1357,7 @@ class BaseDatasetDownloader(BaseDatasetInfo, ABC):
                 )
                 if subset_suffix not in ("", "full"):
                     dir_name = f"{dir_name}_{subset_suffix}"
+            dir_name = self._with_request_parts(dir_name, subset_config)
         else:
             # Legacy naming: just the dataset name
             dir_name = base_name
@@ -1453,7 +1491,6 @@ class BaseDatasetDownloader(BaseDatasetInfo, ABC):
         """
         description = {
             "Name": self.info.name,
-            "BIDSVersion": "1.8.0",
             "DatasetType": "raw",
             "Description": self.info.description,
             "GeneratedBy": [
@@ -1472,8 +1509,8 @@ class BaseDatasetDownloader(BaseDatasetInfo, ABC):
 
         # Written only when stated: the source's licence by its
         # metadata, its authors by the caller.
-        if self.info.license:
-            description["License"] = self.info.license
+        if self.info.stated_license:
+            description["License"] = self.info.stated_license
         if authors:
             description["Authors"] = list(authors)
 

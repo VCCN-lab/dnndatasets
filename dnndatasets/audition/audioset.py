@@ -613,7 +613,7 @@ class AudioSetSubsetConfig(SubsetConfig):
         counted classes has its number, so a class can end with
         fewer.
     include_features
-        Whether to fetch the 2.4 GB archive of published embeddings.
+        Whether to fetch the 2.6 GB archive of published embeddings.
     region
         Which of Google's three regions to read from.
     """
@@ -710,7 +710,7 @@ class AudioSetDownloader(BaseDatasetDownloader):
             license_url=AUDIOSET_HOMEPAGE,
             citation=AUDIOSET_CITATION,
             version="v1",
-            size_gb=2.5,
+            size_gb=2.7,
             num_classes=AUDIOSET_NUM_CLASSES,
             modality="audio",
             source_urls=(
@@ -862,7 +862,7 @@ class AudioSetDownloader(BaseDatasetDownloader):
                 "Plakal, M.",
                 "Ritter, M.",
             ],
-            license=self.info.license,
+            license=self.info.stated_license,
             homepage=self.info.homepage,
             citation=self.info.citation,
             version=self.info.version,

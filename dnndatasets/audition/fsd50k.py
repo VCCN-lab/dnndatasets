@@ -428,7 +428,7 @@ class Fsd50kDownloader(BaseDatasetDownloader):
                 "Frederic Font",
                 "Xavier Serra",
             ],
-            license=self.info.license,
+            license=self.info.stated_license,
             homepage=self.info.homepage,
             citation=self.info.citation,
             version=self.info.version,

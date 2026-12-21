@@ -7,6 +7,9 @@ dataset names that encode subset information in the directory structure.
 
 from pathlib import Path
 from typing import Any, Dict, Optional, List, Sequence, Tuple, Union
+import dataclasses
+import hashlib
+import json
 import math
 import re
 
@@ -147,6 +150,102 @@ def group_entity(groups: Any) -> str:
     return "group-" + "+".join(sorted(entity_value(name) for name in groups))
 
 
+#: Request fields naming an earlier set by its path. The request id
+#: reads the set's directory name, so a request is identified alike
+#: wherever the earlier set is kept.
+_SET_PATH_FIELDS = ("exclude_existing_dataset", "exclude_items_from")
+
+#: Hex digits of the request digest an ``id-`` part carries.
+REQUEST_ID_LENGTH = 8
+
+
+def seed_entity(seed: int) -> str:
+    """The ``seed-`` part naming the seed a request was given."""
+    return f"seed-{int(seed)}"
+
+
+def request_fields(
+    dataset: str, subset_config: Any = None, revision: Optional[str] = None
+) -> Dict[str, Any]:
+    """The fields a request for a set is identified by.
+
+    Parameters
+    ----------
+    dataset : str
+        The source dataset's name.
+    subset_config : dataclass, optional
+        The selection asked for. Every field holding a value is kept;
+        ``split`` is left out where ``splits`` states it, and an earlier
+        set given by its path is given by its directory name.
+    revision : str, optional
+        The source revision asked for.
+
+    Returns
+    -------
+    dict
+        The dataset, the revision where one was asked for, and the
+        selection's fields.
+    """
+    fields = {"dataset": dataset}
+    if revision is not None:
+        fields["revision"] = revision
+    if subset_config is not None:
+        fields.update(_subset_fields(subset_config))
+    return fields
+
+
+def _subset_fields(subset_config: Any) -> Dict[str, Any]:
+    """The fields of a subset configuration that hold a value."""
+    fields = {
+        key: value
+        for key, value in dataclasses.asdict(subset_config).items()
+        if value is not None
+    }
+    if fields.get("splits"):
+        fields.pop("split", None)
+    for key in _SET_PATH_FIELDS:
+        if key in fields:
+            fields[key] = _set_names(fields[key])
+    return fields
+
+
+def _set_names(paths: Union[str, Path, Sequence[str]]) -> Any:
+    """The directory name of each earlier set ``paths`` gives."""
+    if isinstance(paths, (str, Path)):
+        return Path(paths).name
+    return [Path(path).name for path in paths]
+
+
+def request_id(fields: Dict[str, Any]) -> str:
+    """The ``id-`` part identifying a request.
+
+    The first eight hex digits of the SHA-256 of ``fields`` written as
+    JSON with sorted keys, so one request is given one id in every run
+    and on every machine.
+    """
+    text = json.dumps(
+        fields, sort_keys=True, separators=(",", ":"), default=str
+    )
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return f"id-{digest[:REQUEST_ID_LENGTH]}"
+
+
+def request_parts(
+    dataset: str, subset_config: Any = None, revision: Optional[str] = None
+) -> List[str]:
+    """The parts ending a set's name.
+
+    ``seed-`` where the selection was given a seed, then the ``id-``
+    of the whole request, as :func:`request_fields` states it.
+    """
+    parts = []
+    seed = getattr(subset_config, "random_seed", None)
+    if seed is not None:
+        parts.append(seed_entity(seed))
+    parts.append(request_id(request_fields(dataset, subset_config, revision)))
+    return parts
+
+
 def create_dataset_name(
     dataset: str,
     subset_start: Optional[int] = None,
@@ -268,6 +367,9 @@ def structural_problem(name: str) -> Optional[str]:
             "prefix, so there is no dataset name to read"
         )
     for part in name.split("_")[1:]:
+        seed = part[len("seed-") :] if part.startswith("seed-") else None
+        if seed is not None and not seed.isdigit():
+            return f"seed {seed!r} in {name!r} is not a whole number"
         if not part.startswith("subset-"):
             continue
         span = part[len("subset-") :]
@@ -371,6 +473,12 @@ def _parse_component(part: str, result: Dict[str, Any]) -> None:
     # Parse sample count (e.g., samples-5000)
     elif part.startswith("samples-"):
         result["num_samples"] = int(part.replace("samples-", ""))
+
+    # Parse the seed and the request id (e.g., seed-42, id-3f9a2c1e)
+    elif part.startswith("seed-"):
+        result["random_seed"] = int(part[len("seed-") :])
+    elif part.startswith("id-"):
+        result["request_id"] = part[len("id-") :]
 
 
 def validate_dataset_name(name: str) -> Tuple[bool, Optional[str]]:

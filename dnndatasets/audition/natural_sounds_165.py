@@ -290,7 +290,7 @@ class NaturalSounds165Downloader(BaseDatasetDownloader):
                 "Kanwisher, N. G.",
                 "McDermott, J. H.",
             ],
-            license=self.info.license,
+            license=self.info.stated_license,
             homepage=self.info.homepage,
             citation=self.info.citation,
             version=self.info.version,

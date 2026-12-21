@@ -24,6 +24,11 @@ COLUMNS = ("path", "bytes", "sha256")
 #: Read in pieces, a published archive running to several GB.
 CHUNK_SIZE = 1 << 20
 
+#: Entries at a set's top level that version control adds after the
+#: manifest is written: DataLad's repository and configuration, and
+#: the attributes file routing files to git or git-annex.
+VERSION_CONTROL_ENTRIES = frozenset({".git", ".datalad", ".gitattributes"})
+
 
 class ManifestEntry(NamedTuple):
     """What the manifest records about one file."""
@@ -42,11 +47,14 @@ def sha256_of(path: Any, chunk_size: int = CHUNK_SIZE) -> str:
 
 
 def _files_in(root: Path) -> list:
-    """Every file the set holds, the manifest itself aside."""
+    """Every file the set holds, leaving aside the manifest itself and
+    what version control adds (:data:`VERSION_CONTROL_ENTRIES`)."""
     return sorted(
         path
         for path in root.rglob("*")
-        if path.is_file() and path != root / MANIFEST
+        if path.is_file()
+        and path != root / MANIFEST
+        and path.relative_to(root).parts[0] not in VERSION_CONTROL_ENTRIES
     )
 
 

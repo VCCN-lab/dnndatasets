@@ -9,6 +9,7 @@ with options for:
 - Files per category limits
 """
 
+import copy
 import time
 import random
 import warnings
@@ -1172,7 +1173,7 @@ class Food101Downloader(BaseDatasetDownloader):
             name=self.info.name,
             description=self.info.description,
             authors=list(FOOD101_AUTHORS),
-            license=self.info.license,
+            license=self.info.stated_license,
             homepage=self.info.homepage,
             citation=self.info.citation,
             version=self.info.version,
@@ -1329,9 +1330,25 @@ class Food101Downloader(BaseDatasetDownloader):
         if streaming is not None:
             subset_config.streaming = streaming
 
-        # Apply defaults: both splits, 10 categories. num_categories
-        # also names the output directory, so it is left unset whenever
-        # the categories were chosen some other way.
+        self._with_defaults(subset_config)
+        subset_config.check_counts()
+        return subset_config
+
+    def _with_defaults(
+        self, subset_config: Food101SubsetConfig
+    ) -> Food101SubsetConfig:
+        """Fill in the selection a download applies where none was asked.
+
+        Both splits and ten categories. ``num_categories`` also names
+        the output directory, so it is left unset whenever the
+        categories were chosen some other way. ``subset_config`` is
+        updated and returned.
+
+        Raises
+        ------
+        ValueError
+            If a split is not one Food-101 publishes.
+        """
         subset_config.splits = self._resolve_splits(subset_config)
         if subset_config.num_categories is None and not any(
             (
@@ -1342,8 +1359,33 @@ class Food101Downloader(BaseDatasetDownloader):
             )
         ):
             subset_config.num_categories = FOOD101_DEFAULT_CATEGORIES
-        subset_config.check_counts()
         return subset_config
+
+    def _naming_subset_config(self) -> Food101SubsetConfig:
+        """The subset configuration as a download settles it.
+
+        A copy of this dataset's own subset configuration, or a default
+        one where none was given, with the splits and the category
+        count :meth:`_with_defaults` applies and ``streaming`` stating
+        the resolved retrieval mode. The configuration itself is left
+        as the caller passed it, so the directory named before a
+        download is the one the download writes, and a request reaching
+        the dataset through the generic configuration is named as the
+        same request given in Food-101's own.
+
+        Raises
+        ------
+        ValueError
+            If a split is not one Food-101 publishes, or the retrieval
+            mode is not one the source supports.
+        """
+        subset_config = super()._naming_subset_config()
+        if subset_config is None:
+            named = Food101SubsetConfig()
+        else:
+            named = copy.copy(subset_config)
+        named.streaming = self.resolve_retrieval_mode() == "stream"
+        return self._with_defaults(named)
 
     def _download_result(
         self,

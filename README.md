@@ -115,7 +115,7 @@ Natural-Sounds-165, they are its 11 supercategories.
 | ESC-50 | `esc50` | audio | 50 | 0.6 | open |
 | FSD50K | `fsd50k` | audio | 200 | 24.0 | open |
 | Natural-Sounds-165 | `natural-sounds-165` | audio | 11 | 0.05 | open |
-| AudioSet | `audioset` | audio | 527 | 2.5 | open, labels only |
+| AudioSet | `audioset` | audio | 527 | 2.7 | open, labels only |
 | VGGSound | `vggsound` | audio | 310 | 0.008 | open, labels only |
 | HMDB51 | `hmdb51` | video | 51 | 2.1 | open |
 | UCF101 | `ucf101` | video | 101 | 6.96 | open |

@@ -18,6 +18,7 @@ from typing import Dict, List, Optional, Union
 import pandas as pd
 from .registry import list_available_datasets, _global_registry
 from .base import DownloadConfig
+from .naming import request_id, seed_entity
 
 
 @dataclass
@@ -503,7 +504,26 @@ class MultiDatasetDownloader:
         self._log("Merging datasets...")
         self._log(f"{'='*70}")
 
-        return self._merge_datasets(splits)
+        request = self._merge_request(splits, files_per_category, random_seed)
+        return self._merge_datasets(splits, request)
+
+    def _merge_request(
+        self,
+        splits: Union[str, List[str]],
+        files_per_category: Optional[int],
+        random_seed: int,
+    ) -> Dict:
+        """What a merge was asked for: the categories queued from each
+        dataset, the splits, the files per category and the seed."""
+        return {
+            "datasets": {
+                name: list(categories)
+                for name, categories in self.categories_to_download.items()
+            },
+            "splits": [splits] if isinstance(splits, str) else list(splits),
+            "files_per_category": files_per_category,
+            "random_seed": random_seed,
+        }
 
     def _download_each_dataset(
         self,
@@ -670,8 +690,14 @@ class MultiDatasetDownloader:
                     total_files += 1
         return total_files
 
-    def _merge_datasets(self, splits: Union[str, List[str]]) -> Dict:
-        """Merge downloaded datasets into unified structure."""
+    def _merge_datasets(
+        self, splits: Union[str, List[str]], request: Dict
+    ) -> Dict:
+        """Merge downloaded datasets into unified structure.
+
+        The merged set's name ends with the seed and the id of
+        ``request``, as :meth:`_merge_request` states it.
+        """
         if isinstance(splits, str):
             splits = [splits]
 
@@ -685,9 +711,14 @@ class MultiDatasetDownloader:
             len(self.categories_to_download[ds]) for ds in dataset_names
         )
 
-        dataset_dir_name = (
-            f"{self.dataset_prefix}-{merged_name}_cat-{total_categories}"
-        )
+        parts = [
+            f"{self.dataset_prefix}-{merged_name}",
+            f"cat-{total_categories}",
+        ]
+        if request["random_seed"] is not None:
+            parts.append(seed_entity(request["random_seed"]))
+        parts.append(request_id(request))
+        dataset_dir_name = "_".join(parts)
         merged_dir = self.data_dir / dataset_dir_name
         merged_dir.mkdir(parents=True, exist_ok=True)
 
@@ -816,7 +847,6 @@ def _write_merged_description(
     """Write ``dataset_description.json`` of the merged dataset."""
     description = {
         "Name": merged_name,
-        "BIDSVersion": "1.8.0",
         "DatasetType": "raw",
         "Description": f'Merged dataset from {", ".join(dataset_names)}',
         "SourceDatasets": dataset_names,

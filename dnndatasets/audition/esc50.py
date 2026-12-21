@@ -190,7 +190,7 @@ class Esc50Downloader(BaseDatasetDownloader):
             name=self.info.name,
             description=self.info.description,
             authors=["Piczak, K. J."],
-            license=self.info.license,
+            license=self.info.stated_license,
             homepage=self.info.homepage,
             citation=self.info.citation,
             version=self.info.version,

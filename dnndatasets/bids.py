@@ -614,7 +614,7 @@ def validate_bids_structure(dataset_dir: Path) -> Dict[str, Any]:
 
 
 def _description_warnings(desc_path: Path) -> List[str]:
-    """Return a warning for each recommended field a description lacks.
+    """Return a warning where a description lacks its Name.
 
     Parameters
     ----------
@@ -624,7 +624,7 @@ def _description_warnings(desc_path: Path) -> List[str]:
     Returns
     -------
     List[str]
-        One message per missing field among Name and BIDSVersion.
+        One message if Name is missing, otherwise none.
 
     Raises
     ------
@@ -635,7 +635,7 @@ def _description_warnings(desc_path: Path) -> List[str]:
         desc = json.load(f)
     return [
         f"Missing recommended field in dataset_description.json: {field}"
-        for field in ("Name", "BIDSVersion")
+        for field in ("Name",)
         if field not in desc
     ]
 
