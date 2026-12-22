@@ -1,8 +1,10 @@
 """Tests for merging source sets and for the citation material.
 
 A merged set gives each (dataset, category) pair one label that is
-the same in every split, refuses a source stimulus that is not on
-disk, and removes only the temporary files its own run wrote. The
+the same in every split, carries each source row's category in its
+``category`` column, refuses a source without that column or a
+source stimulus that is not on disk, and removes only the temporary
+files its own run wrote. The
 citation README shows a regeneration call that runs, the two routes
 to a boilerplate configuration agree, and the command line reports
 the installed version. Library code prints nothing unless verbose
@@ -36,6 +38,7 @@ from dnndatasets.citations.dataset_boilerplate import (
 )
 from dnndatasets.cli.main import create_parser
 from dnndatasets.cross_dataset import MultiDatasetDownloader
+from dnndatasets.events import CATEGORY_COLUMN
 from dnndatasets.provenance import package_version
 from dnndatasets.vision.food101 import Food101SubsetConfig
 
@@ -52,16 +55,25 @@ _ITEMS_PER_CATEGORY = 2
 class _SourceDownloader:
     """Writes a source set holding the categories it was asked for.
 
-    Each requested category gets two items in every requested split.
-    The stimuli named in ``missing`` are listed in the events file but
-    not written to disk.
+    Each requested category gets two items in every requested split,
+    with the category in the ``category`` column. The stimuli named in
+    ``missing`` are listed in the events file but not written to disk,
+    and a source whose name is in ``without_category`` writes no
+    ``category`` column, as a set written before that column existed.
     """
 
-    def __init__(self, name: str, config: DownloadConfig, missing=()):
+    def __init__(
+        self,
+        name: str,
+        config: DownloadConfig,
+        missing=(),
+        without_category=(),
+    ):
         """Keep the dataset name, its configuration and the omissions."""
         self.name = name
         self.config = config
         self.missing = set(missing)
+        self.without_category = name in without_category
 
     def download(self) -> Dict[str, Any]:
         """Write the source set and return its directory."""
@@ -69,9 +81,10 @@ class _SourceDownloader:
         subset = self.config.subset_config
         for split in subset.splits:
             rows = _write_split(root, split, subset.categories, self.missing)
-            pd.DataFrame(rows).to_csv(
-                root / f"events_{split}.tsv", sep="\t", index=False
-            )
+            events = pd.DataFrame(rows)
+            if self.without_category:
+                events = events.drop(columns=CATEGORY_COLUMN)
+            events.to_csv(root / f"events_{split}.tsv", sep="\t", index=False)
         return {"dataset_dir": str(root)}
 
 
@@ -92,6 +105,7 @@ def _write_split(
                     "identity_folder": category,
                     "stim_file": f"stimuli/{category}/{name}",
                     "identifier": name,
+                    CATEGORY_COLUMN: category,
                 }
             )
     return rows
@@ -102,15 +116,18 @@ def sources(monkeypatch):
     """Replace the downloader factory with one writing fake sources.
 
     Returns the record of what the merge asked for: the configuration
-    of every source download, and the stimuli each fake source should
-    list but leave off disk.
+    of every source download, the stimuli each fake source should
+    list but leave off disk, and the sources to write without a
+    ``category`` column.
     """
-    record = SimpleNamespace(configs=[], missing=set())
+    record = SimpleNamespace(configs=[], missing=set(), without_category=set())
 
     def create(name, config=None, **kwargs):
         """Return a fake source downloader and record its config."""
         record.configs.append(config)
-        return _SourceDownloader(name, config, record.missing)
+        return _SourceDownloader(
+            name, config, record.missing, record.without_category
+        )
 
     monkeypatch.setattr(
         "dnndatasets.registry.create_dataset_downloader", create
@@ -175,6 +192,41 @@ def test_a_missing_source_stimulus_is_refused_by_name(sources, data_dir):
     with pytest.raises(FileNotFoundError, match="sushi_train_1.jpg"):
         merger.download(splits=["train"])
 
+    assert not list(data_dir.glob("ds-*/events_*.tsv"))
+
+
+def test_a_merged_set_carries_each_rows_category(sources, data_dir):
+    """Every merged events row names the category its source row
+    gives in the ``category`` column."""
+    merger = _queue(MultiDatasetDownloader(data_dir=data_dir))
+
+    result = merger.download(splits=["train", "test"])
+
+    categories: Dict[str, set] = {}
+    for events_file in result["events_files"].values():
+        events = pd.read_csv(events_file, sep="\t")
+        for folder, category in zip(
+            events["identity_folder"], events[CATEGORY_COLUMN]
+        ):
+            categories.setdefault(folder, set()).add(category)
+    assert categories == {
+        "food101_pizza": {"pizza"},
+        "food101_sushi": {"sushi"},
+        "imagenet1k_n01440764": {"n01440764"},
+    }
+
+
+def test_a_source_without_the_category_column_is_refused(sources, data_dir):
+    """A source whose events file has no ``category`` column raises a
+    ValueError naming the column and the source before any stimulus
+    is copied or merged events file written."""
+    sources.without_category.add("imagenet1k")
+    merger = _queue(MultiDatasetDownloader(data_dir=data_dir))
+
+    with pytest.raises(ValueError, match="category.*imagenet1k"):
+        merger.download(splits=["train"])
+
+    assert not list(data_dir.glob("ds-*/stimuli/*/*"))
     assert not list(data_dir.glob("ds-*/events_*.tsv"))
 
 
