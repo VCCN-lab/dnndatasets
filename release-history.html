@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changes &mdash; dnndatasets 0.1.1.dev19+gd99b36364 documentation</title>
+  <title>Changes &mdash; dnndatasets 0.1.1.dev21+gc6c5e7981 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=29a69125"></script>
+      <script src="_static/documentation_options.js?v=667c2ea9"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -802,7 +802,9 @@ column before copying any stimulus</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">set_categories(dataset_dir)</span></code> reports the categories a set holds,
 each with the directory its stimuli are in below <code class="docutils literal notranslate"><span class="pre">stimuli/</span></code> and
 their number, read from the <code class="docutils literal notranslate"><span class="pre">category</span></code> column of the events files;
-a set without that column is refused</p></li>
+a set without that column is refused. In VGGSound and AudioSet,
+which hold segment references and no stimulus files, each segment
+is counted by its <code class="docutils literal notranslate"><span class="pre">source_ref</span></code> under an empty directory</p></li>
 </ul>
 </section>
 <section id="naming">

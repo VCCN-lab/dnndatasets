@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.events &mdash; dnndatasets 0.1.1.dev19+gd99b36364 documentation</title>
+  <title>dnndatasets.events &mdash; dnndatasets 0.1.1.dev21+gc6c5e7981 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=29a69125"></script>
+      <script src="../../_static/documentation_options.js?v=667c2ea9"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -795,6 +795,10 @@
 <span class="c1">#: What an events row calls the stimulus it describes.</span>
 <span class="n">COLUMN</span> <span class="o">=</span> <span class="s2">&quot;stim_file&quot;</span>
 
+<span class="c1">#: What an events row of a set of segment references, which holds no</span>
+<span class="c1">#: stimulus files, calls the segment it describes.</span>
+<span class="n">SEGMENT_COLUMN</span> <span class="o">=</span> <span class="s2">&quot;source_ref&quot;</span>
+
 <span class="c1">#: What a split&#39;s events file is called.</span>
 <span class="n">PATTERN</span> <span class="o">=</span> <span class="s2">&quot;events_*.tsv&quot;</span>
 
@@ -889,7 +893,9 @@
 <span class="sd">    below ``stimuli/``, without the split directory a set with splits</span>
 <span class="sd">    writes first, and with how many stimuli it has there. A stimulus</span>
 <span class="sd">    with several categories counts for each, and a stimulus named by</span>
-<span class="sd">    several events files counts once.</span>
+<span class="sd">    several events files counts once. A set of segment references,</span>
+<span class="sd">    whose rows name no stimulus file, counts each segment by its</span>
+<span class="sd">    :data:`SEGMENT_COLUMN` under an empty directory.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -907,16 +913,15 @@
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If an events file has no :data:`CATEGORY_COLUMN`, as in a set</span>
-<span class="sd">        written before every dataset recorded its categories there.</span>
+<span class="sd">        written before every dataset recorded its categories there, or</span>
+<span class="sd">        neither :data:`COLUMN` nor :data:`SEGMENT_COLUMN`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">stimuli</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">set</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">events</span> <span class="ow">in</span> <span class="n">events_files</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">):</span>
-        <span class="n">split</span> <span class="o">=</span> <span class="n">_split_of</span><span class="p">(</span><span class="n">events</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">stim_file</span><span class="p">,</span> <span class="n">categories</span> <span class="ow">in</span> <span class="n">_category_rows</span><span class="p">(</span><span class="n">events</span><span class="p">):</span>
-            <span class="n">directory</span> <span class="o">=</span> <span class="n">_category_directory</span><span class="p">(</span><span class="n">stim_file</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">directory</span><span class="p">,</span> <span class="n">categories</span> <span class="ow">in</span> <span class="n">_category_rows</span><span class="p">(</span><span class="n">events</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
                 <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="n">directory</span><span class="p">)</span>
-                <span class="n">stimuli</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">stim_file</span><span class="p">)</span>
+                <span class="n">stimuli</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">[</span>
         <span class="p">{</span><span class="s2">&quot;category&quot;</span><span class="p">:</span> <span class="n">category</span><span class="p">,</span> <span class="s2">&quot;directory&quot;</span><span class="p">:</span> <span class="n">directory</span><span class="p">,</span> <span class="s2">&quot;stimuli&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)}</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="n">directory</span><span class="p">),</span> <span class="n">files</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">stimuli</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
@@ -924,21 +929,48 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_category_rows</span><span class="p">(</span><span class="n">events</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Each row&#39;s stimulus and categories, refusing a file without</span>
-<span class="sd">    :data:`CATEGORY_COLUMN`.&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_category_rows</span><span class="p">(</span><span class="n">events</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Each row&#39;s stimulus or segment, directory and categories,</span>
+<span class="sd">    refusing a file without :data:`CATEGORY_COLUMN`.&quot;&quot;&quot;</span>
+    <span class="n">split</span> <span class="o">=</span> <span class="n">_split_of</span><span class="p">(</span><span class="n">events</span><span class="p">)</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">events</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
         <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="n">delimiter</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">CATEGORY_COLUMN</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span> <span class="ow">or</span> <span class="p">[]):</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span> <span class="ow">or</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">CATEGORY_COLUMN</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">&quot;The </span><span class="si">{</span><span class="n">CATEGORY_COLUMN</span><span class="si">!r}</span><span class="s2"> column is missing from &quot;</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">events</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">events</span><span class="o">.</span><span class="n">parent</span><span class="si">}</span><span class="s2">; the set was written &quot;</span>
                 <span class="sa">f</span><span class="s2">&quot;before every dataset recorded its categories there.&quot;</span>
             <span class="p">)</span>
+        <span class="n">column</span> <span class="o">=</span> <span class="n">_name_column</span><span class="p">(</span><span class="n">events</span><span class="p">,</span> <span class="n">columns</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span>
-            <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">COLUMN</span><span class="p">],</span> <span class="n">_categories_of</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">CATEGORY_COLUMN</span><span class="p">]))</span>
+            <span class="p">(</span>
+                <span class="n">row</span><span class="p">[</span><span class="n">column</span><span class="p">],</span>
+                <span class="n">_row_directory</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">column</span><span class="p">,</span> <span class="n">split</span><span class="p">),</span>
+                <span class="n">_categories_of</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">CATEGORY_COLUMN</span><span class="p">]),</span>
+            <span class="p">)</span>
             <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">reader</span>
         <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_name_column</span><span class="p">(</span><span class="n">events</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The column naming each row&#39;s stimulus, or its segment in a set</span>
+<span class="sd">    of segment references.&quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="p">(</span><span class="n">COLUMN</span><span class="p">,</span> <span class="n">SEGMENT_COLUMN</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">column</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;Neither </span><span class="si">{</span><span class="n">COLUMN</span><span class="si">!r}</span><span class="s2"> nor </span><span class="si">{</span><span class="n">SEGMENT_COLUMN</span><span class="si">!r}</span><span class="s2"> is a column of &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">events</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">events</span><span class="o">.</span><span class="n">parent</span><span class="si">}</span><span class="s2">; each row has to name its &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;stimulus or its segment.&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_row_directory</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The category directory of a stimulus; empty for a segment.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">column</span> <span class="o">!=</span> <span class="n">COLUMN</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">_category_directory</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_categories_of</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>

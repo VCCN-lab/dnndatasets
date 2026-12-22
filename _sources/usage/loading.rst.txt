@@ -246,7 +246,9 @@ the order ``label``, ``target``, ``category``, ``class_name``,
 as well as the image sets. Every dataset writes its category to
 ``category``; ``class_name``, ``labels`` and ``supercategory`` are read
 in sets written by earlier versions. ``set_categories`` lists the
-categories of a set with their directories and stimulus counts.
+categories of a set with their directories and stimulus counts; for
+VGGSound and AudioSet, which hold segment references, it counts the
+segments of each category.
 
 Multi-split sets
 ----------------

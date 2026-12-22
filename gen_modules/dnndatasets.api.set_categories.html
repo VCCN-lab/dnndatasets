@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>set_categories &mdash; dnndatasets 0.1.1.dev19+gd99b36364 documentation</title>
+  <title>set_categories &mdash; dnndatasets 0.1.1.dev21+gc6c5e7981 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=29a69125"></script>
+      <script src="../_static/documentation_options.js?v=667c2ea9"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -787,7 +787,9 @@
 below <code class="docutils literal notranslate"><span class="pre">stimuli/</span></code>, without the split directory a set with splits
 writes first, and with how many stimuli it has there. A stimulus
 with several categories counts for each, and a stimulus named by
-several events files counts once.</p>
+several events files counts once. A set of segment references,
+whose rows name no stimulus file, counts each segment by its
+<code class="xref py py-data docutils literal notranslate"><span class="pre">SEGMENT_COLUMN</span></code> under an empty directory.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>dataset_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>Path</em>) – Root of the set.</p>
@@ -802,7 +804,8 @@ directory; empty for a set without events files.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If an events file has no <code class="xref py py-data docutils literal notranslate"><span class="pre">CATEGORY_COLUMN</span></code>, as in a set
-    written before every dataset recorded its categories there.</p>
+    written before every dataset recorded its categories there, or
+    neither <code class="xref py py-data docutils literal notranslate"><span class="pre">COLUMN</span></code> nor <code class="xref py py-data docutils literal notranslate"><span class="pre">SEGMENT_COLUMN</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>
