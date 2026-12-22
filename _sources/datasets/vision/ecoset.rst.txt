@@ -7,10 +7,12 @@ work comparing brains and deep networks: networks trained on it
 produce representations that predict human neural and behavioral data
 better than ImageNet-trained ones.
 
-:Source: `kietzmannlab.org/ecoset <https://www.kietzmannlab.org/ecoset/>`_
+:Source: ``https://files.ikw.uni-osnabrueck.de/ml/ecoset/ecoset.zip``,
+   the archive the downloader reads; project page
+   `kietzmannlab.org/ecoset <https://www.kietzmannlab.org/ecoset/>`_
 :License: `CC BY-NC-SA 2.0 <https://creativecommons.org/licenses/by-nc-sa/2.0/>`_,
    accepted at the `Code Ocean capsule <https://codeocean.com/capsule/9570390>`_
-:Size: ~154 GB
+:Size: ~154 GiB
 :Samples: 1,500,000
 :Classes: 565
 :Splits: ``train``, ``val``, ``test``
@@ -36,12 +38,12 @@ A download without a password raises ``DatasetAccessError`` before
 the archive is contacted, and the message names the page where you
 accept the terms.
 
-The archive is a single 154 GB zip of 1,503,109 stored, encrypted
+The archive is a single 154 GiB zip of 1,503,109 stored, encrypted
 entries, and no per-category download is published. The downloader
 reads the archive's directory once. It then fetches only the byte
 ranges of the entries you asked for, and decrypts each as it is
 written. Ten categories at twenty images each transfer two hundred
-images of the 154 GB.
+images of the 154 GiB.
 
 Download
 --------
