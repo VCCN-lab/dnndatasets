@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.audition.fsd50k &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>dnndatasets.audition.fsd50k &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../../../_static/documentation_options.js?v=c6039744"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -525,6 +525,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -711,6 +712,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -806,6 +810,7 @@
     <span class="n">write_dataset_description</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_file_with_progress</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..events</span><span class="w"> </span><span class="kn">import</span> <span class="n">CATEGORY_SEPARATOR</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..naming</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_entity</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..provenance</span><span class="w"> </span><span class="kn">import</span> <span class="n">generated_by</span><span class="p">,</span> <span class="n">subset_info</span>
 
@@ -852,7 +857,7 @@
 
 <span class="c1"># deepfunc.api.BidsAudioDataset splits a multi_label events column on</span>
 <span class="c1"># this character. FSD50K&#39;s ground truth separates labels with commas.</span>
-<span class="n">_EVENTS_LABEL_SEP</span> <span class="o">=</span> <span class="s2">&quot;;&quot;</span>
+<span class="n">_EVENTS_LABEL_SEP</span> <span class="o">=</span> <span class="n">CATEGORY_SEPARATOR</span>
 
 
 <div class="viewcode-block" id="Fsd50kSubsetConfig">
@@ -1051,12 +1056,12 @@
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Freesound clip identifier.&quot;</span><span class="p">,</span>
             <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Stimulus Identifier&quot;</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">&quot;labels&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;category&quot;</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="p">(</span>
                 <span class="s2">&quot;Semicolon-separated AudioSet-ontology class names for &quot;</span>
                 <span class="s2">&quot;the clip. Clips carry one or more labels.&quot;</span>
             <span class="p">),</span>
-            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Sound Event Labels&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Category&quot;</span><span class="p">,</span>
         <span class="p">},</span>
         <span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="p">(</span>
@@ -1091,6 +1096,9 @@
 
     <span class="c1">#: The configuration class this dataset selects by.</span>
     <span class="n">subset_config_class</span> <span class="o">=</span> <span class="n">Fsd50kSubsetConfig</span>
+
+    <span class="c1">#: What FSD50K calls a stimulus&#39;s categories.</span>
+    <span class="n">category_original_name</span> <span class="o">=</span> <span class="s2">&quot;labels&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">DownloadConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Set up the downloader with ``config``.&quot;&quot;&quot;</span>
@@ -1188,6 +1196,7 @@
                 <span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">,</span>
                 <span class="n">events_data</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
                 <span class="n">metadata</span><span class="o">=</span><span class="n">_fsd50k_events_metadata</span><span class="p">(),</span>
+                <span class="n">category_original_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">category_original_name</span><span class="p">,</span>
             <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_describe_and_record</span><span class="p">(</span>
@@ -1491,7 +1500,7 @@
                 <span class="s2">&quot;stim_id&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
                 <span class="s2">&quot;filename&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
                 <span class="s2">&quot;source_ref&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                <span class="s2">&quot;labels&quot;</span><span class="p">:</span> <span class="n">_labels_to_events_value</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span>
+                <span class="s2">&quot;category&quot;</span><span class="p">:</span> <span class="n">_labels_to_events_value</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span>
                 <span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;split&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">split</span> <span class="o">==</span> <span class="s2">&quot;dev&quot;</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
                 <span class="s2">&quot;duration_s&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_frames</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
                 <span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="n">sample_rate</span><span class="p">,</span>

@@ -219,9 +219,10 @@ sidecar. Rows are sorted by clip identifier.
      - Clip duration in seconds.
    * - ``filename``
      - The clip's published filename.
-   * - ``labels``
+   * - ``category``
      - Every label of the clip, separated by ``;``. Upstream separates
-       them with commas.
+       them with commas, in a column it calls ``labels``, which the
+       sidecar records as ``OriginalName``.
    * - ``sample_rate``
      - Sample rate in Hz.
    * - ``source_ref``

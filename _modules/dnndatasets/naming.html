@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.naming &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>dnndatasets.naming &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../../_static/documentation_options.js?v=c6039744"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -525,6 +525,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -711,6 +712,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -848,28 +852,27 @@
 
 <div class="viewcode-block" id="category_entity">
 <a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.category_entity">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">category_entity</span><span class="p">(</span><span class="n">categories</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">named</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``cat-`` part naming the categories a set keeps.</span>
-
-<span class="sd">    The first ``named`` categories are written, joined with ``+`` in</span>
-<span class="sd">    the order given, and any past them are counted as ``+Nmore``.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">category_entity</span><span class="p">(</span><span class="n">categories</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The ``cat-`` part counting the categories a set keeps.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    categories : sequence</span>
 <span class="sd">        The category names or identifiers, at least one.</span>
-<span class="sd">    named : int, optional</span>
-<span class="sd">        How many categories are written out.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
-<span class="sd">        The part, e.g. ``cat-dog+rooster`` or ``cat-a+b+c+2more``.</span>
+<span class="sd">        The part, e.g. ``cat-2`` for two categories.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``categories`` is empty.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">joined</span> <span class="o">=</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">entity_value</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">[:</span><span class="n">named</span><span class="p">])</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">named</span><span class="p">:</span>
-        <span class="n">joined</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">named</span><span class="si">}</span><span class="s2">more&quot;</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;cat-</span><span class="si">{</span><span class="n">joined</span><span class="si">}</span><span class="s2">&quot;</span></div>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">categories</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;A cat- part needs at least one category.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;cat-</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span></div>
 
 
 
@@ -1089,7 +1092,7 @@
 
 <span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;cifar100&#39;,</span>
 <span class="sd">        ...                      categories=[&#39;vehicles&#39;, &#39;animals&#39;])</span>
-<span class="sd">        &#39;ds-cifar100_cat-vehicles+animals&#39;</span>
+<span class="sd">        &#39;ds-cifar100_cat-2&#39;</span>
 
 <span class="sd">        &gt;&gt;&gt; create_dataset_name(&#39;imagenet&#39;, split=&#39;train&#39;,</span>
 <span class="sd">        ...                      num_identities=1000)</span>
@@ -1102,7 +1105,7 @@
     <span class="k">if</span> <span class="n">subset</span><span class="p">:</span>
         <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">subset</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">categories</span><span class="p">:</span>
-        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_category_part</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">category_entity</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span>
     <span class="k">return</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></div>
 
 
@@ -1134,25 +1137,6 @@
     <span class="k">return</span> <span class="kc">None</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_category_part</span><span class="p">(</span><span class="n">categories</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the ``cat-`` part naming up to five categories.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    categories : List[str]</span>
-<span class="sd">        Category names; any past the fifth are counted, not named.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    str</span>
-<span class="sd">        The part, e.g. ``cat-vehicles+animals``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">cat_str</span> <span class="o">=</span> <span class="s2">&quot;+&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">categories</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
-        <span class="n">cat_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;+</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span><span class="o">-</span><span class="mi">5</span><span class="si">}</span><span class="s2">more&quot;</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;cat-</span><span class="si">{</span><span class="n">cat_str</span><span class="si">}</span><span class="s2">&quot;</span>
-
-
 <div class="viewcode-block" id="structural_problem">
 <a class="viewcode-back" href="../../api_ref.html#dnndatasets.naming.structural_problem">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">structural_problem</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -1168,22 +1152,38 @@
             <span class="s2">&quot;prefix, so there is no dataset name to read&quot;</span>
         <span class="p">)</span>
     <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]:</span>
-        <span class="n">seed</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;seed-&quot;</span><span class="p">)</span> <span class="p">:]</span> <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;seed-&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">seed</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
-            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;seed </span><span class="si">{</span><span class="n">seed</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not a whole number&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">):</span>
-            <span class="k">continue</span>
-        <span class="n">span</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">)</span> <span class="p">:]</span>
-        <span class="k">if</span> <span class="s2">&quot;to&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">span</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">span</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="n">end</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()):</span>
-            <span class="k">return</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;subset range </span><span class="si">{</span><span class="n">span</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not two whole &quot;</span>
-                <span class="s2">&quot;numbers separated by &#39;to&#39;&quot;</span>
-            <span class="p">)</span>
+        <span class="n">problem</span> <span class="o">=</span> <span class="n">_part_problem</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problem</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">problem</span>
     <span class="k">return</span> <span class="kc">None</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_part_problem</span><span class="p">(</span><span class="n">part</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Describe what stops one part of ``name`` being read, or None.</span>
+
+<span class="sd">    A ``seed-`` and a ``cat-`` part hold a whole number, and a</span>
+<span class="sd">    ``subset-`` range two whole numbers separated by ``to``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">meaning</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;seed-&quot;</span><span class="p">,</span> <span class="s2">&quot;seed&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;cat-&quot;</span><span class="p">,</span> <span class="s2">&quot;category count&quot;</span><span class="p">)):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="p">:]</span> <span class="k">if</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">value</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> part </span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not a whole number, &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;the </span><span class="si">{</span><span class="n">meaning</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">span</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;subset-&quot;</span><span class="p">)</span> <span class="p">:]</span>
+    <span class="k">if</span> <span class="s2">&quot;to&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">span</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">span</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;to&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="n">end</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()):</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;subset range </span><span class="si">{</span><span class="n">span</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not two whole &quot;</span>
+            <span class="s2">&quot;numbers separated by &#39;to&#39;&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="parse_dataset_name">
@@ -1208,9 +1208,8 @@
 <span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;digiface1m&#39;,</span>
 <span class="sd">     &#39;subset_start&#39;: 0, &#39;subset_end&#39;: 2000}</span>
 
-<span class="sd">    &gt;&gt;&gt; parse_dataset_name(&#39;ds-cifar100_cat-vehicles+animals&#39;)</span>
-<span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;cifar100&#39;,</span>
-<span class="sd">     &#39;categories&#39;: [&#39;vehicles&#39;, &#39;animals&#39;]}</span>
+<span class="sd">    &gt;&gt;&gt; parse_dataset_name(&#39;ds-cifar100_cat-2&#39;)</span>
+<span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;cifar100&#39;, &#39;num_categories&#39;: 2}</span>
 
 <span class="sd">    &gt;&gt;&gt; parse_dataset_name(&#39;ds-food101_split-train+test&#39;)</span>
 <span class="sd">    {&#39;prefix&#39;: &#39;ds&#39;, &#39;dataset&#39;: &#39;food101&#39;, &#39;splits&#39;: [&#39;train&#39;, &#39;test&#39;]}</span>
@@ -1259,12 +1258,9 @@
             <span class="n">result</span><span class="p">[</span><span class="s2">&quot;subset_start&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
             <span class="n">result</span><span class="p">[</span><span class="s2">&quot;subset_end&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
 
-    <span class="c1"># Parse categories (e.g., cat-vehicles+animals)</span>
+    <span class="c1"># Parse the category count (e.g., cat-10)</span>
     <span class="k">elif</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;cat-&quot;</span><span class="p">):</span>
-        <span class="n">cat_str</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;cat-&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="c1"># Remove &quot;Xmore&quot; suffix if present</span>
-        <span class="n">cat_str</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\+\d+more$&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">cat_str</span><span class="p">)</span>
-        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;categories&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cat_str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;+&quot;</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;num_categories&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;cat-&quot;</span><span class="p">)</span> <span class="p">:])</span>
 
     <span class="c1"># Parse split names (e.g., split-train+validation)</span>
     <span class="k">elif</span> <span class="n">part</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;split-&quot;</span><span class="p">):</span>
@@ -1371,7 +1367,7 @@
             <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span>
                 <span class="s2">&quot;subset_start&quot;</span><span class="p">,</span>
                 <span class="s2">&quot;subset_end&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;categories&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;num_categories&quot;</span><span class="p">,</span>
                 <span class="s2">&quot;num_samples&quot;</span><span class="p">,</span>
             <span class="p">]</span>
         <span class="p">),</span>
@@ -1382,7 +1378,7 @@
         <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;subset_size&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed</span><span class="p">[</span><span class="s2">&quot;subset_end&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">parsed</span><span class="p">[</span><span class="s2">&quot;subset_start&quot;</span><span class="p">]</span>
 
     <span class="c1"># Copy additional parsed fields to summary</span>
-    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;categories&quot;</span><span class="p">,</span> <span class="s2">&quot;splits&quot;</span><span class="p">,</span> <span class="s2">&quot;sample_fraction&quot;</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;num_categories&quot;</span><span class="p">,</span> <span class="s2">&quot;splits&quot;</span><span class="p">,</span> <span class="s2">&quot;sample_fraction&quot;</span><span class="p">]:</span>
         <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">parsed</span><span class="p">:</span>
             <span class="n">summary</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">parsed</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
 

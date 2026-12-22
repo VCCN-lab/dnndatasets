@@ -197,7 +197,7 @@ Events columns
 
 Sounds are written under ``stimuli/<supercategory>/``, with one events
 file, ``events_all.tsv``, and its sidecar ``events_all.json``. Rows are
-sorted by supercategory and sound.
+sorted by category and sound.
 
 .. list-table::
    :header-rows: 1
@@ -219,8 +219,10 @@ sorted by supercategory and sound.
      - The sound's published filename, which names it in the source.
    * - ``stim_id``
      - The filename without its extension.
-   * - ``supercategory``
-     - The published supercategory (``EngSpeech``).
+   * - ``category``
+     - The published supercategory (``EngSpeech``); the sidecar's
+       ``OriginalName`` is ``category``, the term of the published
+       assignment.
 
 To read a set back, as the split ``all``, see
 :doc:`../../usage/loading`.

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EcosetDownloader &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>EcosetDownloader &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../_static/documentation_options.js?v=c6039744"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -528,6 +528,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -714,6 +715,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -780,6 +784,12 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">dnndatasets.api.</span></span><span class="sig-name descname"><span class="pre">EcosetDownloader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="dnndatasets.api.DownloadConfig.html#dnndatasets.api.DownloadConfig" title="dnndatasets.base.DownloadConfig"><span class="pre">DownloadConfig</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dnndatasets/vision/ecoset.html#EcosetDownloader"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dnndatasets.api.EcosetDownloader" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="dnndatasets.api.BaseDatasetDownloader.html#dnndatasets.api.BaseDatasetDownloader" title="dnndatasets.base.BaseDatasetDownloader"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDatasetDownloader</span></code></a></p>
 <p>Downloads ecoset images from its password-protected archive.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="dnndatasets.api.EcosetDownloader.category_original_name">
+<span class="sig-name descname"><span class="pre">category_original_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'category'</span></span><a class="headerlink" href="#dnndatasets.api.EcosetDownloader.category_original_name" title="Link to this definition"></a></dt>
+<dd><p>What ecoset calls a stimulus’s category.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="dnndatasets.api.EcosetDownloader.download">
 <span class="sig-name descname"><span class="pre">download</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/dnndatasets/vision/ecoset.html#EcosetDownloader.download"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dnndatasets.api.EcosetDownloader.download" title="Link to this definition"></a></dt>

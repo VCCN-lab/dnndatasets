@@ -140,7 +140,7 @@ Output structure
 Video datasets are written in the same BIDS-like layout as the vision
 and audition datasets, with clips under ``stimuli/all/<class>/`` and one
 ``events_all.tsv`` describing each clip: ``identity_folder``, ``label``,
-``class_name``, ``split``, ``database``, ``stim_file``, ``clip`` and
+``category``, ``split``, ``database``, ``stim_file``, ``clip`` and
 ``source_ref``, the clip's path inside the archive. The directory name
 counts the classes and the clips per class, as in
 ``ds-ucf101_cat-4_cpc-2``.

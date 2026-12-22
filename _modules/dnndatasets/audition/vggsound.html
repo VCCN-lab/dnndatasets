@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.audition.vggsound &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>dnndatasets.audition.vggsound &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../../../_static/documentation_options.js?v=c6039744"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -525,6 +525,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -711,6 +712,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -1197,6 +1201,9 @@
     <span class="c1">#: The configuration class this dataset selects by.</span>
     <span class="n">subset_config_class</span> <span class="o">=</span> <span class="n">VggsoundSubsetConfig</span>
 
+    <span class="c1">#: What VGGSound calls a stimulus&#39;s category.</span>
+    <span class="n">category_original_name</span> <span class="o">=</span> <span class="s2">&quot;label&quot;</span>
+
     <span class="c1"># The index is read whole before anything is selected, so a</span>
     <span class="c1"># class&#39;s size is known before choosing.</span>
     <span class="n">honours_sample_fraction</span> <span class="o">=</span> <span class="kc">True</span>
@@ -1351,6 +1358,7 @@
                 <span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">,</span>
                 <span class="n">events_data</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
                 <span class="n">metadata</span><span class="o">=</span><span class="n">_events_metadata</span><span class="p">(),</span>
+                <span class="n">category_original_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">category_original_name</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">written</span><span class="p">[</span><span class="n">split</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">written</span>

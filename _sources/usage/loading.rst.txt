@@ -243,7 +243,10 @@ presentation script:
 ``get_labels`` reads the first class column the events file holds, in
 the order ``label``, ``target``, ``category``, ``class_name``,
 ``class``, ``labels``, ``supercategory``. It works for the audio sets
-as well as the image sets.
+as well as the image sets. Every dataset writes its category to
+``category``; ``class_name``, ``labels`` and ``supercategory`` are read
+in sets written by earlier versions. ``set_categories`` lists the
+categories of a set with their directories and stimulus counts.
 
 Multi-split sets
 ----------------

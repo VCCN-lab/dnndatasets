@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.audition.natural_sounds_165 &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>dnndatasets.audition.natural_sounds_165 &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../../../_static/documentation_options.js?v=c6039744"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -525,6 +525,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -711,6 +712,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -891,6 +895,11 @@
 <span class="n">NS165_SAMPLE_RATE</span> <span class="o">=</span> <span class="mi">20000</span>
 <span class="n">NS165_HOMEPAGE</span> <span class="o">=</span> <span class="s2">&quot;http://mcdermottlab.mit.edu/svnh/Natural-Sound/Stimuli.html&quot;</span>
 
+<span class="c1">#: What the published assignment, ``category_labels.csv``, calls a</span>
+<span class="c1">#: stimulus&#39;s category.</span>
+<span class="n">CATEGORY_ORIGINAL_NAME</span> <span class="o">=</span> <span class="s2">&quot;category&quot;</span>
+
+
 <span class="c1">#: Natural-Sounds-165 selects supercategories and the clips of each,</span>
 <span class="c1">#: where a generic configuration counts categories and files.</span>
 <span class="n">_RENAMES</span> <span class="o">=</span> <span class="p">{</span>
@@ -997,6 +1006,9 @@
 
     <span class="c1">#: The configuration class this dataset selects by.</span>
     <span class="n">subset_config_class</span> <span class="o">=</span> <span class="n">NaturalSounds165SubsetConfig</span>
+
+    <span class="c1">#: What the published assignment calls a stimulus&#39;s category.</span>
+    <span class="n">category_original_name</span> <span class="o">=</span> <span class="n">CATEGORY_ORIGINAL_NAME</span>
 
     <span class="n">subset_config_renames</span> <span class="o">=</span> <span class="n">_RENAMES</span>
 
@@ -1130,7 +1142,7 @@
                     <span class="s2">&quot;stim_id&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
                     <span class="s2">&quot;filename&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
                     <span class="s2">&quot;source_ref&quot;</span><span class="p">:</span> <span class="n">wav</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                    <span class="s2">&quot;supercategory&quot;</span><span class="p">:</span> <span class="n">supercategory</span><span class="p">,</span>
+                    <span class="s2">&quot;category&quot;</span><span class="p">:</span> <span class="n">supercategory</span><span class="p">,</span>
                     <span class="s2">&quot;duration_s&quot;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">duration_s</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
                     <span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="n">sr</span><span class="p">,</span>
                     <span class="s2">&quot;channels&quot;</span><span class="p">:</span> <span class="n">channels</span><span class="p">,</span>
@@ -1368,14 +1380,15 @@
 <span class="sd">    dataset_dir : Path</span>
 <span class="sd">        Dataset root.</span>
 <span class="sd">    events : List[Dict[str, Any]]</span>
-<span class="sd">        Events rows, sorted in place by supercategory and stimulus.</span>
+<span class="sd">        Events rows, sorted in place by category and stimulus.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">events</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;supercategory&quot;</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;stim_id&quot;</span><span class="p">]))</span>
+    <span class="n">events</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">&quot;category&quot;</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;stim_id&quot;</span><span class="p">]))</span>
     <span class="n">create_events_files</span><span class="p">(</span>
         <span class="n">dataset_dir</span><span class="o">=</span><span class="n">dataset_dir</span><span class="p">,</span>
         <span class="n">split</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">,</span>
         <span class="n">events_data</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
         <span class="n">metadata</span><span class="o">=</span><span class="n">_ns165_events_metadata</span><span class="p">(),</span>
+        <span class="n">category_original_name</span><span class="o">=</span><span class="n">CATEGORY_ORIGINAL_NAME</span><span class="p">,</span>
     <span class="p">)</span>
 
 
@@ -1475,14 +1488,14 @@
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Audio filename within the supercategory folder.&quot;</span><span class="p">,</span>
             <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Audio Filename&quot;</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">&quot;supercategory&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;category&quot;</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="p">(</span>
                 <span class="s2">&quot;Category listeners assigned the sound to in &quot;</span>
                 <span class="s2">&quot;Norman-Haignere et al. (2015), as the published &quot;</span>
                 <span class="s2">&quot;assignment spells it: one of &quot;</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">NS165_SUPERCATEGORIES</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
             <span class="p">),</span>
-            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Supercategory&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Category&quot;</span><span class="p">,</span>
         <span class="p">},</span>
         <span class="s2">&quot;duration_s&quot;</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="s2">&quot;Clip duration in seconds.&quot;</span><span class="p">,</span>

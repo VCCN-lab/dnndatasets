@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>Index &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="_static/documentation_options.js?v=c6039744"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -525,6 +525,7 @@
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -711,6 +712,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -860,12 +864,44 @@
 </li>
       <li><a href="gen_modules/dnndatasets.api.CategoryMatch.html#dnndatasets.api.CategoryMatch.category_name">category_name (dnndatasets.api.CategoryMatch attribute)</a>
 </li>
+      <li><a href="gen_modules/dnndatasets.api.AudioSetDownloader.html#dnndatasets.api.AudioSetDownloader.category_original_name">category_original_name (dnndatasets.api.AudioSetDownloader attribute)</a>
+
+      <ul>
+        <li><a href="gen_modules/dnndatasets.api.BaseDatasetDownloader.html#dnndatasets.api.BaseDatasetDownloader.category_original_name">(dnndatasets.api.BaseDatasetDownloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.DigiFace1M5Downloader.html#dnndatasets.api.DigiFace1M5Downloader.category_original_name">(dnndatasets.api.DigiFace1M5Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.DigiFace1M72Downloader.html#dnndatasets.api.DigiFace1M72Downloader.category_original_name">(dnndatasets.api.DigiFace1M72Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.EcosetDownloader.html#dnndatasets.api.EcosetDownloader.category_original_name">(dnndatasets.api.EcosetDownloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.Esc50Downloader.html#dnndatasets.api.Esc50Downloader.category_original_name">(dnndatasets.api.Esc50Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.Food101Downloader.html#dnndatasets.api.Food101Downloader.category_original_name">(dnndatasets.api.Food101Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.Fsd50kDownloader.html#dnndatasets.api.Fsd50kDownloader.category_original_name">(dnndatasets.api.Fsd50kDownloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.Hmdb51Downloader.html#dnndatasets.api.Hmdb51Downloader.category_original_name">(dnndatasets.api.Hmdb51Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.ImageNet1KDownloader.html#dnndatasets.api.ImageNet1KDownloader.category_original_name">(dnndatasets.api.ImageNet1KDownloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.NaturalSounds165Downloader.html#dnndatasets.api.NaturalSounds165Downloader.category_original_name">(dnndatasets.api.NaturalSounds165Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.ThingsDownloader.html#dnndatasets.api.ThingsDownloader.category_original_name">(dnndatasets.api.ThingsDownloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.Ucf101Downloader.html#dnndatasets.api.Ucf101Downloader.category_original_name">(dnndatasets.api.Ucf101Downloader attribute)</a>
+</li>
+        <li><a href="gen_modules/dnndatasets.api.VggsoundDownloader.html#dnndatasets.api.VggsoundDownloader.category_original_name">(dnndatasets.api.VggsoundDownloader attribute)</a>
+</li>
+      </ul></li>
       <li><a href="gen_modules/dnndatasets.api.CategoryMatch.html#dnndatasets.api.CategoryMatch">CategoryMatch (class in dnndatasets.api)</a>
 </li>
       <li><a href="gen_modules/dnndatasets.api.DatasetDiagnostics.html#dnndatasets.api.DatasetDiagnostics.channel_means">channel_means (dnndatasets.api.DatasetDiagnostics attribute)</a>
 </li>
       <li><a href="gen_modules/dnndatasets.api.Food101SubsetConfig.html#dnndatasets.api.Food101SubsetConfig.check_counts">check_counts() (dnndatasets.api.Food101SubsetConfig method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="gen_modules/dnndatasets.api.BaseDatasetDownloader.html#dnndatasets.api.BaseDatasetDownloader.check_existing_dataset">check_existing_dataset() (dnndatasets.api.BaseDatasetDownloader method)</a>
 </li>
       <li><a href="gen_modules/dnndatasets.api.DownloadConfig.html#dnndatasets.api.DownloadConfig.chunk_size">chunk_size (dnndatasets.api.DownloadConfig attribute)</a>
@@ -880,8 +916,6 @@
 </li>
       <li><a href="gen_modules/dnndatasets.api.DownloadConfig.html#dnndatasets.api.DownloadConfig.cleanup_archives">cleanup_archives (dnndatasets.api.DownloadConfig attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="gen_modules/dnndatasets.api.compare_datasets.html#dnndatasets.api.compare_datasets">compare_datasets() (in module dnndatasets.api)</a>
 </li>
       <li><a href="gen_modules/dnndatasets.api.compare_manifests.html#dnndatasets.api.compare_manifests">compare_manifests() (in module dnndatasets.api)</a>
@@ -1536,6 +1570,8 @@
         <li><a href="gen_modules/dnndatasets.api.ImageNet1KSubsetConfig.html#dnndatasets.api.ImageNet1KSubsetConfig.selected_splits">(dnndatasets.api.ImageNet1KSubsetConfig method)</a>
 </li>
       </ul></li>
+      <li><a href="gen_modules/dnndatasets.api.set_categories.html#dnndatasets.api.set_categories">set_categories() (in module dnndatasets.api)</a>
+</li>
       <li><a href="gen_modules/dnndatasets.api.DatasetDiagnostics.html#dnndatasets.api.DatasetDiagnostics.sharpness">sharpness (dnndatasets.api.DatasetDiagnostics attribute)</a>
 </li>
       <li><a href="gen_modules/dnndatasets.api.DownloadConfig.html#dnndatasets.api.DownloadConfig.show_progress">show_progress (dnndatasets.api.DownloadConfig attribute)</a>
@@ -1572,10 +1608,10 @@
 </li>
       <li><a href="gen_modules/dnndatasets.api.DatasetInfo.html#dnndatasets.api.DatasetInfo.stated_license">stated_license (dnndatasets.api.DatasetInfo property)</a>
 </li>
-      <li><a href="gen_modules/dnndatasets.api.stimulus_features.html#dnndatasets.api.stimulus_features">stimulus_features() (in module dnndatasets.api)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="gen_modules/dnndatasets.api.stimulus_features.html#dnndatasets.api.stimulus_features">stimulus_features() (in module dnndatasets.api)</a>
+</li>
       <li><a href="gen_modules/dnndatasets.api.Food101SubsetConfig.html#dnndatasets.api.Food101SubsetConfig.streaming">streaming (dnndatasets.api.Food101SubsetConfig attribute)</a>
 
       <ul>

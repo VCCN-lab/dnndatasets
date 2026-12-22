@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Directory layout &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>Directory layout &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../_static/documentation_options.js?v=c6039744"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -528,6 +528,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -714,6 +715,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -1100,7 +1104,7 @@ the authoritative list of a set’s contents. Each <code class="docutils literal
 <thead>
 <tr class="row-odd"><th class="head"><p>identity_folder</p></th>
 <th class="head"><p>label</p></th>
-<th class="head"><p>class_name</p></th>
+<th class="head"><p>category</p></th>
 <th class="head"><p>split</p></th>
 <th class="head"><p>identifier</p></th>
 <th class="head"><p>image</p></th>
@@ -1170,8 +1174,8 @@ numbers the images written to each category folder.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dnndatasets.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_events</span>
 
 <span class="n">events</span> <span class="o">=</span> <span class="n">load_events</span><span class="p">(</span><span class="s1">&#39;ds-food101_split-train_cat-3_fpc-5&#39;</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s1">&#39;train&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;class_name&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
-<span class="c1"># class_name</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;category&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<span class="c1"># category</span>
 <span class="c1"># ice cream    5</span>
 <span class="c1"># pizza        5</span>
 <span class="c1"># sushi        5</span>
@@ -1208,8 +1212,10 @@ category or identity it belongs to.</p></td>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">synset_id</span></code></p></td>
 <td><p>WordNet synset of the class (ImageNet-1K).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">class_name</span></code></p></td>
-<td><p>Human-readable class name.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">category</span></code></p></td>
+<td><p>The stimulus’s category, a human-readable name; every dataset
+writes it to this column. The sidecar’s <code class="docutils literal notranslate"><span class="pre">OriginalName</span></code> says
+what the source dataset calls it.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split</span></code></p></td>
 <td><p>The split the stimulus belongs to; <code class="docutils literal notranslate"><span class="pre">n/a</span></code> in a set cut into no
@@ -1255,46 +1261,48 @@ index datasets by a YouTube segment.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>ImageNet-1K</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">synset_id</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>,
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">synset_id</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>,
 <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>,
 <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is <code class="docutils literal notranslate"><span class="pre">class_&lt;label&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">class_0000</span></code>),
-<code class="docutils literal notranslate"><span class="pre">label</span></code> the class index (0 to 999), and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> the
+<code class="docutils literal notranslate"><span class="pre">label</span></code> the class index (0 to 999), and <code class="docutils literal notranslate"><span class="pre">category</span></code> the
 published class name (<code class="docutils literal notranslate"><span class="pre">tench,</span> <span class="pre">Tinca</span> <span class="pre">tinca</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p>Food-101</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
 <code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>,
 <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is <code class="docutils literal notranslate"><span class="pre">&lt;label&gt;_&lt;category&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">076_pizza</span></code>),
-<code class="docutils literal notranslate"><span class="pre">label</span></code> the category index (0 to 100), and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> the
+<code class="docutils literal notranslate"><span class="pre">label</span></code> the category index (0 to 100), and <code class="docutils literal notranslate"><span class="pre">category</span></code> the
 category with underscores as spaces (<code class="docutils literal notranslate"><span class="pre">ice</span> <span class="pre">cream</span></code>).</p></td>
 </tr>
 <tr class="row-even"><td><p>ecoset</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
 <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is ecoset’s directory name (<code class="docutils literal notranslate"><span class="pre">0001_man</span></code>)
-and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> that name without its number (<code class="docutils literal notranslate"><span class="pre">man</span></code>).
+and <code class="docutils literal notranslate"><span class="pre">category</span></code> that name without its number (<code class="docutils literal notranslate"><span class="pre">man</span></code>).
 <code class="docutils literal notranslate"><span class="pre">label</span></code> numbers the selected categories from 0, so a category’s
 label depends on the selection.</p></td>
 </tr>
 <tr class="row-odd"><td><p>THINGS</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
 <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> are the concept;
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">category</span></code> are the concept;
 <code class="docutils literal notranslate"><span class="pre">split</span></code> is <code class="docutils literal notranslate"><span class="pre">n/a</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p>DigiFace-1M72</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>,
-<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>,
+<code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> is <code class="docutils literal notranslate"><span class="pre">id_&lt;number&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">id_000051</span></code>), and
-<code class="docutils literal notranslate"><span class="pre">label</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier</span></code> are the identity number (<code class="docutils literal notranslate"><span class="pre">51</span></code>).</p></td>
+<code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier</span></code> are the identity
+number (<code class="docutils literal notranslate"><span class="pre">51</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p>DigiFace-1M5</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>,
-<code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier</span></code> are the identity number;
-there is no <code class="docutils literal notranslate"><span class="pre">label</span></code> column.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">identifier</span></code>,
+<code class="docutils literal notranslate"><span class="pre">image</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier</span></code> are the
+identity number; there is no <code class="docutils literal notranslate"><span class="pre">label</span></code> column.</p></td>
 </tr>
 <tr class="row-even"><td><p>ESC-50</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">channels</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>,
@@ -1305,16 +1313,16 @@ ESC-50’s class index (0 to 49), and <code class="docutils literal notranslate"
 </tr>
 <tr class="row-odd"><td><p>FSD50K</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">channels</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>,
-<code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">labels</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>,
+<code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>,
 <code class="docutils literal notranslate"><span class="pre">stim_id</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">labels</span></code> holds every label of the clip, separated by <code class="docutils literal notranslate"><span class="pre">;</span></code>.
+<td><p><code class="docutils literal notranslate"><span class="pre">category</span></code> holds every label of the clip, separated by <code class="docutils literal notranslate"><span class="pre">;</span></code>.
 <code class="docutils literal notranslate"><span class="pre">split</span></code> holds the upstream <code class="docutils literal notranslate"><span class="pre">train</span></code>/<code class="docutils literal notranslate"><span class="pre">val</span></code> partition for a
 <code class="docutils literal notranslate"><span class="pre">dev</span></code> clip, and is empty for an <code class="docutils literal notranslate"><span class="pre">eval</span></code> clip.</p></td>
 </tr>
 <tr class="row-even"><td><p>Natural-Sounds-165</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">channels</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_s</span></code>, <code class="docutils literal notranslate"><span class="pre">filename</span></code>,
-<code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_id</span></code>, <code class="docutils literal notranslate"><span class="pre">supercategory</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">supercategory</span></code> is the published category (<code class="docutils literal notranslate"><span class="pre">EngSpeech</span></code>).</p></td>
+<code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_id</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">category</span></code> is the published category (<code class="docutils literal notranslate"><span class="pre">EngSpeech</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p>AudioSet</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">end_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">label_ids</span></code>,
@@ -1331,9 +1339,9 @@ the YouTube identifier; no audio is written.</p></td>
 identifier; no audio is written.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HMDB51, UCF101</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">class_name</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>,
 <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">stim_file</span></code>, <code class="docutils literal notranslate"><span class="pre">clip</span></code>, <code class="docutils literal notranslate"><span class="pre">source_ref</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">class_name</span></code> are the class directory
+<td><p><code class="docutils literal notranslate"><span class="pre">identity_folder</span></code> and <code class="docutils literal notranslate"><span class="pre">category</span></code> are the class directory
 of the archive (<code class="docutils literal notranslate"><span class="pre">Basketball</span></code>), <code class="docutils literal notranslate"><span class="pre">label</span></code> numbers the selected
 classes from 0, <code class="docutils literal notranslate"><span class="pre">split</span></code> is <code class="docutils literal notranslate"><span class="pre">all</span></code> and <code class="docutils literal notranslate"><span class="pre">clip</span></code> the clip’s
 filename.</p></td>

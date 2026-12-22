@@ -153,7 +153,7 @@ category short by an excluded image fills from the images that remain
    sorted order of their directory names. A label's value therefore
    depends on the categories you picked: the same category can carry
    different labels in subsets of different sizes. ``identity_folder``
-   and ``class_name`` name a category the same way in every subset.
+   and ``category`` name a category the same way in every subset.
 
 Directory name
 --------------
@@ -207,8 +207,9 @@ Rows are sorted by category and image.
      - The category directory (``0001_man``).
    * - ``label``
      - Label from 0 to N-1 over the selected categories.
-   * - ``class_name``
-     - The category without its numeric prefix (``man``).
+   * - ``category``
+     - The category without its numeric prefix (``man``); the
+       sidecar's ``OriginalName`` is ``category``.
    * - ``split``
      - ``train``, ``val`` or ``test``.
    * - ``image``

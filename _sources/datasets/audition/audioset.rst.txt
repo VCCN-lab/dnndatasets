@@ -248,10 +248,8 @@ this order. A listing of the whole ``eval`` split is written
        characters removed.
      - ``split-balancedtrain+eval``
    * - ``cat-``
-     - ``categories`` is given; the first three identifiers joined
-       with ``+`` in the order given, each with its non-alphanumeric
-       characters removed, and any past them counted as ``+Nmore``.
-     - ``cat-m09x0r``
+     - ``categories`` is given; the number of categories.
+     - ``cat-3``
    * - ``fpc-``
      - ``files_per_category`` is given.
      - ``fpc-5``

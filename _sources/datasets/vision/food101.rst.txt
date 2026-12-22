@@ -461,9 +461,10 @@ are sorted by category and position.
        (``076_pizza``).
    * - ``label``
      - The category's index among the 101, 0 to 100.
-   * - ``class_name``
+   * - ``category``
      - The category with underscores replaced by spaces
-       (``ice cream``).
+       (``ice cream``); the sidecar's ``OriginalName`` is ``label``,
+       what Food-101 on Hugging Face calls it.
    * - ``split``
      - ``train`` or ``test``.
    * - ``identifier``

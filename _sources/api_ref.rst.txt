@@ -143,6 +143,7 @@ Reading a set
 
    load_dataset_info
    load_events
+   set_categories
    dataset_tree
    DNNDatasetLoader
    DNNDatasetInfo

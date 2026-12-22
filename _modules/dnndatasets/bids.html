@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.bids &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>dnndatasets.bids &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="../../_static/documentation_options.js?v=c6039744"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -525,6 +525,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -711,6 +712,9 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../release-history.html">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../release-history.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release-history.html#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../release-history.html#citation-system">Citation System</a></li>
 </ul>
@@ -779,7 +783,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.events</span><span class="w"> </span><span class="kn">import</span> <span class="n">events_files</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.events</span><span class="w"> </span><span class="kn">import</span> <span class="n">CATEGORY_COLUMN</span><span class="p">,</span> <span class="n">events_files</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.provenance</span><span class="w"> </span><span class="kn">import</span> <span class="n">CODE_URL</span><span class="p">,</span> <span class="n">package_version</span>
 
 
@@ -1107,8 +1111,15 @@
     <span class="n">subset_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">events_data</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">metadata</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">category_original_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create BIDS-style events files (JSON sidecar and TSV data).</span>
+
+<span class="sd">    Every row names its stimulus&#39;s category in</span>
+<span class="sd">    :data:`~dnndatasets.events.CATEGORY_COLUMN`, and the sidecar</span>
+<span class="sd">    describes that column with what the source calls it, as</span>
+<span class="sd">    :func:`category_description` writes it.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -1123,17 +1134,26 @@
 <span class="sd">        List of event dictionaries.</span>
 <span class="sd">    metadata : Dict[str, Dict[str, str]], optional</span>
 <span class="sd">        Column descriptions for JSON sidecar.</span>
+<span class="sd">    category_original_name : str</span>
+<span class="sd">        What the source dataset calls a stimulus&#39;s category, recorded</span>
+<span class="sd">        as ``OriginalName`` of the category column.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Dict[str, Path]</span>
 <span class="sd">        Dictionary with paths to created files.</span>
 
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a row names no category.</span>
+
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; files = create_events_files(</span>
 <span class="sd">        ...     Path(&#39;dnndatasets/ds-digiface1m_subset-0to2000&#39;),</span>
 <span class="sd">        ...     split=&#39;train&#39;,</span>
-<span class="sd">        ...     subset_id=&#39;subset-0to2000&#39;</span>
+<span class="sd">        ...     subset_id=&#39;subset-0to2000&#39;,</span>
+<span class="sd">        ...     category_original_name=&#39;identity&#39;,</span>
 <span class="sd">        ... )</span>
 <span class="sd">        &gt;&gt;&gt; print(files[&#39;json&#39;])</span>
 <span class="sd">        dnndatasets/ds-digiface1m_subset-0to2000/events_train.json</span>
@@ -1148,18 +1168,73 @@
     <span class="c1"># Create JSON sidecar with column descriptions</span>
     <span class="k">if</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">metadata</span> <span class="o">=</span> <span class="n">create_events_metadata</span><span class="p">()</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">metadata</span><span class="p">,</span>
+        <span class="n">CATEGORY_COLUMN</span><span class="p">:</span> <span class="n">category_description</span><span class="p">(</span>
+            <span class="n">category_original_name</span><span class="p">,</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CATEGORY_COLUMN</span><span class="p">)</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="n">events_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">events_data</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">_reject_rows_without_category</span><span class="p">(</span><span class="n">events_data</span><span class="p">)</span>
 
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">json_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-
-    <span class="c1"># Create TSV file with data</span>
-    <span class="k">if</span> <span class="n">events_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">events_data</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="n">_write_events_tsv</span><span class="p">(</span><span class="n">tsv_path</span><span class="p">,</span> <span class="n">events_data</span><span class="p">,</span> <span class="n">metadata</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;json&quot;</span><span class="p">:</span> <span class="n">json_path</span><span class="p">,</span> <span class="s2">&quot;tsv&quot;</span><span class="p">:</span> <span class="n">tsv_path</span><span class="p">}</span></div>
 
+
+
+<div class="viewcode-block" id="category_description">
+<a class="viewcode-back" href="../../api_ref.html#dnndatasets.bids.category_description">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">category_description</span><span class="p">(</span>
+    <span class="n">original_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">given</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The sidecar description of the category column.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    original_name : str</span>
+<span class="sd">        What the source dataset calls a stimulus&#39;s category.</span>
+<span class="sd">    given : dict, optional</span>
+<span class="sd">        A description the dataset gives the column; its</span>
+<span class="sd">        ``Description`` is kept.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``LongName``, ``Description`` and ``OriginalName``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="p">(</span><span class="n">given</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="s2">&quot;Description&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;The category of the stimulus, as the source dataset assigns it&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;LongName&quot;</span><span class="p">:</span> <span class="s2">&quot;Category&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Description&quot;</span><span class="p">:</span> <span class="n">description</span><span class="p">,</span>
+        <span class="s2">&quot;OriginalName&quot;</span><span class="p">:</span> <span class="n">original_name</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reject_rows_without_category</span><span class="p">(</span><span class="n">events_data</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Refuse event rows that do not name their category.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        Naming the first such row by its position.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">event</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">events_data</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">CATEGORY_COLUMN</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">event</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Events row </span><span class="si">{</span><span class="n">position</span><span class="si">}</span><span class="s2"> names no </span><span class="si">{</span><span class="n">CATEGORY_COLUMN</span><span class="si">!r}</span><span class="s2">; &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;every row of an events file names its stimulus&#39;s &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;category.&quot;</span>
+            <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_events_columns</span><span class="p">(</span><span class="n">events_data</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -1187,7 +1262,7 @@
         <span class="s2">&quot;identity_folder&quot;</span><span class="p">,</span>
         <span class="s2">&quot;label&quot;</span><span class="p">,</span>
         <span class="s2">&quot;synset_id&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;class_name&quot;</span><span class="p">,</span>
+        <span class="n">CATEGORY_COLUMN</span><span class="p">,</span>
         <span class="s2">&quot;split&quot;</span><span class="p">,</span>
         <span class="s2">&quot;identifier&quot;</span><span class="p">,</span>
         <span class="s2">&quot;image&quot;</span><span class="p">,</span>

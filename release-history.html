@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changes &mdash; dnndatasets 0.1.1.dev6+g88d16f433 documentation</title>
+  <title>Changes &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=db5af1bf"></script>
+      <script src="_static/documentation_options.js?v=c6039744"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -527,6 +527,7 @@
 <li class="toctree-l3"><a class="reference internal" href="api_ref.html#reading-a-set">Reading a set</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.load_dataset_info.html">load_dataset_info</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.load_events.html">load_events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.set_categories.html">set_categories</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.dataset_tree.html">dataset_tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.DNNDatasetLoader.html">DNNDatasetLoader</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gen_modules/dnndatasets.api.DNNDatasetInfo.html">DNNDatasetInfo</a></li>
@@ -713,6 +714,9 @@
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#events-files">Events files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reading-a-set">Reading a set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#naming">Naming</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#command-line-interface">Command-line interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#citation-system">Citation System</a></li>
 </ul>
@@ -774,6 +778,42 @@
 <h1>Changes<a class="headerlink" href="#changes" title="Link to this heading"></a></h1>
 <section id="unreleased">
 <h2>Unreleased<a class="headerlink" href="#unreleased" title="Link to this heading"></a></h2>
+<section id="events-files">
+<h3>Events files<a class="headerlink" href="#events-files" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Every dataset writes a stimulus’s category to the <code class="docutils literal notranslate"><span class="pre">category</span></code>
+column of its events files. The column was <code class="docutils literal notranslate"><span class="pre">class_name</span></code> in
+ImageNet-1K, Food-101, ecoset, THINGS, HMDB51 and UCF101, <code class="docutils literal notranslate"><span class="pre">labels</span></code>
+in FSD50K and <code class="docutils literal notranslate"><span class="pre">supercategory</span></code> in Natural-Sounds-165; DigiFace-1M5
+and DigiFace-1M72 gain it, holding the identity. The events sidecar describes the column
+and records what the source calls the category as <code class="docutils literal notranslate"><span class="pre">OriginalName</span></code>,
+which each downloader states as <code class="docutils literal notranslate"><span class="pre">category_original_name</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">create_events_files</span></code> takes <code class="docutils literal notranslate"><span class="pre">category_original_name</span></code> and refuses
+a row naming no category; several categories of one stimulus are
+separated by <code class="docutils literal notranslate"><span class="pre">events.CATEGORY_SEPARATOR</span></code></p></li>
+<li><p>A merged set carries the <code class="docutils literal notranslate"><span class="pre">category</span></code> of its source rows</p></li>
+</ul>
+</section>
+<section id="reading-a-set">
+<h3>Reading a set<a class="headerlink" href="#reading-a-set" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">set_categories(dataset_dir)</span></code> reports the categories a set holds,
+each with the directory its stimuli are in below <code class="docutils literal notranslate"><span class="pre">stimuli/</span></code> and
+their number, read from the <code class="docutils literal notranslate"><span class="pre">category</span></code> column of the events files;
+a set without that column is refused</p></li>
+</ul>
+</section>
+<section id="naming">
+<h3>Naming<a class="headerlink" href="#naming" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">cat-</span></code> part of a set name is the number of categories the set
+keeps, <code class="docutils literal notranslate"><span class="pre">cat-2</span></code> for two listed categories as for <code class="docutils literal notranslate"><span class="pre">num_categories=2</span></code>;
+the listed categories are recorded in <code class="docutils literal notranslate"><span class="pre">dataset_description.json</span></code>
+and the events files. <code class="docutils literal notranslate"><span class="pre">parse_dataset_name</span></code> and
+<code class="docutils literal notranslate"><span class="pre">get_dataset_summary</span></code> read it as <code class="docutils literal notranslate"><span class="pre">num_categories</span></code>, and a <code class="docutils literal notranslate"><span class="pre">cat-</span></code>
+part that is not a whole number is a structural problem</p></li>
+</ul>
+</section>
 <section id="command-line-interface">
 <h3>Command-line interface<a class="headerlink" href="#command-line-interface" title="Link to this heading"></a></h3>
 <ul class="simple">
