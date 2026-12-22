@@ -6,7 +6,9 @@ events files, and the stimuli of a category to a directory below
 directory need not carry the category's name: ImageNet-1K writes
 ``class_0001`` for the tench. ``set_categories`` reads both from the
 events rows, so each category is reported with the directory its
-stimuli are in and how many there are.
+stimuli are in and how many there are. A set of segment references,
+such as VGGSound or AudioSet, holds no stimulus files; each of its
+rows is one segment, named by ``source_ref``.
 """
 
 import pytest
@@ -135,4 +137,56 @@ def test_a_set_without_a_category_column_is_refused(tmp_path):
     )
 
     with pytest.raises(ValueError, match="category.*events_train.tsv"):
+        set_categories(tmp_path)
+
+
+def test_an_index_set_counts_its_segments(tmp_path):
+    """A set of segment references holds no stimulus files: each row
+    counts as one segment of each of its categories, named by its
+    ``source_ref``, with an empty directory."""
+    _write_events(
+        tmp_path,
+        "events_eval.tsv",
+        [
+            ("vid-a@0.000-10.000", f"Music{CATEGORY_SEPARATOR}Speech"),
+            ("vid-b@30.000-40.000", "Music"),
+        ],
+        columns=("source_ref", "category"),
+    )
+
+    assert set_categories(tmp_path) == [
+        {"category": "Music", "directory": "", "stimuli": 2},
+        {"category": "Speech", "directory": "", "stimuli": 1},
+    ]
+
+
+def test_a_segment_listed_by_two_events_files_counts_once(tmp_path):
+    """A segment named by two events files of an index set is one
+    segment."""
+    for name in ("events_balanced_train.tsv", "events_unbalanced_train.tsv"):
+        _write_events(
+            tmp_path,
+            name,
+            [("vid-a@0.000-10.000", "Music")],
+            columns=("source_ref", "category"),
+        )
+
+    assert set_categories(tmp_path) == [
+        {"category": "Music", "directory": "", "stimuli": 1},
+    ]
+
+
+def test_rows_naming_neither_a_stimulus_nor_a_segment_are_refused(tmp_path):
+    """An events file with neither ``stim_file`` nor ``source_ref``
+    raises a ``ValueError`` naming both columns and the file."""
+    _write_events(
+        tmp_path,
+        "events_train.tsv",
+        [("a", "tench")],
+        columns=("identifier", "category"),
+    )
+
+    with pytest.raises(
+        ValueError, match="stim_file.*source_ref.*events_train.tsv"
+    ):
         set_categories(tmp_path)
