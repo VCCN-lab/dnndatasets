@@ -130,8 +130,8 @@ same weight when a loss is averaged over the batch.
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 3 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/balanced/ds-digiface1m72_subset-1_ids-3_fpc-5
-    [INFO] digiface1m72: Citation files written to <data>/balanced/ds-digiface1m72_subset-1_ids-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/balanced/ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85
+    [INFO] digiface1m72: Citation files written to <data>/balanced/ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -186,14 +186,14 @@ leaves out the first part's identities.
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 2 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/majority/ds-digiface1m72_subset-1_ids-2_fpc-5
-    [INFO] digiface1m72: Citation files written to <data>/majority/ds-digiface1m72_subset-1_ids-2_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/majority/ds-digiface1m72_subset-1_ids-2_fpc-5_seed-42_id-74738fad
+    [INFO] digiface1m72: Citation files written to <data>/majority/ds-digiface1m72_subset-1_ids-2_fpc-5_seed-42_id-74738fad/sourcedata/citation; see README.txt there for how to cite this dataset
     [INFO] digiface1m72: Updated config to reflect downloaded subsets: [1]
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 2 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/minority/ds-digiface1m72_subset-1_ids-2_fpc-2
-    [INFO] digiface1m72: Citation files written to <data>/minority/ds-digiface1m72_subset-1_ids-2_fpc-2/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/minority/ds-digiface1m72_subset-1_ids-2_fpc-2_seed-43_id-f58011c2
+    [INFO] digiface1m72: Citation files written to <data>/minority/ds-digiface1m72_subset-1_ids-2_fpc-2_seed-43_id-f58011c2/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -253,7 +253,7 @@ appear in only one part each.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.875 seconds)
+   **Total running time of the script:** (0 minutes 3.461 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface_imbalanced.py:

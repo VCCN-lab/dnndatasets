@@ -102,7 +102,7 @@ which ones you get; it defaults to 42.
 
  .. code-block:: none
 
-    Set: ds-hmdb51_cat-3_cpc-2
+    Set: ds-hmdb51_cat-3_cpc-2_seed-42_id-5f0f1c85
     Classes drawn: ['jump', 'laugh', 'pour']
     Clips: 6
 
@@ -128,7 +128,7 @@ archive.
     events = load_events(first)
 
     print(f"Columns: {list(events.columns)}")
-    for name, group in events.groupby("class_name"):
+    for name, group in events.groupby("category"):
         print(f"  {name:12s} label {group['label'].iloc[0]}, "
               f"{len(group)} clips")
     print(f"First source_ref: {events['source_ref'].iloc[0]}")
@@ -141,7 +141,7 @@ archive.
 
  .. code-block:: none
 
-    Columns: ['identity_folder', 'label', 'class_name', 'split', 'database', 'stim_file', 'clip', 'source_ref']
+    Columns: ['identity_folder', 'label', 'category', 'split', 'database', 'stim_file', 'clip', 'source_ref']
       jump         label 0, 2 clips
       laugh        label 1, 2 clips
       pour         label 2, 2 clips
@@ -254,7 +254,7 @@ are drawn, so the second set holds two other clips of every class.
 
  .. code-block:: none
 
-    Second set: ds-hmdb51_cat-3_cpc-2, 6 clips
+    Second set: ds-hmdb51_cat-3_cpc-2_seed-42_id-126607cd, 6 clips
     Clips shared with the first set: 0
 
 
@@ -263,7 +263,7 @@ are drawn, so the second set holds two other clips of every class.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.635 seconds)
+   **Total running time of the script:** (0 minutes 12.094 seconds)
 
 
 .. _sphx_glr_download_auto_examples_video_plot_hmdb51_classes.py:

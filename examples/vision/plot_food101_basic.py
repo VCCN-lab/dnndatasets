@@ -77,8 +77,10 @@ print(
 # %%
 # Set layout
 # ----------
-# The directory name, ``ds-food101_split-train_cat-3_fpc-5``, records
-# the split, the number of categories and the images per category.
+# The directory name,
+# ``ds-food101_split-train_cat-3_fpc-5_seed-42_id-<id>``, records the
+# split, the number of categories, the images per category and the
+# seed, and ends with an id of the request.
 # :func:`~dnndatasets.api.dataset_tree` prints the layout every dataset
 # shares: the images under ``stimuli/<split>/<category>/``, one events
 # file per split, the citation files under ``sourcedata/``,
@@ -107,7 +109,7 @@ print(f"Rows: {len(events)}")
 # Images per category
 # -------------------
 # ``files_per_category`` applies to every category, so each one holds
-# five images. ``class_name`` spells the category with spaces:
+# five images. ``category`` spells the category with spaces:
 # ``ice_cream`` becomes ``ice cream``.
 
 counts = events["identity_folder"].value_counts().sort_index()
@@ -115,4 +117,4 @@ for category, count in counts.items():
     print(f"  {category}: {count} images")
 
 print(f"\nDistinct categories: {events['identity_folder'].nunique()}")
-print(f"Human-readable names: {sorted(events['class_name'].unique())}")
+print(f"Human-readable names: {sorted(events['category'].unique())}")

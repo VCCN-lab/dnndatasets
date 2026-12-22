@@ -140,7 +140,7 @@ in ``_stream``.
 
  .. code-block:: none
 
-    Set: ds-imagenet1k_split-train+validation_cat-3_fpc-3_stream
+    Set: ds-imagenet1k_split-train+validation_cat-3_fpc-3_stream_seed-42_id-ca7a1f1d
     Splits: ['train', 'validation']
     Downloaded 18 images across 3 categories
 
@@ -167,9 +167,9 @@ the revision the set records, it locates the image in the source.
     classes_per_split = {}
     for split in result["splits"]:
         events = loader.load_events(split)
-        classes_per_split[split] = set(events["class_name"])
+        classes_per_split[split] = set(events["category"])
         print(f"\n{split}: {len(events)} images")
-        for name, count in events["class_name"].value_counts().items():
+        for name, count in events["category"].value_counts().items():
             print(f"  {name}: {count}")
         print(f"  first source_ref: {events['source_ref'].iloc[0]}")
 
@@ -228,7 +228,7 @@ Compare the categories in the events files of the two splits.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 28.155 seconds)
+   **Total running time of the script:** (0 minutes 26.994 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_imagenet1k_multisplit.py:

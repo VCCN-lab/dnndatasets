@@ -124,14 +124,14 @@ read the training split, each into a directory of its own.
     [INFO] food101: Processing train split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 10 images to <data>/ds-food101_split-train_cat-2_fpc-5
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-2_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 10 images to <data>/ds-food101_split-train_cat-2_fpc-5_seed-42_id-95d0a2ab
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-2_fpc-5_seed-42_id-95d0a2ab/sourcedata/citation; see README.txt there for how to cite this dataset
     [INFO] food101: Loading Food-101 dataset from Hugging Face...
     [INFO] food101: Processing train split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 2 images to <data>/ds-food101_split-train_cat-1_fpc-2
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-1_fpc-2/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 2 images to <data>/ds-food101_split-train_cat-1_fpc-2_seed-42_id-28cb5551
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-1_fpc-2_seed-42_id-28cb5551/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -174,8 +174,8 @@ The control holds the same three categories at five images each.
     [INFO] food101: Processing train split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 15 images to <data>/ds-food101_split-train_cat-3_fpc-5
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 15 images to <data>/ds-food101_split-train_cat-3_fpc-5_seed-42_id-037667b4
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-3_fpc-5_seed-42_id-037667b4/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -195,7 +195,7 @@ category for every two of the minority one.
 
     ratios = {}
     for name, events in (("Skewed", skewed), ("Balanced", balanced)):
-        counts = events["class_name"].value_counts().sort_index()
+        counts = events["category"].value_counts().sort_index()
         ratios[name] = counts.max() / counts.min()
         print(f"\n{name}: {len(events)} images")
         for category, count in counts.items():
@@ -236,7 +236,7 @@ category for every two of the minority one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.031 seconds)
+   **Total running time of the script:** (0 minutes 7.343 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_food101_imbalanced.py:

@@ -68,7 +68,7 @@ print(f"Downloaded {result['num_clips']} clips "
 events = load_events(dataset_dir)
 
 print(f"\nColumns: {list(events.columns)}")
-for label, group in events.groupby("class_name"):
+for label, group in events.groupby("category"):
     print(f"  {label:16s} label {group['label'].iloc[0]}, "
           f"{len(group)} clips")
 

@@ -101,10 +101,10 @@ for name, dataset_dir in (("Train", train_dir), ("Held out", test_dir)):
     events = load_events(dataset_dir, split="validation")
     classes[name] = set(events["synset_id"])
     print(f"\n{name}: {dataset_dir.name}, {len(events)} images")
-    for class_name, count in (
-        events["class_name"].value_counts().sort_index().items()
+    for category, count in (
+        events["category"].value_counts().sort_index().items()
     ):
-        print(f"  {class_name}: {count}")
+        print(f"  {category}: {count}")
 
 print(f"\nShared synsets: {sorted(classes['Train'] & classes['Held out'])}")
 

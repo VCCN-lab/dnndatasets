@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:10.799** total execution time for 2 files **from auto_examples/records**:
+**00:09.677** total execution time for 2 files **from auto_examples/records**:
 
 .. container::
 
@@ -33,8 +33,8 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_auto_examples_records_plot_diagnostics_comparison.py` (``plot_diagnostics_comparison.py``)
-     - 00:05.796
+     - 00:05.341
      - 0.0
    * - :ref:`sphx_glr_auto_examples_records_plot_provenance_version_control.py` (``plot_provenance_version_control.py``)
-     - 00:05.003
+     - 00:04.337
      - 0.0

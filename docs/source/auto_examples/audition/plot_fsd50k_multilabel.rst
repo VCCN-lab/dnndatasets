@@ -138,8 +138,8 @@ class of the dataset.
 
  .. code-block:: none
 
-    [INFO] fsd50k: Citation files written to <data>/ds-fsd50k_split-eval_cat-3_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
-    Set: ds-fsd50k_split-eval_cat-3_fpc-3
+    [INFO] fsd50k: Citation files written to <data>/ds-fsd50k_split-eval_cat-3_fpc-3_seed-42_id-571fc347/sourcedata/citation; see README.txt there for how to cite this dataset
+    Set: ds-fsd50k_split-eval_cat-3_fpc-3_seed-42_id-571fc347
     Clips written: 9
     Clips per split: {'eval': 9}
     Vocabulary: 200 classes
@@ -147,26 +147,27 @@ class of the dataset.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-93
+.. GENERATED FROM PYTHON SOURCE LINES 85-94
 
 Events file
 -----------
 The published ground truth separates labels with commas. The events
-file separates them with semicolons, as in every multi-valued column
-dnndatasets writes. The row printed is the clip with the most labels.
+file holds them in ``category`` and separates them with semicolons,
+as in every multi-valued column dnndatasets writes. The row printed
+is the clip with the most labels.
 The ground truth also gives a clip the ontology classes above its
 own: a clip labeled ``Meow`` also carries ``Cat``,
 ``Domestic_animals_and_pets`` and ``Animal``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-102
+.. GENERATED FROM PYTHON SOURCE LINES 94-103
 
 .. code-block:: Python
 
 
     events = load_events(dataset_dir, split="eval")
-    labels = events["labels"].str.split(";")
+    labels = events["category"].str.split(";")
 
-    most_labeled = events.loc[labels.str.len().idxmax(), "labels"]
+    most_labeled = events.loc[labels.str.len().idxmax(), "category"]
 
     print(f"Events columns: {list(events.columns)}")
     print(f"\nA multi-label row reads:\n  {most_labeled}")
@@ -179,7 +180,7 @@ own: a clip labeled ``Meow`` also carries ``Cat``,
 
  .. code-block:: none
 
-    Events columns: ['split', 'stim_file', 'channels', 'duration_s', 'filename', 'labels', 'sample_rate', 'source_ref', 'stim_id']
+    Events columns: ['category', 'split', 'stim_file', 'channels', 'duration_s', 'filename', 'sample_rate', 'source_ref', 'stim_id']
 
     A multi-label row reads:
       Applause;Female_singing;Male_singing;Keyboard_(musical);Bell;Drum;Drum_kit;Musical_instrument;Music;Percussion;Human_group_actions;Singing;Human_voice
@@ -187,13 +188,13 @@ own: a clip labeled ``Meow`` also carries ``Cat``,
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-106
+.. GENERATED FROM PYTHON SOURCE LINES 104-107
 
 Labels per clip
 ---------------
 The number of labels on each clip in the set.
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-111
+.. GENERATED FROM PYTHON SOURCE LINES 107-112
 
 .. code-block:: Python
 
@@ -219,7 +220,7 @@ The number of labels on each clip in the set.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-117
+.. GENERATED FROM PYTHON SOURCE LINES 113-118
 
 Label frequencies
 -----------------
@@ -227,7 +228,7 @@ Every label on the clips in the set, with the number of clips it
 labels. Each selected category labels at least three clips; the
 other labels came along with the clips kept for them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 117-125
+.. GENERATED FROM PYTHON SOURCE LINES 118-126
 
 .. code-block:: Python
 
@@ -287,7 +288,7 @@ other labels came along with the clips kept for them.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.724 seconds)
+   **Total running time of the script:** (0 minutes 0.403 seconds)
 
 
 .. _sphx_glr_download_auto_examples_audition_plot_fsd50k_multilabel.py:

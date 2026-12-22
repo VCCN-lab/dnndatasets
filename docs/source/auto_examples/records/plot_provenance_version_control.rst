@@ -116,9 +116,9 @@ names the splits and sizes them, so leave ``splits`` unset.
     [INFO] food101: Processing test split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 12 images to <data>/ds-food101_split-train+test_cat-3_fpc-4
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train+test_cat-3_fpc-4/sourcedata/citation; see README.txt there for how to cite this dataset
-    Built 12 images in ds-food101_split-train+test_cat-3_fpc-4
+    [INFO] food101: Successfully downloaded 12 images to <data>/ds-food101_split-train+test_cat-3_fpc-4_seed-42_id-52575e9e
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train+test_cat-3_fpc-4_seed-42_id-52575e9e/sourcedata/citation; see README.txt there for how to cite this dataset
+    Built 12 images in ds-food101_split-train+test_cat-3_fpc-4_seed-42_id-52575e9e
 
 
 
@@ -252,7 +252,7 @@ the history with git.
 
 
     Commit:
-    73540f3 Add stimulus set built with dnndatasets 0.1.0
+    0d5e6c5 Add stimulus set built with dnndatasets 0.1.0
 
     The commit message records the configuration:
       Add stimulus set built with dnndatasets 0.1.0
@@ -316,7 +316,7 @@ symlinks.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.003 seconds)
+   **Total running time of the script:** (0 minutes 4.337 seconds)
 
 
 .. _sphx_glr_download_auto_examples_records_plot_provenance_version_control.py:

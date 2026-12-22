@@ -106,12 +106,12 @@ for split in loader.info.available_splits:
 merged = pd.concat(
     loader.load_events(split) for split in loader.info.available_splits
 )
-mapping = merged[["identity_folder", "label", "class_name"]]
+mapping = merged[["identity_folder", "label", "category"]]
 mapping = mapping.drop_duplicates()
 
 print(f"\nCategories present in both splits: {len(mapping)}")
 for _, row in mapping.sort_values("identity_folder").iterrows():
     print(
         f"  {row['identity_folder']} -> label {row['label']}, "
-        f"{row['class_name']}"
+        f"{row['category']}"
     )

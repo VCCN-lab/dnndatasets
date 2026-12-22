@@ -141,9 +141,9 @@ One call reads both splits. The set's directory name joins them as
     [INFO] food101: Processing test split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 30 images to <data>/ds-food101_split-train+test_cat-5_fpc-3
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train+test_cat-5_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
-    Set: ds-food101_split-train+test_cat-5_fpc-3
+    [INFO] food101: Successfully downloaded 30 images to <data>/ds-food101_split-train+test_cat-5_fpc-3_seed-42_id-cf7abcd7
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train+test_cat-5_fpc-3_seed-42_id-cf7abcd7/sourcedata/citation; see README.txt there for how to cite this dataset
+    Set: ds-food101_split-train+test_cat-5_fpc-3_seed-42_id-cf7abcd7
     Downloaded 30 images across 5 categories
 
 
@@ -185,7 +185,7 @@ the count is per split, not shared between them.
     Splits: ['test', 'train']
 
     events_test.tsv: 15 rows
-      columns: ['identity_folder', 'label', 'class_name', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
+      columns: ['identity_folder', 'label', 'category', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
       011_caesar_salad: 3
       021_chocolate_cake: 3
       040_french_fries: 3
@@ -193,7 +193,7 @@ the count is per split, not shared between them.
       093_steak: 3
 
     events_train.tsv: 15 rows
-      columns: ['identity_folder', 'label', 'class_name', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
+      columns: ['identity_folder', 'label', 'category', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
       011_caesar_salad: 3
       021_chocolate_cake: 3
       040_french_fries: 3
@@ -219,14 +219,14 @@ files again.
     merged = pd.concat(
         loader.load_events(split) for split in loader.info.available_splits
     )
-    mapping = merged[["identity_folder", "label", "class_name"]]
+    mapping = merged[["identity_folder", "label", "category"]]
     mapping = mapping.drop_duplicates()
 
     print(f"\nCategories present in both splits: {len(mapping)}")
     for _, row in mapping.sort_values("identity_folder").iterrows():
         print(
             f"  {row['identity_folder']} -> label {row['label']}, "
-            f"{row['class_name']}"
+            f"{row['category']}"
         )
 
 
@@ -250,7 +250,7 @@ files again.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.455 seconds)
+   **Total running time of the script:** (0 minutes 3.892 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_food101_multisplit.py:

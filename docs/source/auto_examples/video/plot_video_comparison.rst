@@ -103,9 +103,9 @@ B holds riding.
 
  .. code-block:: none
 
-    [INFO] hmdb51: Citation files written to <data>/ds-hmdb51_cat-2_cpc-2/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] hmdb51: Citation files written to <data>/ds-hmdb51_cat-2_cpc-2_seed-42_id-3d1b22ba/sourcedata/citation; see README.txt there for how to cite this dataset
     ['wave', 'clap']: 4 clips
-    [INFO] hmdb51: Citation files written to <data>/ds-hmdb51_cat-2_cpc-2/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] hmdb51: Citation files written to <data>/ds-hmdb51_cat-2_cpc-2_seed-42_id-65b07700/sourcedata/citation; see README.txt there for how to cite this dataset
     ['ride_horse', 'ride_bike']: 4 clips
 
 
@@ -275,7 +275,7 @@ violins are narrow, and the points show each clip.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.062 seconds)
+   **Total running time of the script:** (0 minutes 10.156 seconds)
 
 
 .. _sphx_glr_download_auto_examples_video_plot_video_comparison.py:

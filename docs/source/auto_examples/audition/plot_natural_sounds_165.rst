@@ -138,7 +138,7 @@ selected supercategories as ``super-2``.
 
  .. code-block:: none
 
-    [INFO] natural-sounds-165: Citation files written to <data>/ds-natural-sounds-165_super-2/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] natural-sounds-165: Citation files written to <data>/ds-natural-sounds-165_super-2_id-afe94d4f/sourcedata/citation; see README.txt there for how to cite this dataset
 
     Downloaded 34 stimuli
 
@@ -150,8 +150,8 @@ selected supercategories as ``super-2``.
 Events file
 -----------
 The events file has one row per stimulus, with its category from the
-published assignment. The set has no splits, so you read its one
-events file, ``events_all.tsv``, as the split ``all``.
+published assignment in ``category``. The set has no splits, so you
+read its one events file, ``events_all.tsv``, as the split ``all``.
 
 .. GENERATED FROM PYTHON SOURCE LINES 73-81
 
@@ -162,7 +162,7 @@ events file, ``events_all.tsv``, as the split ``all``.
 
     print(f"\nColumns: {list(events.columns)}")
     print("\nPer category:")
-    for category, count in events["supercategory"].value_counts().items():
+    for category, count in events["category"].value_counts().items():
         print(f"  {category}: {count} stimuli")
 
 
@@ -174,7 +174,7 @@ events file, ``events_all.tsv``, as the split ``all``.
  .. code-block:: none
 
 
-    Columns: ['stim_file', 'channels', 'duration_s', 'filename', 'sample_rate', 'source_ref', 'stim_id', 'supercategory']
+    Columns: ['category', 'stim_file', 'channels', 'duration_s', 'filename', 'sample_rate', 'source_ref', 'stim_id']
 
     Per category:
       Music: 24 stimuli
@@ -198,7 +198,7 @@ Each stimulus is a two-second clip, and all share one sample rate.
     print(f"Durations (s): {sorted(events['duration_s'].unique().tolist())}")
     print("\nFirst few stimuli:")
     for _, row in events.head(5).iterrows():
-        print(f"  {row['supercategory']:10s} {row['stim_id']}")
+        print(f"  {row['category']:10s} {row['stim_id']}")
 
 
 
@@ -224,7 +224,7 @@ Each stimulus is a two-second clip, and all share one sample rate.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.673 seconds)
+   **Total running time of the script:** (0 minutes 0.460 seconds)
 
 
 .. _sphx_glr_download_auto_examples_audition_plot_natural_sounds_165.py:

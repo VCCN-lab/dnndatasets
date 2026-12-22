@@ -179,7 +179,7 @@ of categories as ``cat-16``.
 
     for group, dataset_dir in group_dirs.items():
         events = load_events(dataset_dir, split="validation")
-        names = sorted(events["class_name"].unique())
+        names = sorted(events["category"].unique())
         print(f"\n{group}: {dataset_dir.name}")
         print(f"  {len(events)} images across {len(names)} categories")
         print(f"  first categories: {names[:4]}")
@@ -193,11 +193,11 @@ of categories as ``cat-16``.
  .. code-block:: none
 
 
-    fish: ds-imagenet1k_split-validation_group-fish_cat-16_fpc-2_stream
+    fish: ds-imagenet1k_split-validation_group-fish_cat-16_fpc-2_stream_seed-42_id-61284afd
       32 images across 16 categories
       first categories: ['anemone fish', 'barracouta, snoek', 'coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch', 'eel']
 
-    tools: ds-imagenet1k_split-validation_group-tools_cat-14_fpc-2_stream
+    tools: ds-imagenet1k_split-validation_group-tools_cat-14_fpc-2_stream_seed-42_id-3e7ae70d
       28 images across 14 categories
       first categories: ['can opener, tin opener', 'chain saw, chainsaw', 'cleaver, meat cleaver, chopper', 'corkscrew, bottle screw']
 
@@ -291,7 +291,7 @@ comparison between the groups also compares that feature.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 35.212 seconds)
+   **Total running time of the script:** (0 minutes 35.612 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_imagenet1k_semantic.py:

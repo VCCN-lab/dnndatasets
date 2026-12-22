@@ -104,9 +104,9 @@ print(f"Rows: {len(events)}")
 # Images per category
 # -------------------
 # ``files_per_category`` applies to every category, so each one holds
-# three images. ``class_name`` is the class name ImageNet publishes,
+# three images. ``category`` is the class name ImageNet publishes,
 # synonyms included.
 
-counts = events.groupby(["synset_id", "class_name"]).size()
+counts = events.groupby(["synset_id", "category"]).size()
 for (synset, name), count in counts.items():
     print(f"  {synset} {name}: {count} images")

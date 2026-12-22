@@ -68,14 +68,14 @@ print(f"\nDownloaded {result['num_samples']} stimuli")
 # Events file
 # -----------
 # The events file has one row per stimulus, with its category from the
-# published assignment. The set has no splits, so you read its one
-# events file, ``events_all.tsv``, as the split ``all``.
+# published assignment in ``category``. The set has no splits, so you
+# read its one events file, ``events_all.tsv``, as the split ``all``.
 
 events = load_events(dataset_dir)
 
 print(f"\nColumns: {list(events.columns)}")
 print("\nPer category:")
-for category, count in events["supercategory"].value_counts().items():
+for category, count in events["category"].value_counts().items():
     print(f"  {category}: {count} stimuli")
 
 # %%
@@ -87,4 +87,4 @@ print(f"\nSample rates: {sorted(events['sample_rate'].unique().tolist())}")
 print(f"Durations (s): {sorted(events['duration_s'].unique().tolist())}")
 print("\nFirst few stimuli:")
 for _, row in events.head(5).iterrows():
-    print(f"  {row['supercategory']:10s} {row['stim_id']}")
+    print(f"  {row['category']:10s} {row['stim_id']}")
