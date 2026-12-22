@@ -22,6 +22,10 @@ from typing import Any, Dict, List, Optional, Tuple
 #: What an events row calls the stimulus it describes.
 COLUMN = "stim_file"
 
+#: What an events row of a set of segment references, which holds no
+#: stimulus files, calls the segment it describes.
+SEGMENT_COLUMN = "source_ref"
+
 #: What a split's events file is called.
 PATTERN = "events_*.tsv"
 
@@ -114,7 +118,9 @@ def set_categories(dataset_dir: Any) -> List[Dict[str, Any]]:
     below ``stimuli/``, without the split directory a set with splits
     writes first, and with how many stimuli it has there. A stimulus
     with several categories counts for each, and a stimulus named by
-    several events files counts once.
+    several events files counts once. A set of segment references,
+    whose rows name no stimulus file, counts each segment by its
+    :data:`SEGMENT_COLUMN` under an empty directory.
 
     Parameters
     ----------
@@ -132,37 +138,63 @@ def set_categories(dataset_dir: Any) -> List[Dict[str, Any]]:
     ------
     ValueError
         If an events file has no :data:`CATEGORY_COLUMN`, as in a set
-        written before every dataset recorded its categories there.
+        written before every dataset recorded its categories there, or
+        neither :data:`COLUMN` nor :data:`SEGMENT_COLUMN`.
     """
     stimuli: Dict[Tuple[str, str], set] = {}
     for events in events_files(dataset_dir):
-        split = _split_of(events)
-        for stim_file, categories in _category_rows(events):
-            directory = _category_directory(stim_file, split)
+        for name, directory, categories in _category_rows(events):
             for category in categories:
                 key = (category, directory)
-                stimuli.setdefault(key, set()).add(stim_file)
+                stimuli.setdefault(key, set()).add(name)
     return [
         {"category": category, "directory": directory, "stimuli": len(files)}
         for (category, directory), files in sorted(stimuli.items())
     ]
 
 
-def _category_rows(events: Path) -> List[Tuple[str, List[str]]]:
-    """Each row's stimulus and categories, refusing a file without
-    :data:`CATEGORY_COLUMN`."""
+def _category_rows(events: Path) -> List[Tuple[str, str, List[str]]]:
+    """Each row's stimulus or segment, directory and categories,
+    refusing a file without :data:`CATEGORY_COLUMN`."""
+    split = _split_of(events)
     with open(events, newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
-        if CATEGORY_COLUMN not in (reader.fieldnames or []):
+        columns = reader.fieldnames or []
+        if CATEGORY_COLUMN not in columns:
             raise ValueError(
                 f"The {CATEGORY_COLUMN!r} column is missing from "
                 f"{events.name} in {events.parent}; the set was written "
                 f"before every dataset recorded its categories there."
             )
+        column = _name_column(events, columns)
         return [
-            (row[COLUMN], _categories_of(row[CATEGORY_COLUMN]))
+            (
+                row[column],
+                _row_directory(row[column], column, split),
+                _categories_of(row[CATEGORY_COLUMN]),
+            )
             for row in reader
         ]
+
+
+def _name_column(events: Path, columns: List[str]) -> str:
+    """The column naming each row's stimulus, or its segment in a set
+    of segment references."""
+    for column in (COLUMN, SEGMENT_COLUMN):
+        if column in columns:
+            return column
+    raise ValueError(
+        f"Neither {COLUMN!r} nor {SEGMENT_COLUMN!r} is a column of "
+        f"{events.name} in {events.parent}; each row has to name its "
+        f"stimulus or its segment."
+    )
+
+
+def _row_directory(name: str, column: str, split: Optional[str]) -> str:
+    """The category directory of a stimulus; empty for a segment."""
+    if column != COLUMN:
+        return ""
+    return _category_directory(name, split)
 
 
 def _categories_of(value: str) -> List[str]:

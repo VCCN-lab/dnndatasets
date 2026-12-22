@@ -27,7 +27,9 @@ Reading a set
 - ``set_categories(dataset_dir)`` reports the categories a set holds,
   each with the directory its stimuli are in below ``stimuli/`` and
   their number, read from the ``category`` column of the events files;
-  a set without that column is refused
+  a set without that column is refused. In VGGSound and AudioSet,
+  which hold segment references and no stimulus files, each segment
+  is counted by its ``source_ref`` under an empty directory
 
 Naming
 ------
