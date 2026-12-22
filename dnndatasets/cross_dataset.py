@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from importlib import import_module
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 import pandas as pd
 from .registry import list_available_datasets, _global_registry
@@ -484,7 +484,8 @@ class MultiDatasetDownloader:
         ------
         ValueError
             If no categories were added with ``add_category`` or
-            ``add_search_results``.
+            ``add_search_results``, or a source events file has no
+            ``category`` column.
         FileNotFoundError
             If a source dataset has no events file for a requested
             split, or lists a stimulus that is not on disk.
@@ -645,7 +646,8 @@ class MultiDatasetDownloader:
 
         Each merged category, a (dataset, category) pair, receives one
         label, the same in every split, numbered in the order the
-        categories are first met.
+        categories are first met. The events files of every source are
+        read and checked before the first stimulus is copied.
 
         Returns
         -------
@@ -657,17 +659,13 @@ class MultiDatasetDownloader:
         FileNotFoundError
             If a source dataset has no events file for a split, or a
             stimulus it lists is not on disk.
+        ValueError
+            If a source events file has no ``category`` column.
         """
         total_files = 0
         labels: Dict[str, int] = {}
-        for dataset_name in dataset_names:
-            source_dir = Path(
-                self.download_results[dataset_name]["dataset_dir"]
-            )
-            events_by_split = {
-                split: _read_source_events(dataset_name, source_dir, split)
-                for split in splits
-            }
+        sources = self._read_sources(dataset_names, splits)
+        for dataset_name, (source_dir, events_by_split) in sources.items():
             self._log(f"Merging {dataset_name}...")
 
             for split, events in events_by_split.items():
@@ -690,6 +688,32 @@ class MultiDatasetDownloader:
                     )
                     total_files += 1
         return total_files
+
+    def _read_sources(
+        self, dataset_names: List[str], splits: List[str]
+    ) -> Dict[str, Tuple[Path, Dict[str, pd.DataFrame]]]:
+        """Each source's directory and its events table per split.
+
+        Raises
+        ------
+        FileNotFoundError
+            If a source dataset has no events file for a split.
+        ValueError
+            If a source events file has no ``category`` column.
+        """
+        sources = {}
+        for dataset_name in dataset_names:
+            source_dir = Path(
+                self.download_results[dataset_name]["dataset_dir"]
+            )
+            sources[dataset_name] = (
+                source_dir,
+                {
+                    split: _read_source_events(dataset_name, source_dir, split)
+                    for split in splits
+                },
+            )
+        return sources
 
     def _merge_datasets(
         self, splits: Union[str, List[str]], request: Dict
@@ -778,6 +802,8 @@ def _read_source_events(
     ------
     FileNotFoundError
         If the source dataset has no events file for the split.
+    ValueError
+        If the events file has no ``category`` column.
     """
     events_file = source_dir / f"events_{split}.tsv"
     if not events_file.exists():
@@ -785,9 +811,14 @@ def _read_source_events(
             f"{dataset_name} has no events file for split "
             f"{split!r}: {events_file}"
         )
-
-    # Load events
-    return pd.read_csv(events_file, sep="\t")
+    events = pd.read_csv(events_file, sep="\t")
+    if CATEGORY_COLUMN not in events.columns:
+        raise ValueError(
+            f"The {CATEGORY_COLUMN!r} column is missing from "
+            f"{dataset_name}'s {events_file.name} in {source_dir}; a "
+            f"merged set records the category of every stimulus there."
+        )
+    return events
 
 
 def _copy_stimulus(source_stim: Path, target_dir: Path) -> None:
@@ -833,8 +864,7 @@ def _merged_event_entry(
     # Add optional columns if present
     if "synset_id" in row:
         event_entry["synset_id"] = row["synset_id"]
-    if CATEGORY_COLUMN in row:
-        event_entry[CATEGORY_COLUMN] = row[CATEGORY_COLUMN]
+    event_entry[CATEGORY_COLUMN] = row[CATEGORY_COLUMN]
 
     return event_entry
 

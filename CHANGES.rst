@@ -17,7 +17,9 @@ Events files
 - ``create_events_files`` takes ``category_original_name`` and refuses
   a row naming no category; several categories of one stimulus are
   separated by ``events.CATEGORY_SEPARATOR``
-- A merged set carries the ``category`` of its source rows
+- A merged set carries the ``category`` of its source rows, and a
+  merge refuses a source whose events file has no ``category``
+  column before copying any stimulus
 
 Reading a set
 -------------
