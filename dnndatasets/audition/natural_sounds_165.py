@@ -122,6 +122,11 @@ NS165_DURATION_S = 2.0
 NS165_SAMPLE_RATE = 20000
 NS165_HOMEPAGE = "http://mcdermottlab.mit.edu/svnh/Natural-Sound/Stimuli.html"
 
+#: What the published assignment, ``category_labels.csv``, calls a
+#: stimulus's category.
+CATEGORY_ORIGINAL_NAME = "category"
+
+
 #: Natural-Sounds-165 selects supercategories and the clips of each,
 #: where a generic configuration counts categories and files.
 _RENAMES = {
@@ -220,6 +225,9 @@ class NaturalSounds165Downloader(BaseDatasetDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = NaturalSounds165SubsetConfig
+
+    #: What the published assignment calls a stimulus's category.
+    category_original_name = CATEGORY_ORIGINAL_NAME
 
     subset_config_renames = _RENAMES
 
@@ -353,7 +361,7 @@ class NaturalSounds165Downloader(BaseDatasetDownloader):
                     "stim_id": wav.stem,
                     "filename": wav.name,
                     "source_ref": wav.name,
-                    "supercategory": supercategory,
+                    "category": supercategory,
                     "duration_s": round(duration_s, 4),
                     "sample_rate": sr,
                     "channels": channels,
@@ -584,14 +592,15 @@ def _write_ns165_events(
     dataset_dir : Path
         Dataset root.
     events : List[Dict[str, Any]]
-        Events rows, sorted in place by supercategory and stimulus.
+        Events rows, sorted in place by category and stimulus.
     """
-    events.sort(key=lambda r: (r["supercategory"], r["stim_id"]))
+    events.sort(key=lambda r: (r["category"], r["stim_id"]))
     create_events_files(
         dataset_dir=dataset_dir,
         split="all",
         events_data=events,
         metadata=_ns165_events_metadata(),
+        category_original_name=CATEGORY_ORIGINAL_NAME,
     )
 
 
@@ -691,14 +700,14 @@ def _ns165_events_metadata() -> Dict[str, Dict[str, str]]:
             "Description": "Audio filename within the supercategory folder.",
             "LongName": "Audio Filename",
         },
-        "supercategory": {
+        "category": {
             "Description": (
                 "Category listeners assigned the sound to in "
                 "Norman-Haignere et al. (2015), as the published "
                 "assignment spells it: one of "
                 f"{', '.join(NS165_SUPERCATEGORIES)}."
             ),
-            "LongName": "Supercategory",
+            "LongName": "Category",
         },
         "duration_s": {
             "Description": "Clip duration in seconds.",

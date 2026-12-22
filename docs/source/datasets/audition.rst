@@ -329,7 +329,7 @@ Output structure
 Audition datasets are written in the same BIDS-like layout as the
 vision datasets, with audio files under ``stimuli/`` and one events
 file per split, ``events_<split>.tsv``, describing each clip. FSD50K
-events carry ``stim_id``, ``filename``, ``labels``, ``split``,
+events carry ``stim_id``, ``filename``, ``category``, ``split``,
 ``duration_s``, ``sample_rate``, ``channels``, ``stim_file`` and
 ``source_ref``. ESC-50 writes one events file per fold,
 ``events_fold-<n>.tsv``, and Natural-Sounds-165 one for the whole

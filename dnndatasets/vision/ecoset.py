@@ -160,7 +160,7 @@ def category_label_mapping(categories: Sequence[str]) -> Dict[str, int]:
     selected categories only. Sorting by the directory name keeps
     ecoset's own order among them, but a label's value depends on the
     selection: the same category can carry different labels in
-    subsets of different sizes. ``class_name`` and ``identity_folder``
+    subsets of different sizes. ``category`` and ``identity_folder``
     name a category the same way in every subset.
     """
     return {name: index for index, name in enumerate(sorted(categories))}
@@ -312,9 +312,9 @@ def ecoset_events_metadata() -> Dict[str, Dict[str, str]]:
             ),
             "LongName": "Class Label",
         },
-        "class_name": {
+        "category": {
             "Description": "Category name without its numeric prefix.",
-            "LongName": "Class Name",
+            "LongName": "Category",
         },
         "split": {
             "Description": "Published split: train, val or test.",
@@ -379,7 +379,7 @@ def _write_entries(
                 "source_ref": entry.name,
                 "identity_folder": category,
                 "label": labels[category],
-                "class_name": _class_name(category),
+                "category": _class_name(category),
                 "split": split,
                 "image": filename,
                 "database": "ecoset",
@@ -394,6 +394,9 @@ class EcosetDownloader(BaseDatasetDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = EcosetSubsetConfig
+
+    #: What ecoset calls a stimulus's category.
+    category_original_name = "category"
 
     #: ecoset holds each category as a list before choosing, so a share
     #: of the population can be taken.
@@ -467,6 +470,7 @@ class EcosetDownloader(BaseDatasetDownloader):
                     key=lambda row: (row["identity_folder"], row["image"]),
                 ),
                 metadata=ecoset_events_metadata(),
+                category_original_name=self.category_original_name,
             )
 
         write_dataset_description(

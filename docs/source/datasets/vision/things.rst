@@ -219,8 +219,8 @@ concept and image.
    * - ``label``
      - Numbers the selected concepts from 0 in sorted order, so a
        concept's label depends on the selection.
-   * - ``class_name``
-     - The concept.
+   * - ``category``
+     - The concept; the sidecar's ``OriginalName`` is ``concept``.
    * - ``split``
      - ``n/a``.
    * - ``image``

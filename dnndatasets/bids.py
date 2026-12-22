@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 
-from .events import events_files
+from .events import CATEGORY_COLUMN, events_files
 from .provenance import CODE_URL, package_version
 
 
@@ -324,8 +324,15 @@ def create_events_files(
     subset_id: Optional[str] = None,
     events_data: Optional[List[Dict]] = None,
     metadata: Optional[Dict[str, Dict[str, str]]] = None,
+    *,
+    category_original_name: str,
 ) -> Dict[str, Path]:
     """Create BIDS-style events files (JSON sidecar and TSV data).
+
+    Every row names its stimulus's category in
+    :data:`~dnndatasets.events.CATEGORY_COLUMN`, and the sidecar
+    describes that column with what the source calls it, as
+    :func:`category_description` writes it.
 
     Parameters
     ----------
@@ -340,17 +347,26 @@ def create_events_files(
         List of event dictionaries.
     metadata : Dict[str, Dict[str, str]], optional
         Column descriptions for JSON sidecar.
+    category_original_name : str
+        What the source dataset calls a stimulus's category, recorded
+        as ``OriginalName`` of the category column.
 
     Returns
     -------
     Dict[str, Path]
         Dictionary with paths to created files.
 
+    Raises
+    ------
+    ValueError
+        If a row names no category.
+
     Example:
         >>> files = create_events_files(
         ...     Path('dnndatasets/ds-digiface1m_subset-0to2000'),
         ...     split='train',
-        ...     subset_id='subset-0to2000'
+        ...     subset_id='subset-0to2000',
+        ...     category_original_name='identity',
         ... )
         >>> print(files['json'])
         dnndatasets/ds-digiface1m_subset-0to2000/events_train.json
@@ -365,17 +381,69 @@ def create_events_files(
     # Create JSON sidecar with column descriptions
     if metadata is None:
         metadata = create_events_metadata()
+    metadata = {
+        **metadata,
+        CATEGORY_COLUMN: category_description(
+            category_original_name, metadata.get(CATEGORY_COLUMN)
+        ),
+    }
+
+    if events_data is None:
+        events_data = []
+    _reject_rows_without_category(events_data)
 
     with open(json_path, "w") as f:
         json.dump(metadata, f, indent=2)
 
-    # Create TSV file with data
-    if events_data is None:
-        events_data = []
-
     _write_events_tsv(tsv_path, events_data, metadata)
 
     return {"json": json_path, "tsv": tsv_path}
+
+
+def category_description(
+    original_name: str, given: Optional[Dict[str, str]] = None
+) -> Dict[str, str]:
+    """The sidecar description of the category column.
+
+    Parameters
+    ----------
+    original_name : str
+        What the source dataset calls a stimulus's category.
+    given : dict, optional
+        A description the dataset gives the column; its
+        ``Description`` is kept.
+
+    Returns
+    -------
+    dict
+        ``LongName``, ``Description`` and ``OriginalName``.
+    """
+    description = (given or {}).get(
+        "Description",
+        "The category of the stimulus, as the source dataset assigns it",
+    )
+    return {
+        "LongName": "Category",
+        "Description": description,
+        "OriginalName": original_name,
+    }
+
+
+def _reject_rows_without_category(events_data: List[Dict]) -> None:
+    """Refuse event rows that do not name their category.
+
+    Raises
+    ------
+    ValueError
+        Naming the first such row by its position.
+    """
+    for position, event in enumerate(events_data):
+        if CATEGORY_COLUMN not in event:
+            raise ValueError(
+                f"Events row {position} names no {CATEGORY_COLUMN!r}; "
+                f"every row of an events file names its stimulus's "
+                f"category."
+            )
 
 
 def _events_columns(events_data: List[Dict]) -> List[str]:
@@ -403,7 +471,7 @@ def _events_columns(events_data: List[Dict]) -> List[str]:
         "identity_folder",
         "label",
         "synset_id",
-        "class_name",
+        CATEGORY_COLUMN,
         "split",
         "identifier",
         "image",

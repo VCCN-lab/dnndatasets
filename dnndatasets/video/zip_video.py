@@ -111,9 +111,9 @@ def video_events_metadata() -> Dict[str, Any]:
             "Description": "Numeric class label over the selected classes",
             "LongName": "Class Label",
         },
-        "class_name": {
+        "category": {
             "Description": "Class name as the source archive spells it",
-            "LongName": "Class Name",
+            "LongName": "Category",
         },
         "split": {
             "Description": (
@@ -203,6 +203,7 @@ class ZipVideoDownloader(BaseDatasetDownloader):
                 rows, key=lambda row: (row["identity_folder"], row["clip"])
             ),
             metadata=video_events_metadata(),
+            category_original_name=self.category_original_name,
         )
         write_dataset_description(
             dataset_dir,
@@ -256,7 +257,7 @@ class ZipVideoDownloader(BaseDatasetDownloader):
                     "source_ref": name,
                     "identity_folder": label,
                     "label": labels[label],
-                    "class_name": label,
+                    "category": label,
                     "split": SPLIT,
                     "clip": clip,
                     "database": self.DATABASE,

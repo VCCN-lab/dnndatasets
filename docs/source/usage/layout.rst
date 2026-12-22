@@ -329,7 +329,7 @@ The first rows of ``events_train.tsv`` in
 
    * - identity_folder
      - label
-     - class_name
+     - category
      - split
      - identifier
      - image
@@ -394,8 +394,8 @@ To read an events file as a ``pandas`` DataFrame, use ``load_events``:
    from dnndatasets.api import load_events
 
    events = load_events('ds-food101_split-train_cat-3_fpc-5', split='train')
-   print(events.groupby('class_name').size())
-   # class_name
+   print(events.groupby('category').size())
+   # category
    # ice cream    5
    # pizza        5
    # sushi        5
@@ -424,8 +424,10 @@ Each dataset writes only the columns that apply to it, listed under
      - Numeric label of the class.
    * - ``synset_id``
      - WordNet synset of the class (ImageNet-1K).
-   * - ``class_name``
-     - Human-readable class name.
+   * - ``category``
+     - The stimulus's category, a human-readable name; every dataset
+       writes it to this column. The sidecar's ``OriginalName`` says
+       what the source dataset calls it.
    * - ``split``
      - The split the stimulus belongs to; ``n/a`` in a set cut into no
        splits.
@@ -458,41 +460,43 @@ index datasets by a YouTube segment.
      - Columns
      - Values
    * - ImageNet-1K
-     - ``identity_folder``, ``label``, ``synset_id``, ``class_name``,
+     - ``identity_folder``, ``label``, ``synset_id``, ``category``,
        ``split``, ``identifier``, ``image``, ``database``,
        ``stim_file``, ``source_ref``
      - ``identity_folder`` is ``class_<label>`` (``class_0000``),
-       ``label`` the class index (0 to 999), and ``class_name`` the
+       ``label`` the class index (0 to 999), and ``category`` the
        published class name (``tench, Tinca tinca``).
    * - Food-101
-     - ``identity_folder``, ``label``, ``class_name``, ``split``,
+     - ``identity_folder``, ``label``, ``category``, ``split``,
        ``identifier``, ``image``, ``database``, ``stim_file``,
        ``source_ref``
      - ``identity_folder`` is ``<label>_<category>`` (``076_pizza``),
-       ``label`` the category index (0 to 100), and ``class_name`` the
+       ``label`` the category index (0 to 100), and ``category`` the
        category with underscores as spaces (``ice cream``).
    * - ecoset
-     - ``identity_folder``, ``label``, ``class_name``, ``split``,
+     - ``identity_folder``, ``label``, ``category``, ``split``,
        ``image``, ``database``, ``stim_file``, ``source_ref``
      - ``identity_folder`` is ecoset's directory name (``0001_man``)
-       and ``class_name`` that name without its number (``man``).
+       and ``category`` that name without its number (``man``).
        ``label`` numbers the selected categories from 0, so a category's
        label depends on the selection.
    * - THINGS
-     - ``identity_folder``, ``label``, ``class_name``, ``split``,
+     - ``identity_folder``, ``label``, ``category``, ``split``,
        ``image``, ``database``, ``stim_file``, ``source_ref``
-     - ``identity_folder`` and ``class_name`` are the concept;
+     - ``identity_folder`` and ``category`` are the concept;
        ``split`` is ``n/a``.
    * - DigiFace-1M72
-     - ``identity_folder``, ``label``, ``split``, ``identifier``,
-       ``image``, ``database``, ``stim_file``, ``source_ref``
+     - ``identity_folder``, ``label``, ``category``, ``split``,
+       ``identifier``, ``image``, ``database``, ``stim_file``,
+       ``source_ref``
      - ``identity_folder`` is ``id_<number>`` (``id_000051``), and
-       ``label`` and ``identifier`` are the identity number (``51``).
+       ``label``, ``category`` and ``identifier`` are the identity
+       number (``51``).
    * - DigiFace-1M5
-     - ``identity_folder``, ``split``, ``identifier``, ``image``,
-       ``database``, ``stim_file``, ``source_ref``
-     - ``identity_folder`` and ``identifier`` are the identity number;
-       there is no ``label`` column.
+     - ``identity_folder``, ``category``, ``split``, ``identifier``,
+       ``image``, ``database``, ``stim_file``, ``source_ref``
+     - ``identity_folder``, ``category`` and ``identifier`` are the
+       identity number; there is no ``label`` column.
    * - ESC-50
      - ``stim_file``, ``category``, ``channels``, ``duration_s``,
        ``filename``, ``fold``, ``sample_rate``, ``source_ref``,
@@ -501,15 +505,15 @@ index datasets by a YouTube segment.
        ESC-50's class index (0 to 49), and ``fold`` the published fold.
    * - FSD50K
      - ``split``, ``stim_file``, ``channels``, ``duration_s``,
-       ``filename``, ``labels``, ``sample_rate``, ``source_ref``,
+       ``filename``, ``category``, ``sample_rate``, ``source_ref``,
        ``stim_id``
-     - ``labels`` holds every label of the clip, separated by ``;``.
+     - ``category`` holds every label of the clip, separated by ``;``.
        ``split`` holds the upstream ``train``/``val`` partition for a
        ``dev`` clip, and is empty for an ``eval`` clip.
    * - Natural-Sounds-165
      - ``stim_file``, ``channels``, ``duration_s``, ``filename``,
-       ``sample_rate``, ``source_ref``, ``stim_id``, ``supercategory``
-     - ``supercategory`` is the published category (``EngSpeech``).
+       ``sample_rate``, ``source_ref``, ``stim_id``, ``category``
+     - ``category`` is the published category (``EngSpeech``).
    * - AudioSet
      - ``split``, ``category``, ``end_seconds``, ``label_ids``,
        ``source_ref``, ``start_seconds``, ``video_id``
@@ -523,9 +527,9 @@ index datasets by a YouTube segment.
        ``target`` its index (0 to 309). ``video_id`` is the YouTube
        identifier; no audio is written.
    * - HMDB51, UCF101
-     - ``identity_folder``, ``label``, ``class_name``, ``split``,
+     - ``identity_folder``, ``label``, ``category``, ``split``,
        ``database``, ``stim_file``, ``clip``, ``source_ref``
-     - ``identity_folder`` and ``class_name`` are the class directory
+     - ``identity_folder`` and ``category`` are the class directory
        of the archive (``Basketball``), ``label`` numbers the selected
        classes from 0, ``split`` is ``all`` and ``clip`` the clip's
        filename.

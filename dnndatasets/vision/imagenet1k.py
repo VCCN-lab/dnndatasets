@@ -184,9 +184,9 @@ _EVENTS_COLUMN_METADATA = {
         ),
         "LongName": "WordNet Synset ID",
     },
-    "class_name": {
+    "category": {
         "Description": ("Human-readable class name from ImageNet taxonomy"),
-        "LongName": "Class Name",
+        "LongName": "Category",
     },
 }
 
@@ -915,6 +915,9 @@ class ImageNet1KDownloader(BaseDatasetDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = ImageNet1KSubsetConfig
+
+    #: What ImageNet-1K on Hugging Face calls a stimulus's category.
+    category_original_name = "label"
 
     #: How the items of each class were chosen, set by the read that
     #: chose them and recorded in ``SubsetInfo``. Empty until a
@@ -2200,7 +2203,7 @@ class ImageNet1KDownloader(BaseDatasetDownloader):
             "identity_folder": f"class_{label:04d}",
             "label": label,
             "synset_id": plan.synset_ids[label],
-            "class_name": plan.class_names[label],
+            "category": plan.class_names[label],
         }
 
     def _read_samples(
@@ -2531,6 +2534,7 @@ class ImageNet1KDownloader(BaseDatasetDownloader):
                     split=split,
                     events_data=split_events,
                     metadata=_EVENTS_COLUMN_METADATA,
+                    category_original_name=self.category_original_name,
                 )
 
     def _cache_directory(self, config, dataset_dir):

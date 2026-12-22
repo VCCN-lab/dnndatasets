@@ -88,6 +88,7 @@ def _identity_event(member: str, identity_id: int, image_name: str):
         "stim_file": f"stimuli/{member}",
         "split": "n/a",
         "identity_folder": str(identity_id),
+        "category": str(identity_id),
     }
 
 
@@ -198,6 +199,9 @@ class DigiFace1M5Downloader(BaseDigiFaceDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = DigiFace1M5SubsetConfig
+
+    #: What DigiFace-1M calls a stimulus's category.
+    category_original_name = "identity"
 
     def get_subset_urls(self) -> Dict[int, str]:
         """Return mapping of subset numbers to download URLs.
@@ -679,6 +683,7 @@ class DigiFace1M5Downloader(BaseDigiFaceDownloader):
                         for row in events_data
                         if split is None or row["split"] == split
                     ],
+                    category_original_name=self.category_original_name,
                 )
 
     def download(self, *args, **kwargs):

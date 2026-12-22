@@ -323,7 +323,7 @@ def _write_entries(
                 "source_ref": entry.name,
                 "identity_folder": concept,
                 "label": labels[concept],
-                "class_name": concept,
+                "category": concept,
                 "split": "n/a",
                 "image": filename,
                 "database": "THINGS",
@@ -338,6 +338,9 @@ class ThingsDownloader(BaseDatasetDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = ThingsSubsetConfig
+
+    #: What THINGS calls a stimulus's category.
+    category_original_name = "concept"
 
     @property
     def edition(self) -> str:
@@ -521,5 +524,8 @@ class ThingsDownloader(BaseDatasetDownloader):
         if rows:
             rows.sort(key=lambda row: (row["identity_folder"], row["image"]))
             create_events_files(
-                dataset_dir=dataset_dir, split=None, events_data=rows
+                dataset_dir=dataset_dir,
+                split=None,
+                events_data=rows,
+                category_original_name=self.category_original_name,
             )

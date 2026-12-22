@@ -23,6 +23,9 @@ class Ucf101Downloader(ZipVideoDownloader):
     #: The configuration class this dataset selects by.
     subset_config_class = Ucf101SubsetConfig
 
+    #: What UCF101 calls a stimulus's category.
+    category_original_name = "action category"
+
     ARCHIVE_FILE = UCF101_ARCHIVE_FILE
     ARCHIVE_PREFIX = "UCF-101"
     DATABASE = "UCF101"

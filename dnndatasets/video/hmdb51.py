@@ -23,6 +23,9 @@ class Hmdb51Downloader(ZipVideoDownloader):
     #: The configuration class this dataset selects by.
     subset_config_class = Hmdb51SubsetConfig
 
+    #: What HMDB51 calls a stimulus's category.
+    category_original_name = "action category"
+
     ARCHIVE_FILE = HMDB51_ARCHIVE_FILE
     ARCHIVE_PREFIX = None
     DATABASE = "HMDB51"

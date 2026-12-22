@@ -55,6 +55,7 @@ from ..bids import (
     create_events_files,
     write_dataset_description,
 )
+from ..events import CATEGORY_SEPARATOR
 from ..naming import category_entity, fraction_entity, split_entity
 from ..provenance import generated_by, subset_info
 from ..utils import download_file_with_progress
@@ -81,7 +82,8 @@ AUDIOSET_SEGMENT_SECONDS = 10.0
 EMBEDDING_WIDTH = 128
 EMBEDDING_RATE_HZ = 1
 
-EVENTS_LABEL_SEP = ";"
+#: What separates a segment's labels in its events row.
+EVENTS_LABEL_SEP = CATEGORY_SEPARATOR
 
 FEATURES_EXTRA_HINT = (
     "Reading the published embeddings needs TensorFlow, which is an "
@@ -672,6 +674,9 @@ class AudioSetDownloader(BaseDatasetDownloader):
     #: The configuration class this dataset selects by.
     subset_config_class = AudioSetSubsetConfig
 
+    #: What AudioSet calls a stimulus's category.
+    category_original_name = "positive_labels"
+
     # The index is read whole before anything is selected, so a
     # class's size is known before choosing.
     honours_sample_fraction = True
@@ -839,6 +844,7 @@ class AudioSetDownloader(BaseDatasetDownloader):
                 split=split,
                 events_data=events,
                 metadata=_events_metadata(),
+                category_original_name=self.category_original_name,
             )
             written[split] = len(events)
         return written

@@ -417,6 +417,9 @@ class VggsoundDownloader(BaseDatasetDownloader):
     #: The configuration class this dataset selects by.
     subset_config_class = VggsoundSubsetConfig
 
+    #: What VGGSound calls a stimulus's category.
+    category_original_name = "label"
+
     # The index is read whole before anything is selected, so a
     # class's size is known before choosing.
     honours_sample_fraction = True
@@ -568,6 +571,7 @@ class VggsoundDownloader(BaseDatasetDownloader):
                 split=split,
                 events_data=events,
                 metadata=_events_metadata(),
+                category_original_name=self.category_original_name,
             )
             written[split] = len(events)
         return written

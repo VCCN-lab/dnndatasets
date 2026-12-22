@@ -650,9 +650,11 @@ are sorted by class and position.
      - The category's index among the 1,000, 0 to 999.
    * - ``synset_id``
      - The category's WordNet synset (``n01443537``).
-   * - ``class_name``
+   * - ``category``
      - The class name ImageNet-1K publishes
-       (``goldfish, Carassius auratus``).
+       (``goldfish, Carassius auratus``); the sidecar's
+       ``OriginalName`` is ``label``, what ImageNet-1K on Hugging Face
+       calls it.
    * - ``split``
      - The split the image was read from.
    * - ``identifier``

@@ -109,9 +109,9 @@ _EVENTS_COLUMN_METADATA = {
         ),
         "LongName": "Class Label",
     },
-    "class_name": {
+    "category": {
         "Description": "Category name with underscores replaced",
-        "LongName": "Class Name",
+        "LongName": "Category",
     },
 }
 
@@ -492,7 +492,7 @@ def _events_row(idx, split, category_id, category_name, filename):
         "split": split,
         "identity_folder": folder,
         "label": category_id,
-        "class_name": category_name.replace("_", " "),
+        "category": category_name.replace("_", " "),
     }
 
 
@@ -790,6 +790,9 @@ class Food101Downloader(BaseDatasetDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = Food101SubsetConfig
+
+    #: What Food-101 on Hugging Face calls a stimulus's category.
+    category_original_name = "label"
 
     #: How the items of each class were chosen, set by the read that
     #: chose them and recorded in ``SubsetInfo``. Empty until a
@@ -1209,6 +1212,7 @@ class Food101Downloader(BaseDatasetDownloader):
                     split=split,
                     events_data=split_events,
                     metadata=_EVENTS_COLUMN_METADATA,
+                    category_original_name=self.category_original_name,
                 )
 
     def _download_splits(

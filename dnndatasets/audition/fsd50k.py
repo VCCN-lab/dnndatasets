@@ -37,6 +37,7 @@ from ..bids import (
     write_dataset_description,
 )
 from ..utils import download_file_with_progress
+from ..events import CATEGORY_SEPARATOR
 from ..naming import split_entity
 from ..provenance import generated_by, subset_info
 
@@ -83,7 +84,7 @@ FSD50K_CHECKSUMS: Dict[str, str] = {
 
 # deepfunc.api.BidsAudioDataset splits a multi_label events column on
 # this character. FSD50K's ground truth separates labels with commas.
-_EVENTS_LABEL_SEP = ";"
+_EVENTS_LABEL_SEP = CATEGORY_SEPARATOR
 
 
 @dataclass
@@ -276,12 +277,12 @@ def _fsd50k_events_metadata() -> Dict[str, Dict[str, str]]:
             "Description": "Freesound clip identifier.",
             "LongName": "Stimulus Identifier",
         },
-        "labels": {
+        "category": {
             "Description": (
                 "Semicolon-separated AudioSet-ontology class names for "
                 "the clip. Clips carry one or more labels."
             ),
-            "LongName": "Sound Event Labels",
+            "LongName": "Category",
         },
         "split": {
             "Description": (
@@ -314,6 +315,9 @@ class Fsd50kDownloader(BaseDatasetDownloader):
 
     #: The configuration class this dataset selects by.
     subset_config_class = Fsd50kSubsetConfig
+
+    #: What FSD50K calls a stimulus's categories.
+    category_original_name = "labels"
 
     def __init__(self, config: Optional[DownloadConfig] = None) -> None:
         """Set up the downloader with ``config``."""
@@ -411,6 +415,7 @@ class Fsd50kDownloader(BaseDatasetDownloader):
                 split=split,
                 events_data=events,
                 metadata=_fsd50k_events_metadata(),
+                category_original_name=self.category_original_name,
             )
 
     def _describe_and_record(
@@ -707,7 +712,7 @@ def _build_split(
                 "stim_id": wav.stem,
                 "filename": wav.name,
                 "source_ref": wav.name,
-                "labels": _labels_to_events_value(labels),
+                "category": _labels_to_events_value(labels),
                 "split": entry["split"] if split == "dev" else "",
                 "duration_s": round(n_frames / float(sample_rate), 4),
                 "sample_rate": sample_rate,

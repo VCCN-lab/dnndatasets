@@ -208,8 +208,9 @@ sorted by class and clip.
    * - ``label``
      - Numbers the selected classes from 0 in sorted order, so a
        class's label depends on the selection.
-   * - ``class_name``
-     - The class, as the archive spells it.
+   * - ``category``
+     - The class, as the archive spells it; the sidecar's
+       ``OriginalName`` is ``action category``.
    * - ``split``
      - ``all``.
    * - ``database``

@@ -4,6 +4,21 @@ Changes
 Unreleased
 ==========
 
+Events files
+------------
+
+- Every dataset writes a stimulus's category to the ``category``
+  column of its events files. The column was ``class_name`` in
+  ImageNet-1K, Food-101, ecoset, THINGS, HMDB51 and UCF101, ``labels``
+  in FSD50K and ``supercategory`` in Natural-Sounds-165; DigiFace-1M5
+  and DigiFace-1M72 gain it, holding the identity. The events sidecar describes the column
+  and records what the source calls the category as ``OriginalName``,
+  which each downloader states as ``category_original_name``
+- ``create_events_files`` takes ``category_original_name`` and refuses
+  a row naming no category; several categories of one stimulus are
+  separated by ``events.CATEGORY_SEPARATOR``
+- A merged set carries the ``category`` of its source rows
+
 Reading a set
 -------------
 

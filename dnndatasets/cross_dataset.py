@@ -18,6 +18,7 @@ from typing import Dict, List, Optional, Union
 import pandas as pd
 from .registry import list_available_datasets, _global_registry
 from .base import DownloadConfig
+from .events import CATEGORY_COLUMN
 from .naming import request_id, seed_entity
 
 
@@ -832,8 +833,8 @@ def _merged_event_entry(
     # Add optional columns if present
     if "synset_id" in row:
         event_entry["synset_id"] = row["synset_id"]
-    if "class_name" in row:
-        event_entry["class_name"] = row["class_name"]
+    if CATEGORY_COLUMN in row:
+        event_entry[CATEGORY_COLUMN] = row[CATEGORY_COLUMN]
 
     return event_entry
 

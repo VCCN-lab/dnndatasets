@@ -1121,6 +1121,12 @@ class BaseDatasetDownloader(BaseDatasetInfo, ABC):
     #: is read from, for a dataset whose fields are named differently.
     subset_config_renames: Optional[Dict[str, str]] = None
 
+    #: What the source dataset calls a stimulus's category. The events
+    #: files of every dataset hold the category in a ``category``
+    #: column, whose sidecar records this term as ``OriginalName``.
+    #: Each dataset sets it.
+    category_original_name: str
+
     def __init__(self, config: Optional[DownloadConfig] = None):
         """
         Initialize the downloader.

@@ -128,6 +128,9 @@ class Esc50Downloader(BaseDatasetDownloader):
     #: The configuration class this dataset selects by.
     subset_config_class = Esc50SubsetConfig
 
+    #: What ESC-50 calls a stimulus's category.
+    category_original_name = "category"
+
     def __init__(
         self,
         config: Optional[DownloadConfig] = None,
@@ -221,6 +224,7 @@ class Esc50Downloader(BaseDatasetDownloader):
                 split=f"fold-{fold}",
                 events_data=rows,
                 metadata=metadata,
+                category_original_name=self.category_original_name,
             )
 
     def download(
