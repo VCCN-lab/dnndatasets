@@ -105,7 +105,7 @@ balanced = load_events(balanced_result["dataset_dir"], split="train")
 
 ratios = {}
 for name, events in (("Skewed", skewed), ("Balanced", balanced)):
-    counts = events["class_name"].value_counts().sort_index()
+    counts = events["category"].value_counts().sort_index()
     ratios[name] = counts.max() / counts.min()
     print(f"\n{name}: {len(events)} images")
     for category, count in counts.items():

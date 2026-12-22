@@ -135,25 +135,27 @@ and the number of images written.
     [INFO] food101: Processing train split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 15 images to <data>/ds-food101_split-train_cat-3_fpc-5
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 15 images to <data>/ds-food101_split-train_cat-3_fpc-5_seed-42_id-4aa7c2e2
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-3_fpc-5_seed-42_id-4aa7c2e2/sourcedata/citation; see README.txt there for how to cite this dataset
     Downloaded 15 images across 3 categories
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-86
+.. GENERATED FROM PYTHON SOURCE LINES 78-88
 
 Set layout
 ----------
-The directory name, ``ds-food101_split-train_cat-3_fpc-5``, records
-the split, the number of categories and the images per category.
+The directory name,
+``ds-food101_split-train_cat-3_fpc-5_seed-42_id-<id>``, records the
+split, the number of categories, the images per category and the
+seed, and ends with an id of the request.
 :func:`~dnndatasets.api.dataset_tree` prints the layout every dataset
 shares: the images under ``stimuli/<split>/<category>/``, one events
 file per split, the citation files under ``sourcedata/``,
 ``dataset_description.json`` and ``checksums.tsv``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-89
+.. GENERATED FROM PYTHON SOURCE LINES 88-91
 
 .. code-block:: Python
 
@@ -168,7 +170,7 @@ file per split, the citation files under ``sourcedata/``,
 
  .. code-block:: none
 
-    ds-food101_split-train_cat-3_fpc-5/
+    ds-food101_split-train_cat-3_fpc-5_seed-42_id-4aa7c2e2/
     ├── sourcedata/
     │   └── citation/
     │       ├── boilerplate.tex
@@ -204,7 +206,7 @@ file per split, the citation files under ``sourcedata/``,
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-97
+.. GENERATED FROM PYTHON SOURCE LINES 92-99
 
 Events file
 -----------
@@ -214,7 +216,7 @@ a DataFrame. Each row describes one image: its category folder, label
 and class name, its split, its position in the source split
 (``identifier``, repeated in ``source_ref``) and its file.
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-106
+.. GENERATED FROM PYTHON SOURCE LINES 99-108
 
 .. code-block:: Python
 
@@ -237,21 +239,21 @@ and class name, its split, its position in the source split
 
     Splits: ['train']
 
-    Events columns: ['identity_folder', 'label', 'class_name', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
+    Events columns: ['identity_folder', 'label', 'category', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
     Rows: 15
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-112
+.. GENERATED FROM PYTHON SOURCE LINES 109-114
 
 Images per category
 -------------------
 ``files_per_category`` applies to every category, so each one holds
-five images. ``class_name`` spells the category with spaces:
+five images. ``category`` spells the category with spaces:
 ``ice_cream`` becomes ``ice cream``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 112-119
+.. GENERATED FROM PYTHON SOURCE LINES 114-121
 
 .. code-block:: Python
 
@@ -261,7 +263,7 @@ five images. ``class_name`` spells the category with spaces:
         print(f"  {category}: {count} images")
 
     print(f"\nDistinct categories: {events['identity_folder'].nunique()}")
-    print(f"Human-readable names: {sorted(events['class_name'].unique())}")
+    print(f"Human-readable names: {sorted(events['category'].unique())}")
 
 
 
@@ -283,7 +285,7 @@ five images. ``class_name`` spells the category with spaces:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.542 seconds)
+   **Total running time of the script:** (0 minutes 3.508 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_food101_basic.py:

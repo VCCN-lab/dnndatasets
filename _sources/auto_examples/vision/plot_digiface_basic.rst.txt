@@ -150,10 +150,10 @@ per identity (``fpc-5``).
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 3 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/ds-digiface1m72_subset-1_ids-3_fpc-5
-    [INFO] digiface1m72: Citation files written to <data>/ds-digiface1m72_subset-1_ids-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85
+    [INFO] digiface1m72: Citation files written to <data>/ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85/sourcedata/citation; see README.txt there for how to cite this dataset
 
-    Set: ds-digiface1m72_subset-1_ids-3_fpc-5
+    Set: ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85
     Identities: 3
     Images per identity: 5
 
@@ -183,7 +183,7 @@ after the identity's number in the archive.
 
  .. code-block:: none
 
-    ds-digiface1m72_subset-1_ids-3_fpc-5/
+    ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85/
     ├── sourcedata/
     │   └── citation/
     │       ├── boilerplate.tex
@@ -246,7 +246,7 @@ archive. The ``split`` column reads ``n/a``, since nothing was cut.
 
  .. code-block:: none
 
-    Events columns: ['identity_folder', 'label', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
+    Events columns: ['identity_folder', 'label', 'category', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
     Rows: 15
     First source_ref: 51/0.png
 
@@ -287,7 +287,7 @@ five of its 72 images.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.287 seconds)
+   **Total running time of the script:** (0 minutes 1.217 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface_basic.py:

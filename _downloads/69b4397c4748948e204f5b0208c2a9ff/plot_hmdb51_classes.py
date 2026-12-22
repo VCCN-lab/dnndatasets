@@ -71,7 +71,7 @@ print(f"Clips: {result['num_clips']}")
 events = load_events(first)
 
 print(f"Columns: {list(events.columns)}")
-for name, group in events.groupby("class_name"):
+for name, group in events.groupby("category"):
     print(f"  {name:12s} label {group['label'].iloc[0]}, "
           f"{len(group)} clips")
 print(f"First source_ref: {events['source_ref'].iloc[0]}")

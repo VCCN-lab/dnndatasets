@@ -101,19 +101,19 @@ events = {
 for name, table in events.items():
     print(f"\n{name}: {len(table)} images")
     for category, count in (
-        table["class_name"].value_counts().sort_index().items()
+        table["category"].value_counts().sort_index().items()
     ):
         print(f"  {category}: {count}")
 
 # %%
 # Shared classes
 # --------------
-# Compare the class names in the two events files. An empty list of
+# Compare the categories in the two events files. An empty list of
 # shared classes means the test pool holds only categories the
 # training pool lacks.
 
-train_names = set(events["Train"]["class_name"])
-test_names = set(events["Test"]["class_name"])
+train_names = set(events["Train"]["category"])
+test_names = set(events["Test"]["category"])
 
 print(f"\nTrain classes: {sorted(train_names)}")
 print(f"Test classes:  {sorted(test_names)}")

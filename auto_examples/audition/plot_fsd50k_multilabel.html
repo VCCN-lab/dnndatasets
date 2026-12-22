@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FSD50K: multi-label clips &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>FSD50K: multi-label clips &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -861,8 +861,8 @@ class of the dataset.</p>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vocabulary: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">result</span></a><span class="p">[</span><span class="s1">&#39;vocabulary&#39;</span><span class="p">])</span><span class="si">}</span><span class="s2"> classes&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[INFO] fsd50k: Citation files written to &lt;data&gt;/ds-fsd50k_split-eval_cat-3_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
-Set: ds-fsd50k_split-eval_cat-3_fpc-3
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[INFO] fsd50k: Citation files written to &lt;data&gt;/ds-fsd50k_split-eval_cat-3_fpc-3_seed-42_id-571fc347/sourcedata/citation; see README.txt there for how to cite this dataset
+Set: ds-fsd50k_split-eval_cat-3_fpc-3_seed-42_id-571fc347
 Clips written: 9
 Clips per split: {&#39;eval&#39;: 9}
 Vocabulary: 200 classes
@@ -872,21 +872,22 @@ Vocabulary: 200 classes
 <section id="events-file">
 <h2>Events file<a class="headerlink" href="#events-file" title="Link to this heading"></a></h2>
 <p>The published ground truth separates labels with commas. The events
-file separates them with semicolons, as in every multi-valued column
-dnndatasets writes. The row printed is the clip with the most labels.
+file holds them in <code class="docutils literal notranslate"><span class="pre">category</span></code> and separates them with semicolons,
+as in every multi-valued column dnndatasets writes. The row printed
+is the clip with the most labels.
 The ground truth also gives a clip the ontology classes above its
 own: a clip labeled <code class="docutils literal notranslate"><span class="pre">Meow</span></code> also carries <code class="docutils literal notranslate"><span class="pre">Cat</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Domestic_animals_and_pets</span></code> and <code class="docutils literal notranslate"><span class="pre">Animal</span></code>.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">events</span> <span class="o">=</span> <a href="../../gen_modules/dnndatasets.api.load_events.html#dnndatasets.api.load_events" title="dnndatasets.api.load_events" class="sphx-glr-backref-module-dnndatasets-api sphx-glr-backref-type-py-function"><span class="n">load_events</span></a><span class="p">(</span><a href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath" class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">dataset_dir</span></a><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">&quot;eval&quot;</span><span class="p">)</span>
-<span class="n">labels</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="s2">&quot;labels&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;;&quot;</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="s2">&quot;category&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;;&quot;</span><span class="p">)</span>
 
-<a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">most_labeled</span></a> <span class="o">=</span> <span class="n">events</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">labels</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(),</span> <span class="s2">&quot;labels&quot;</span><span class="p">]</span>
+<a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">most_labeled</span></a> <span class="o">=</span> <span class="n">events</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">labels</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(),</span> <span class="s2">&quot;category&quot;</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Events columns: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">events</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">A multi-label row reads:</span><span class="se">\n</span><span class="s2">  </span><span class="si">{</span><a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">most_labeled</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Events columns: [&#39;split&#39;, &#39;stim_file&#39;, &#39;channels&#39;, &#39;duration_s&#39;, &#39;filename&#39;, &#39;labels&#39;, &#39;sample_rate&#39;, &#39;source_ref&#39;, &#39;stim_id&#39;]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Events columns: [&#39;category&#39;, &#39;split&#39;, &#39;stim_file&#39;, &#39;channels&#39;, &#39;duration_s&#39;, &#39;filename&#39;, &#39;sample_rate&#39;, &#39;source_ref&#39;, &#39;stim_id&#39;]
 
 A multi-label row reads:
   Applause;Female_singing;Male_singing;Keyboard_(musical);Bell;Drum;Drum_kit;Musical_instrument;Music;Percussion;Human_group_actions;Singing;Human_voice
@@ -958,7 +959,7 @@ other labels came along with the clips kept for them.</p>
   Electric_guitar: 1
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.724 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.403 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-audition-plot-fsd50k-multilabel-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/77e68d256ae8fafdd63277c1e87fe542/plot_fsd50k_multilabel.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_fsd50k_multilabel.ipynb</span></code></a></p>

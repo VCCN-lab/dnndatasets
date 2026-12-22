@@ -111,23 +111,23 @@ goes to a directory of its own.
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 5 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/1shot/ds-digiface1m72_subset-1_ids-5_fpc-1
-    [INFO] digiface1m72: Citation files written to <data>/1shot/ds-digiface1m72_subset-1_ids-5_fpc-1/sourcedata/citation; see README.txt there for how to cite this dataset
-    1-shot: ds-digiface1m72_subset-1_ids-5_fpc-1
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/1shot/ds-digiface1m72_subset-1_ids-5_fpc-1_seed-42_id-8a3a8268
+    [INFO] digiface1m72: Citation files written to <data>/1shot/ds-digiface1m72_subset-1_ids-5_fpc-1_seed-42_id-8a3a8268/sourcedata/citation; see README.txt there for how to cite this dataset
+    1-shot: ds-digiface1m72_subset-1_ids-5_fpc-1_seed-42_id-8a3a8268
     [INFO] digiface1m72: Updated config to reflect downloaded subsets: [1]
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 5 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/3shot/ds-digiface1m72_subset-1_ids-5_fpc-3
-    [INFO] digiface1m72: Citation files written to <data>/3shot/ds-digiface1m72_subset-1_ids-5_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
-    3-shot: ds-digiface1m72_subset-1_ids-5_fpc-3
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/3shot/ds-digiface1m72_subset-1_ids-5_fpc-3_seed-42_id-c6787efc
+    [INFO] digiface1m72: Citation files written to <data>/3shot/ds-digiface1m72_subset-1_ids-5_fpc-3_seed-42_id-c6787efc/sourcedata/citation; see README.txt there for how to cite this dataset
+    3-shot: ds-digiface1m72_subset-1_ids-5_fpc-3_seed-42_id-c6787efc
     [INFO] digiface1m72: Updated config to reflect downloaded subsets: [1]
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 5 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/5shot/ds-digiface1m72_subset-1_ids-5_fpc-5
-    [INFO] digiface1m72: Citation files written to <data>/5shot/ds-digiface1m72_subset-1_ids-5_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
-    5-shot: ds-digiface1m72_subset-1_ids-5_fpc-5
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/5shot/ds-digiface1m72_subset-1_ids-5_fpc-5_seed-42_id-b6cacf22
+    [INFO] digiface1m72: Citation files written to <data>/5shot/ds-digiface1m72_subset-1_ids-5_fpc-5_seed-42_id-b6cacf22/sourcedata/citation; see README.txt there for how to cite this dataset
+    5-shot: ds-digiface1m72_subset-1_ids-5_fpc-5_seed-42_id-b6cacf22
 
 
 
@@ -212,7 +212,7 @@ archive order, so each smaller set is contained in the larger ones.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.939 seconds)
+   **Total running time of the script:** (0 minutes 3.409 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface_fewshot.py:

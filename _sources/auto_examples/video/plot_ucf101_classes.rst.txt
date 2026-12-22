@@ -100,7 +100,7 @@ ask for, ``random_seed`` fixes which ones you get.
 
  .. code-block:: none
 
-    [INFO] ucf101: Citation files written to <data>/ds-ucf101_cat-4_cpc-2/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] ucf101: Citation files written to <data>/ds-ucf101_cat-4_cpc-2_seed-42_id-902ae49c/sourcedata/citation; see README.txt there for how to cite this dataset
     Downloaded 8 clips across 4 classes
 
 
@@ -124,7 +124,7 @@ order.
     events = load_events(dataset_dir)
 
     print(f"\nColumns: {list(events.columns)}")
-    for label, group in events.groupby("class_name"):
+    for label, group in events.groupby("category"):
         print(f"  {label:16s} label {group['label'].iloc[0]}, "
               f"{len(group)} clips")
 
@@ -137,7 +137,7 @@ order.
  .. code-block:: none
 
 
-    Columns: ['identity_folder', 'label', 'class_name', 'split', 'database', 'stim_file', 'clip', 'source_ref']
+    Columns: ['identity_folder', 'label', 'category', 'split', 'database', 'stim_file', 'clip', 'source_ref']
       Basketball       label 0, 2 clips
       PlayingGuitar    label 1, 2 clips
       PlayingPiano     label 2, 2 clips
@@ -183,7 +183,7 @@ in the set, keyed by the path the events file gives as ``stim_file``.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.767 seconds)
+   **Total running time of the script:** (0 minutes 8.302 seconds)
 
 
 .. _sphx_glr_download_auto_examples_video_plot_ucf101_classes.py:

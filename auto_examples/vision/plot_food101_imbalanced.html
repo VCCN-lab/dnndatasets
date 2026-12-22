@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food-101: imbalanced and balanced category pools &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>Food-101: imbalanced and balanced category pools &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -860,14 +860,14 @@ read the training split, each into a directory of its own.</p>
 [INFO] food101: Processing train split...
 [INFO] food101:   Streaming mode: False
 [INFO] food101:   Using bulk download (with parquet cache)...
-[INFO] food101: Successfully downloaded 10 images to &lt;data&gt;/ds-food101_split-train_cat-2_fpc-5
-[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-2_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+[INFO] food101: Successfully downloaded 10 images to &lt;data&gt;/ds-food101_split-train_cat-2_fpc-5_seed-42_id-95d0a2ab
+[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-2_fpc-5_seed-42_id-95d0a2ab/sourcedata/citation; see README.txt there for how to cite this dataset
 [INFO] food101: Loading Food-101 dataset from Hugging Face...
 [INFO] food101: Processing train split...
 [INFO] food101:   Streaming mode: False
 [INFO] food101:   Using bulk download (with parquet cache)...
-[INFO] food101: Successfully downloaded 2 images to &lt;data&gt;/ds-food101_split-train_cat-1_fpc-2
-[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-1_fpc-2/sourcedata/citation; see README.txt there for how to cite this dataset
+[INFO] food101: Successfully downloaded 2 images to &lt;data&gt;/ds-food101_split-train_cat-1_fpc-2_seed-42_id-28cb5551
+[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-1_fpc-2_seed-42_id-28cb5551/sourcedata/citation; see README.txt there for how to cite this dataset
 </pre></div>
 </div>
 </section>
@@ -894,8 +894,8 @@ read the training split, each into a directory of its own.</p>
 [INFO] food101: Processing train split...
 [INFO] food101:   Streaming mode: False
 [INFO] food101:   Using bulk download (with parquet cache)...
-[INFO] food101: Successfully downloaded 15 images to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5
-[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+[INFO] food101: Successfully downloaded 15 images to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5_seed-42_id-037667b4
+[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5_seed-42_id-037667b4/sourcedata/citation; see README.txt there for how to cite this dataset
 </pre></div>
 </div>
 </section>
@@ -906,7 +906,7 @@ smallest. The skewed pool sits at 2.5: five images of each majority
 category for every two of the minority one.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">ratios</span></a> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">name</span></a><span class="p">,</span> <span class="n">events</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;Skewed&quot;</span><span class="p">,</span> <span class="n">skewed</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;Balanced&quot;</span><span class="p">,</span> <span class="n">balanced</span><span class="p">)):</span>
-    <span class="n">counts</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="s2">&quot;category&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
     <a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">ratios</span></a><span class="p">[</span><a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">name</span></a><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">counts</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">name</span></a><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">events</span><span class="p">)</span><span class="si">}</span><span class="s2"> images&quot;</span><span class="p">)</span>
     <span class="k">for</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">category</span></a><span class="p">,</span> <a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">count</span></a> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -935,7 +935,7 @@ Balanced: 15 images
 The skewed pool shows the majority class 2.5 times as often as the minority one; the control sits at 1.0.
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.031 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 7.343 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-vision-plot-food101-imbalanced-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/02c3b77786ebe3143094e3c521248a1f/plot_food101_imbalanced.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_food101_imbalanced.ipynb</span></code></a></p>

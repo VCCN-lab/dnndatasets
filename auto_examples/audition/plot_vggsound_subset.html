@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VGGSound: index rows &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>VGGSound: index rows &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -852,8 +852,8 @@ repository, and the segments are selected from it.</p>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Splits: </span><span class="si">{</span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">result</span></a><span class="p">[</span><span class="s1">&#39;splits&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[INFO] vggsound: Citation files written to &lt;data&gt;/ds-vggsound_split-test_cat-5_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
-Set: ds-vggsound_split-test_cat-5_fpc-3
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[INFO] vggsound: Citation files written to &lt;data&gt;/ds-vggsound_split-test_cat-5_fpc-3_seed-42_id-26d0d398/sourcedata/citation; see README.txt there for how to cite this dataset
+Set: ds-vggsound_split-test_cat-5_fpc-3_seed-42_id-26d0d398
 Segments listed: 15
 Splits: [&#39;test&#39;]
 </pre></div>
@@ -881,7 +881,7 @@ with a CSV reader.</p>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Classes: </span><span class="si">{</span><span class="nb">len</span><span class="p">({</span><span class="n">row</span><span class="o">.</span><span class="n">label</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><a href="https://docs.python.org/3/builtins/stdtypes.html#list" title="builtins.list" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">index</span></a><span class="p">})</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ds-vggsound_split-test_cat-5_fpc-3/
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ds-vggsound_split-test_cat-5_fpc-3_seed-42_id-26d0d398/
 ├── sourcedata/
 │   ├── citation/
 │   │   ├── boilerplate.tex
@@ -940,7 +940,7 @@ each row of the set names one segment of the index.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Events columns: [&#39;split&#39;, &#39;category&#39;, &#39;end_seconds&#39;, &#39;source_ref&#39;, &#39;start_seconds&#39;, &#39;target&#39;, &#39;video_id&#39;]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Events columns: [&#39;category&#39;, &#39;split&#39;, &#39;end_seconds&#39;, &#39;source_ref&#39;, &#39;start_seconds&#39;, &#39;target&#39;, &#39;video_id&#39;]
   baby laughter: 3 segments
   bird wings flapping: 3 segments
   male singing: 3 segments
@@ -953,7 +953,7 @@ baby laughter          510.0        520.0  test
 baby laughter          363.0        373.0  test
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.701 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.270 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-audition-plot-vggsound-subset-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/eea65770f7a10e90f06d3036fa4723dc/plot_vggsound_subset.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_vggsound_subset.ipynb</span></code></a></p>

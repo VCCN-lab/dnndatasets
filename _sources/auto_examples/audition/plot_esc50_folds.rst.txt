@@ -150,9 +150,9 @@ second set reads it from that cache.
 
  .. code-block:: none
 
-    [INFO] esc50: Citation files written to <data>/fold-1/ds-esc50_fold-1_cat-3_fpc-4/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] esc50: Citation files written to <data>/fold-1/ds-esc50_fold-1_cat-3_fpc-4_seed-42_id-8a165bef/sourcedata/citation; see README.txt there for how to cite this dataset
     fold 1: 12 clips
-    [INFO] esc50: Citation files written to <data>/fold-5/ds-esc50_fold-5_cat-3_fpc-4/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] esc50: Citation files written to <data>/fold-5/ds-esc50_fold-5_cat-3_fpc-4_seed-42_id-131995e9/sourcedata/citation; see README.txt there for how to cite this dataset
     fold 5: 12 clips
 
 
@@ -191,14 +191,14 @@ lists every clip with its category, ESC-50's class index
  .. code-block:: none
 
 
-    ds-esc50_fold-1_cat-3_fpc-4
-      columns: ['stim_file', 'category', 'channels', 'duration_s', 'filename', 'fold', 'sample_rate', 'source_ref', 'stim_id', 'target']
+    ds-esc50_fold-1_cat-3_fpc-4_seed-42_id-8a165bef
+      columns: ['category', 'stim_file', 'channels', 'duration_s', 'filename', 'fold', 'sample_rate', 'source_ref', 'stim_id', 'target']
       brushing_teeth: 4 clips
       crackling_fire: 4 clips
       wind: 4 clips
 
-    ds-esc50_fold-5_cat-3_fpc-4
-      columns: ['stim_file', 'category', 'channels', 'duration_s', 'filename', 'fold', 'sample_rate', 'source_ref', 'stim_id', 'target']
+    ds-esc50_fold-5_cat-3_fpc-4_seed-42_id-131995e9
+      columns: ['category', 'stim_file', 'channels', 'duration_s', 'filename', 'fold', 'sample_rate', 'source_ref', 'stim_id', 'target']
       brushing_teeth: 4 clips
       crackling_fire: 4 clips
       wind: 4 clips
@@ -296,7 +296,7 @@ spectral centroid, show how far the two folds overlap.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.805 seconds)
+   **Total running time of the script:** (0 minutes 8.058 seconds)
 
 
 .. _sphx_glr_download_auto_examples_audition_plot_esc50_folds.py:

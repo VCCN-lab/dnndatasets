@@ -139,7 +139,7 @@ the images per category, and ends in ``_stream`` for a streamed read.
 
  .. code-block:: none
 
-    Set: ds-imagenet1k_split-validation_cat-3_fpc-3_stream
+    Set: ds-imagenet1k_split-validation_cat-3_fpc-3_stream_seed-42_id-57fa60d7
     Downloaded 9 images across 3 categories
     Categories: ['tench, Tinca tinca', 'English springer, English springer spaniel', 'cassette player']
 
@@ -180,7 +180,7 @@ read. You can trace a position back at that commit.
 
     Splits: ['validation']
     Source revision: 49e2ee26f3810fb5a7536bbf732a7b07389a47b5
-    Events columns: ['identity_folder', 'label', 'synset_id', 'class_name', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
+    Events columns: ['identity_folder', 'label', 'synset_id', 'category', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
     Rows: 9
 
 
@@ -191,7 +191,7 @@ read. You can trace a position back at that commit.
 Images per category
 -------------------
 ``files_per_category`` applies to every category, so each one holds
-three images. ``class_name`` is the class name ImageNet publishes,
+three images. ``category`` is the class name ImageNet publishes,
 synonyms included.
 
 .. GENERATED FROM PYTHON SOURCE LINES 109-113
@@ -199,7 +199,7 @@ synonyms included.
 .. code-block:: Python
 
 
-    counts = events.groupby(["synset_id", "class_name"]).size()
+    counts = events.groupby(["synset_id", "category"]).size()
     for (synset, name), count in counts.items():
         print(f"  {synset} {name}: {count} images")
 
@@ -220,7 +220,7 @@ synonyms included.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.058 seconds)
+   **Total running time of the script:** (0 minutes 12.064 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_imagenet1k_basic.py:

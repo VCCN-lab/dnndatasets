@@ -135,8 +135,8 @@ run of this example writes to a new directory.
     [INFO] food101: Processing train split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 9 images to <data>/ds-food101_split-train_cat-3_fpc-3
-    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-3_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 9 images to <data>/ds-food101_split-train_cat-3_fpc-3_seed-42_id-f8df0bed
+    [INFO] food101: Citation files written to <data>/ds-food101_split-train_cat-3_fpc-3_seed-42_id-f8df0bed/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -180,8 +180,8 @@ for evaluation.
     [INFO] food101: Processing test split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 6 images to <data>/ds-food101_split-test_cat-2_fpc-3
-    [INFO] food101: Citation files written to <data>/ds-food101_split-test_cat-2_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 6 images to <data>/ds-food101_split-test_cat-2_fpc-3_seed-42_id-adb63350
+    [INFO] food101: Citation files written to <data>/ds-food101_split-test_cat-2_fpc-3_seed-42_id-adb63350/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -206,7 +206,7 @@ category.
     for name, table in events.items():
         print(f"\n{name}: {len(table)} images")
         for category, count in (
-            table["class_name"].value_counts().sort_index().items()
+            table["category"].value_counts().sort_index().items()
         ):
             print(f"  {category}: {count}")
 
@@ -235,7 +235,7 @@ category.
 
 Shared classes
 --------------
-Compare the class names in the two events files. An empty list of
+Compare the categories in the two events files. An empty list of
 shared classes means the test pool holds only categories the
 training pool lacks.
 
@@ -244,8 +244,8 @@ training pool lacks.
 .. code-block:: Python
 
 
-    train_names = set(events["Train"]["class_name"])
-    test_names = set(events["Test"]["class_name"])
+    train_names = set(events["Train"]["category"])
+    test_names = set(events["Test"]["category"])
 
     print(f"\nTrain classes: {sorted(train_names)}")
     print(f"Test classes:  {sorted(test_names)}")
@@ -269,7 +269,7 @@ training pool lacks.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.015 seconds)
+   **Total running time of the script:** (0 minutes 4.625 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_food101_heldout.py:

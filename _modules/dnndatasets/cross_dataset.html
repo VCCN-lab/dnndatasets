@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dnndatasets.cross_dataset &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>dnndatasets.cross_dataset &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -21,7 +21,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -786,7 +786,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">difflib</span><span class="w"> </span><span class="kn">import</span> <span class="n">SequenceMatcher</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_available_datasets</span><span class="p">,</span> <span class="n">_global_registry</span>
@@ -1276,7 +1276,8 @@
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If no categories were added with ``add_category`` or</span>
-<span class="sd">            ``add_search_results``.</span>
+<span class="sd">            ``add_search_results``, or a source events file has no</span>
+<span class="sd">            ``category`` column.</span>
 <span class="sd">        FileNotFoundError</span>
 <span class="sd">            If a source dataset has no events file for a requested</span>
 <span class="sd">            split, or lists a stimulus that is not on disk.</span>
@@ -1438,7 +1439,8 @@
 
 <span class="sd">        Each merged category, a (dataset, category) pair, receives one</span>
 <span class="sd">        label, the same in every split, numbered in the order the</span>
-<span class="sd">        categories are first met.</span>
+<span class="sd">        categories are first met. The events files of every source are</span>
+<span class="sd">        read and checked before the first stimulus is copied.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1450,17 +1452,13 @@
 <span class="sd">        FileNotFoundError</span>
 <span class="sd">            If a source dataset has no events file for a split, or a</span>
 <span class="sd">            stimulus it lists is not on disk.</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If a source events file has no ``category`` column.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">total_files</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">labels</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">dataset_name</span> <span class="ow">in</span> <span class="n">dataset_names</span><span class="p">:</span>
-            <span class="n">source_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">download_results</span><span class="p">[</span><span class="n">dataset_name</span><span class="p">][</span><span class="s2">&quot;dataset_dir&quot;</span><span class="p">]</span>
-            <span class="p">)</span>
-            <span class="n">events_by_split</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="n">split</span><span class="p">:</span> <span class="n">_read_source_events</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">source_dir</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
-                <span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="n">splits</span>
-            <span class="p">}</span>
+        <span class="n">sources</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_sources</span><span class="p">(</span><span class="n">dataset_names</span><span class="p">,</span> <span class="n">splits</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">dataset_name</span><span class="p">,</span> <span class="p">(</span><span class="n">source_dir</span><span class="p">,</span> <span class="n">events_by_split</span><span class="p">)</span> <span class="ow">in</span> <span class="n">sources</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Merging </span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
 
             <span class="k">for</span> <span class="n">split</span><span class="p">,</span> <span class="n">events</span> <span class="ow">in</span> <span class="n">events_by_split</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -1483,6 +1481,32 @@
                     <span class="p">)</span>
                     <span class="n">total_files</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="n">total_files</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_read_sources</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">dataset_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">splits</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]]]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Each source&#39;s directory and its events table per split.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        FileNotFoundError</span>
+<span class="sd">            If a source dataset has no events file for a split.</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If a source events file has no ``category`` column.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">sources</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">dataset_name</span> <span class="ow">in</span> <span class="n">dataset_names</span><span class="p">:</span>
+            <span class="n">source_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">download_results</span><span class="p">[</span><span class="n">dataset_name</span><span class="p">][</span><span class="s2">&quot;dataset_dir&quot;</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">sources</span><span class="p">[</span><span class="n">dataset_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">source_dir</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="n">split</span><span class="p">:</span> <span class="n">_read_source_events</span><span class="p">(</span><span class="n">dataset_name</span><span class="p">,</span> <span class="n">source_dir</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="n">splits</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">sources</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_merge_datasets</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">splits</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">request</span><span class="p">:</span> <span class="n">Dict</span>
@@ -1572,6 +1596,8 @@
 <span class="sd">    ------</span>
 <span class="sd">    FileNotFoundError</span>
 <span class="sd">        If the source dataset has no events file for the split.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the events file has no ``category`` column.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">events_file</span> <span class="o">=</span> <span class="n">source_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;events_</span><span class="si">{</span><span class="n">split</span><span class="si">}</span><span class="s2">.tsv&quot;</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">events_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
@@ -1579,9 +1605,14 @@
             <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2"> has no events file for split &quot;</span>
             <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">split</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">events_file</span><span class="si">}</span><span class="s2">&quot;</span>
         <span class="p">)</span>
-
-    <span class="c1"># Load events</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">events_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">events</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">events_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">CATEGORY_COLUMN</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">events</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;The </span><span class="si">{</span><span class="n">CATEGORY_COLUMN</span><span class="si">!r}</span><span class="s2"> column is missing from &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">dataset_name</span><span class="si">}</span><span class="s2">&#39;s </span><span class="si">{</span><span class="n">events_file</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">source_dir</span><span class="si">}</span><span class="s2">; a &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;merged set records the category of every stimulus there.&quot;</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">events</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_copy_stimulus</span><span class="p">(</span><span class="n">source_stim</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1627,8 +1658,7 @@
     <span class="c1"># Add optional columns if present</span>
     <span class="k">if</span> <span class="s2">&quot;synset_id&quot;</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
         <span class="n">event_entry</span><span class="p">[</span><span class="s2">&quot;synset_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;synset_id&quot;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">CATEGORY_COLUMN</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
-        <span class="n">event_entry</span><span class="p">[</span><span class="n">CATEGORY_COLUMN</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">CATEGORY_COLUMN</span><span class="p">]</span>
+    <span class="n">event_entry</span><span class="p">[</span><span class="n">CATEGORY_COLUMN</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">CATEGORY_COLUMN</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">event_entry</span>
 

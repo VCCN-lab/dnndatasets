@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food-101: held-out cuisines &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>Food-101: held-out cuisines &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -854,8 +854,8 @@ run of this example writes to a new directory.</p>
 [INFO] food101: Processing train split...
 [INFO] food101:   Streaming mode: False
 [INFO] food101:   Using bulk download (with parquet cache)...
-[INFO] food101: Successfully downloaded 9 images to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-3
-[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
+[INFO] food101: Successfully downloaded 9 images to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-3_seed-42_id-f8df0bed
+[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-3_seed-42_id-f8df0bed/sourcedata/citation; see README.txt there for how to cite this dataset
 </pre></div>
 </div>
 </section>
@@ -883,8 +883,8 @@ for evaluation.</p>
 [INFO] food101: Processing test split...
 [INFO] food101:   Streaming mode: False
 [INFO] food101:   Using bulk download (with parquet cache)...
-[INFO] food101: Successfully downloaded 6 images to &lt;data&gt;/ds-food101_split-test_cat-2_fpc-3
-[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-test_cat-2_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
+[INFO] food101: Successfully downloaded 6 images to &lt;data&gt;/ds-food101_split-test_cat-2_fpc-3_seed-42_id-adb63350
+[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-test_cat-2_fpc-3_seed-42_id-adb63350/sourcedata/citation; see README.txt there for how to cite this dataset
 </pre></div>
 </div>
 </section>
@@ -900,7 +900,7 @@ category.</p>
 <span class="k">for</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">name</span></a><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">events</span></a><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">name</span></a><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s2"> images&quot;</span><span class="p">)</span>
     <span class="k">for</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">category</span></a><span class="p">,</span> <a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">count</span></a> <span class="ow">in</span> <span class="p">(</span>
-        <span class="n">table</span><span class="p">[</span><span class="s2">&quot;class_name&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="n">table</span><span class="p">[</span><span class="s2">&quot;category&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
     <span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">category</span></a><span class="si">}</span><span class="s2">: </span><span class="si">{</span><a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">count</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
@@ -918,11 +918,11 @@ Test: 6 images
 </section>
 <section id="shared-classes">
 <h2>Shared classes<a class="headerlink" href="#shared-classes" title="Link to this heading"></a></h2>
-<p>Compare the class names in the two events files. An empty list of
+<p>Compare the categories in the two events files. An empty list of
 shared classes means the test pool holds only categories the
 training pool lacks.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><a href="https://docs.python.org/3/builtins/stdtypes.html#set" title="builtins.set" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">train_names</span></a> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">events</span></a><span class="p">[</span><span class="s2">&quot;Train&quot;</span><span class="p">][</span><span class="s2">&quot;class_name&quot;</span><span class="p">])</span>
-<a href="https://docs.python.org/3/builtins/stdtypes.html#set" title="builtins.set" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">test_names</span></a> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">events</span></a><span class="p">[</span><span class="s2">&quot;Test&quot;</span><span class="p">][</span><span class="s2">&quot;class_name&quot;</span><span class="p">])</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><a href="https://docs.python.org/3/builtins/stdtypes.html#set" title="builtins.set" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">train_names</span></a> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">events</span></a><span class="p">[</span><span class="s2">&quot;Train&quot;</span><span class="p">][</span><span class="s2">&quot;category&quot;</span><span class="p">])</span>
+<a href="https://docs.python.org/3/builtins/stdtypes.html#set" title="builtins.set" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">test_names</span></a> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="builtins.dict" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">events</span></a><span class="p">[</span><span class="s2">&quot;Test&quot;</span><span class="p">][</span><span class="s2">&quot;category&quot;</span><span class="p">])</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Train classes: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#set" title="builtins.set" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">train_names</span></a><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Test classes:  </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><a href="https://docs.python.org/3/builtins/stdtypes.html#set" title="builtins.set" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">test_names</span></a><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -934,7 +934,7 @@ Test classes:  [&#39;ramen&#39;, &#39;sushi&#39;]
 Shared classes: []
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.015 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.625 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-vision-plot-food101-heldout-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/3ae09df0b6a19dd22c60deae192e541d/plot_food101_heldout.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_food101_heldout.ipynb</span></code></a></p>

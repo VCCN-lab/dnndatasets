@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AudioSet: labeled segments without audio &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>AudioSet: labeled segments without audio &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -859,19 +859,14 @@ row is a segment.</p>
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>eval_segments.csv:   0%|          | 0.00/1.14M [00:00&lt;?, ?B/s]
-eval_segments.csv:   4%|▍         | 49.2k/1.14M [00:00&lt;00:02, 391kB/s]
-eval_segments.csv:   8%|▊         | 90.1k/1.14M [00:00&lt;00:02, 384kB/s]
-eval_segments.csv:  19%|█▊        | 213k/1.14M [00:00&lt;00:01, 699kB/s]
-eval_segments.csv:  34%|███▍      | 393k/1.14M [00:00&lt;00:00, 1.09MB/s]
-eval_segments.csv:  64%|██████▍   | 737k/1.14M [00:00&lt;00:00, 1.88MB/s]
-eval_segments.csv: 100%|██████████| 1.14M/1.14M [00:00&lt;00:00, 1.87MB/s]
+eval_segments.csv: 100%|██████████| 1.14M/1.14M [00:00&lt;00:00, 108MB/s]
 
 class_labels_indices.csv:   0%|          | 0.00/14.7k [00:00&lt;?, ?B/s]
-class_labels_indices.csv: 100%|██████████| 14.7k/14.7k [00:00&lt;00:00, 18.1MB/s]
+class_labels_indices.csv: 100%|██████████| 14.7k/14.7k [00:00&lt;00:00, 13.0MB/s]
 
 ontology.json: 0.00B [00:00, ?B/s]
-ontology.json: 343kB [00:00, 77.1MB/s]
-Set: ds-audioset_cat-m09x0r+m04rlf+m0bt9lr_fpc-3
+ontology.json: 343kB [00:00, 70.5MB/s]
+Set: ds-audioset_cat-3_fpc-3_id-b62756ff
 Segments listed: 7
 num_stimuli: 7
 Splits: [&#39;eval&#39;]
@@ -888,7 +883,7 @@ segments and the vocabulary, CC BY-SA 4.0 for the ontology.
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><a href="../../gen_modules/dnndatasets.api.dataset_tree.html#dnndatasets.api.dataset_tree" title="dnndatasets.api.dataset_tree" class="sphx-glr-backref-module-dnndatasets-api sphx-glr-backref-type-py-function"><span class="n">dataset_tree</span></a><span class="p">(</span><a href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath" class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">dataset_dir</span></a><span class="p">))</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ds-audioset_cat-m09x0r+m04rlf+m0bt9lr_fpc-3/
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ds-audioset_cat-3_fpc-3_id-b62756ff/
 ├── sourcedata/
 │   ├── audioset/
 │   │   ├── class_labels_indices.csv
@@ -951,7 +946,7 @@ both separated by <code class="docutils literal notranslate"><span class="pre">;
 <span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Columns: [&#39;split&#39;, &#39;category&#39;, &#39;end_seconds&#39;, &#39;label_ids&#39;, &#39;source_ref&#39;, &#39;start_seconds&#39;, &#39;video_id&#39;]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Columns: [&#39;category&#39;, &#39;split&#39;, &#39;end_seconds&#39;, &#39;label_ids&#39;, &#39;source_ref&#39;, &#39;start_seconds&#39;, &#39;video_id&#39;]
 Rows: 7
           source_ref                                  category
 --4gqARaEJE@0.0-10.0  Domestic animals, pets;Squeak;Dog;Animal
@@ -994,7 +989,7 @@ Music: 3 segments
 Dog: 3 segments
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.873 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.928 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-audition-plot-audioset-index-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/9fc377191cb674020e1e82428fbe81c6/plot_audioset_index.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_audioset_index.ipynb</span></code></a></p>

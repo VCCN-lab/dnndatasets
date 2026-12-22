@@ -154,7 +154,7 @@ and the number of identities (``ids-4``).
 
  .. code-block:: none
 
-    Set: ds-digiface1m5_subset-1_ids-4
+    Set: ds-digiface1m5_subset-1_ids-4_seed-42_id-2b29dcbd
     Identities: 4
     Images: 20
 
@@ -185,7 +185,7 @@ release start at 100,000.
 
  .. code-block:: none
 
-    ds-digiface1m5_subset-1_ids-4/
+    ds-digiface1m5_subset-1_ids-4_seed-42_id-2b29dcbd/
     ├── sourcedata/
     │   └── citation/
     │       ├── boilerplate.tex
@@ -259,7 +259,7 @@ archive.
 
  .. code-block:: none
 
-    Columns: ['identity_folder', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
+    Columns: ['identity_folder', 'category', 'split', 'identifier', 'image', 'database', 'stim_file', 'source_ref']
     Rows: 20
      identifier image   source_ref
          101639 0.png 101639/0.png
@@ -341,7 +341,7 @@ numbers as targets.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.349 seconds)
+   **Total running time of the script:** (0 minutes 1.282 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface5_identities.py:

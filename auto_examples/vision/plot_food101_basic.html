@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food-101: category subset &mdash; dnndatasets 0.1.1.dev14+gb285baa75 documentation</title>
+  <title>Food-101: category subset &mdash; dnndatasets 0.1.1.dev17+gde799e5d0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -22,7 +22,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=c6039744"></script>
+      <script src="../../_static/documentation_options.js?v=dee0d1b8"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -857,16 +857,18 @@ and the number of images written.</p>
 [INFO] food101: Processing train split...
 [INFO] food101:   Streaming mode: False
 [INFO] food101:   Using bulk download (with parquet cache)...
-[INFO] food101: Successfully downloaded 15 images to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5
-[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+[INFO] food101: Successfully downloaded 15 images to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5_seed-42_id-4aa7c2e2
+[INFO] food101: Citation files written to &lt;data&gt;/ds-food101_split-train_cat-3_fpc-5_seed-42_id-4aa7c2e2/sourcedata/citation; see README.txt there for how to cite this dataset
 Downloaded 15 images across 3 categories
 </pre></div>
 </div>
 </section>
 <section id="set-layout">
 <h2>Set layout<a class="headerlink" href="#set-layout" title="Link to this heading"></a></h2>
-<p>The directory name, <code class="docutils literal notranslate"><span class="pre">ds-food101_split-train_cat-3_fpc-5</span></code>, records
-the split, the number of categories and the images per category.
+<p>The directory name,
+<code class="docutils literal notranslate"><span class="pre">ds-food101_split-train_cat-3_fpc-5_seed-42_id-&lt;id&gt;</span></code>, records the
+split, the number of categories, the images per category and the
+seed, and ends with an id of the request.
 <a class="reference internal" href="../../gen_modules/dnndatasets.api.dataset_tree.html#dnndatasets.api.dataset_tree" title="dnndatasets.api.dataset_tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset_tree()</span></code></a> prints the layout every dataset
 shares: the images under <code class="docutils literal notranslate"><span class="pre">stimuli/&lt;split&gt;/&lt;category&gt;/</span></code>, one events
 file per split, the citation files under <code class="docutils literal notranslate"><span class="pre">sourcedata/</span></code>,
@@ -874,7 +876,7 @@ file per split, the citation files under <code class="docutils literal notransla
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><a href="../../gen_modules/dnndatasets.api.dataset_tree.html#dnndatasets.api.dataset_tree" title="dnndatasets.api.dataset_tree" class="sphx-glr-backref-module-dnndatasets-api sphx-glr-backref-type-py-function"><span class="n">dataset_tree</span></a><span class="p">(</span><a href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath" class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">dataset_dir</span></a><span class="p">))</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ds-food101_split-train_cat-3_fpc-5/
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>ds-food101_split-train_cat-3_fpc-5_seed-42_id-4aa7c2e2/
 ├── sourcedata/
 │   └── citation/
 │       ├── boilerplate.tex
@@ -927,7 +929,7 @@ and class name, its split, its position in the source split
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Splits: [&#39;train&#39;]
 
-Events columns: [&#39;identity_folder&#39;, &#39;label&#39;, &#39;class_name&#39;, &#39;split&#39;, &#39;identifier&#39;, &#39;image&#39;, &#39;database&#39;, &#39;stim_file&#39;, &#39;source_ref&#39;]
+Events columns: [&#39;identity_folder&#39;, &#39;label&#39;, &#39;category&#39;, &#39;split&#39;, &#39;identifier&#39;, &#39;image&#39;, &#39;database&#39;, &#39;stim_file&#39;, &#39;source_ref&#39;]
 Rows: 15
 </pre></div>
 </div>
@@ -935,14 +937,14 @@ Rows: 15
 <section id="images-per-category">
 <h2>Images per category<a class="headerlink" href="#images-per-category" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">files_per_category</span></code> applies to every category, so each one holds
-five images. <code class="docutils literal notranslate"><span class="pre">class_name</span></code> spells the category with spaces:
+five images. <code class="docutils literal notranslate"><span class="pre">category</span></code> spells the category with spaces:
 <code class="docutils literal notranslate"><span class="pre">ice_cream</span></code> becomes <code class="docutils literal notranslate"><span class="pre">ice</span> <span class="pre">cream</span></code>.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">counts</span> <span class="o">=</span> <span class="n">events</span><span class="p">[</span><span class="s2">&quot;identity_folder&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
 <span class="k">for</span> <a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">category</span></a><span class="p">,</span> <a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">count</span></a> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><a href="https://docs.python.org/3/builtins/stdtypes.html#str" title="builtins.str" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">category</span></a><span class="si">}</span><span class="s2">: </span><span class="si">{</span><a href="https://docs.python.org/3/builtins/functions.html#int" title="builtins.int" class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">count</span></a><span class="si">}</span><span class="s2"> images&quot;</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Distinct categories: </span><span class="si">{</span><span class="n">events</span><span class="p">[</span><span class="s1">&#39;identity_folder&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Human-readable names: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">events</span><span class="p">[</span><span class="s1">&#39;class_name&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Human-readable names: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">events</span><span class="p">[</span><span class="s1">&#39;category&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>  058_ice_cream: 5 images
@@ -953,7 +955,7 @@ Distinct categories: 3
 Human-readable names: [&#39;ice cream&#39;, &#39;pizza&#39;, &#39;sushi&#39;]
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.542 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.508 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-vision-plot-food101-basic-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/31df634dc693001cc09ec5833220eae6/plot_food101_basic.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_food101_basic.ipynb</span></code></a></p>

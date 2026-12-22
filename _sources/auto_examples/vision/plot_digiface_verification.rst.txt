@@ -129,8 +129,8 @@ identities, so none of them may appear in the test set.
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 3 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/train/ds-digiface1m72_subset-1_ids-3_fpc-5
-    [INFO] digiface1m72: Citation files written to <data>/train/ds-digiface1m72_subset-1_ids-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/train/ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85
+    [INFO] digiface1m72: Citation files written to <data>/train/ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -174,8 +174,8 @@ not hold.
     [INFO] digiface1m72: Using cached subjects_0-1999_72_imgs.zip
     [INFO] digiface1m72: Processing subjects_0-1999_72_imgs.zip...
     [INFO] digiface1m72: Extracted 2 identities from subjects_0-1999_72_imgs.zip
-    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/test/ds-digiface1m72_subset-1_ids-2_fpc-3
-    [INFO] digiface1m72: Citation files written to <data>/test/ds-digiface1m72_subset-1_ids-2_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] digiface1m72: Download complete. Dataset stored at: <data>/test/ds-digiface1m72_subset-1_ids-2_fpc-3_seed-100_id-39293a2c
+    [INFO] digiface1m72: Citation files written to <data>/test/ds-digiface1m72_subset-1_ids-2_fpc-3_seed-100_id-39293a2c/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -211,8 +211,8 @@ The identities in each events file, and those the two sets share.
 
  .. code-block:: none
 
-    Train: ds-digiface1m72_subset-1_ids-3_fpc-5, 15 images, identities ['id_000051', 'id_000228', 'id_001309']
-    Test: ds-digiface1m72_subset-1_ids-2_fpc-3, 6 images, identities ['id_000298', 'id_000941']
+    Train: ds-digiface1m72_subset-1_ids-3_fpc-5_seed-42_id-dd441a85, 15 images, identities ['id_000051', 'id_000228', 'id_001309']
+    Test: ds-digiface1m72_subset-1_ids-2_fpc-3_seed-100_id-39293a2c, 6 images, identities ['id_000298', 'id_000941']
 
     Shared identities: []
     Disjoint: True
@@ -223,7 +223,7 @@ The identities in each events file, and those the two sets share.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.587 seconds)
+   **Total running time of the script:** (0 minutes 2.243 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_digiface_verification.py:

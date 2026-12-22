@@ -97,9 +97,9 @@ print(f"Splits on disk: {loader.info.available_splits}")
 classes_per_split = {}
 for split in result["splits"]:
     events = loader.load_events(split)
-    classes_per_split[split] = set(events["class_name"])
+    classes_per_split[split] = set(events["category"])
     print(f"\n{split}: {len(events)} images")
-    for name, count in events["class_name"].value_counts().items():
+    for name, count in events["category"].value_counts().items():
         print(f"  {name}: {count}")
     print(f"  first source_ref: {events['source_ref'].iloc[0]}")
 

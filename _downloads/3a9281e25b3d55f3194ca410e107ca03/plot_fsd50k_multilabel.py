@@ -85,16 +85,17 @@ print(f"Vocabulary: {len(result['vocabulary'])} classes")
 # Events file
 # -----------
 # The published ground truth separates labels with commas. The events
-# file separates them with semicolons, as in every multi-valued column
-# dnndatasets writes. The row printed is the clip with the most labels.
+# file holds them in ``category`` and separates them with semicolons,
+# as in every multi-valued column dnndatasets writes. The row printed
+# is the clip with the most labels.
 # The ground truth also gives a clip the ontology classes above its
 # own: a clip labeled ``Meow`` also carries ``Cat``,
 # ``Domestic_animals_and_pets`` and ``Animal``.
 
 events = load_events(dataset_dir, split="eval")
-labels = events["labels"].str.split(";")
+labels = events["category"].str.split(";")
 
-most_labeled = events.loc[labels.str.len().idxmax(), "labels"]
+most_labeled = events.loc[labels.str.len().idxmax(), "category"]
 
 print(f"Events columns: {list(events.columns)}")
 print(f"\nA multi-label row reads:\n  {most_labeled}")

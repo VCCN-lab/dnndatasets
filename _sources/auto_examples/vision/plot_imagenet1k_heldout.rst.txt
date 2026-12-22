@@ -171,10 +171,10 @@ synsets means no category is on both sides.
         events = load_events(dataset_dir, split="validation")
         classes[name] = set(events["synset_id"])
         print(f"\n{name}: {dataset_dir.name}, {len(events)} images")
-        for class_name, count in (
-            events["class_name"].value_counts().sort_index().items()
+        for category, count in (
+            events["category"].value_counts().sort_index().items()
         ):
-            print(f"  {class_name}: {count}")
+            print(f"  {category}: {count}")
 
     print(f"\nShared synsets: {sorted(classes['Train'] & classes['Held out'])}")
 
@@ -187,12 +187,12 @@ synsets means no category is on both sides.
  .. code-block:: none
 
 
-    Train: ds-imagenet1k_split-validation_cat-3_fpc-3_stream, 9 images
+    Train: ds-imagenet1k_split-validation_cat-3_fpc-3_stream_seed-42_id-6c9cc6a0, 9 images
       Arctic fox, white fox, Alopex lagopus: 3
       Chihuahua: 3
       Norfolk terrier: 3
 
-    Held out: ds-imagenet1k_split-validation_cat-2_fpc-3_stream, 6 images
+    Held out: ds-imagenet1k_split-validation_cat-2_fpc-3_stream_seed-42_id-25ea7c01, 6 images
       Norwegian elkhound, elkhound: 3
       malamute, malemute, Alaskan malamute: 3
 
@@ -242,7 +242,7 @@ files are byte for byte the same.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 28.660 seconds)
+   **Total running time of the script:** (0 minutes 28.678 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_imagenet1k_heldout.py:

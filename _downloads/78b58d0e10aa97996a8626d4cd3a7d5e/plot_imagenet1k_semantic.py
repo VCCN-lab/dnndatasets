@@ -96,7 +96,7 @@ for group in ("fish", "tools"):
 
 for group, dataset_dir in group_dirs.items():
     events = load_events(dataset_dir, split="validation")
-    names = sorted(events["class_name"].unique())
+    names = sorted(events["category"].unique())
     print(f"\n{group}: {dataset_dir.name}")
     print(f"  {len(events)} images across {len(names)} categories")
     print(f"  first categories: {names[:4]}")

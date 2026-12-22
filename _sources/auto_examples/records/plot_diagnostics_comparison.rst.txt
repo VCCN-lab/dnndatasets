@@ -135,14 +135,14 @@ caches them, and the selected images are read from them.
     [INFO] food101: Processing train split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 15 images to <data>/savory/ds-food101_split-train_cat-3_fpc-5
-    [INFO] food101: Citation files written to <data>/savory/ds-food101_split-train_cat-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 15 images to <data>/savory/ds-food101_split-train_cat-3_fpc-5_seed-42_id-eef7b6fb
+    [INFO] food101: Citation files written to <data>/savory/ds-food101_split-train_cat-3_fpc-5_seed-42_id-eef7b6fb/sourcedata/citation; see README.txt there for how to cite this dataset
     [INFO] food101: Loading Food-101 dataset from Hugging Face...
     [INFO] food101: Processing test split...
     [INFO] food101:   Streaming mode: False
     [INFO] food101:   Using bulk download (with parquet cache)...
-    [INFO] food101: Successfully downloaded 15 images to <data>/dessert/ds-food101_split-test_cat-3_fpc-5
-    [INFO] food101: Citation files written to <data>/dessert/ds-food101_split-test_cat-3_fpc-5/sourcedata/citation; see README.txt there for how to cite this dataset
+    [INFO] food101: Successfully downloaded 15 images to <data>/dessert/ds-food101_split-test_cat-3_fpc-5_seed-42_id-c7c67318
+    [INFO] food101: Citation files written to <data>/dessert/ds-food101_split-test_cat-3_fpc-5_seed-42_id-c7c67318/sourcedata/citation; see README.txt there for how to cite this dataset
 
 
 
@@ -366,7 +366,7 @@ any set whose images vary in sharpness.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.796 seconds)
+   **Total running time of the script:** (0 minutes 5.341 seconds)
 
 
 .. _sphx_glr_download_auto_examples_records_plot_diagnostics_comparison.py:

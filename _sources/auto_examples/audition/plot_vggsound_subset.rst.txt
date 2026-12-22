@@ -129,8 +129,8 @@ repository, and the segments are selected from it.
 
  .. code-block:: none
 
-    [INFO] vggsound: Citation files written to <data>/ds-vggsound_split-test_cat-5_fpc-3/sourcedata/citation; see README.txt there for how to cite this dataset
-    Set: ds-vggsound_split-test_cat-5_fpc-3
+    [INFO] vggsound: Citation files written to <data>/ds-vggsound_split-test_cat-5_fpc-3_seed-42_id-26d0d398/sourcedata/citation; see README.txt there for how to cite this dataset
+    Set: ds-vggsound_split-test_cat-5_fpc-3_seed-42_id-26d0d398
     Segments listed: 15
     Splits: ['test']
 
@@ -174,7 +174,7 @@ with a CSV reader.
 
  .. code-block:: none
 
-    ds-vggsound_split-test_cat-5_fpc-3/
+    ds-vggsound_split-test_cat-5_fpc-3_seed-42_id-26d0d398/
     ├── sourcedata/
     │   ├── citation/
     │   │   ├── boilerplate.tex
@@ -264,7 +264,7 @@ each row of the set names one segment of the index.
 
  .. code-block:: none
 
-    Events columns: ['split', 'category', 'end_seconds', 'source_ref', 'start_seconds', 'target', 'video_id']
+    Events columns: ['category', 'split', 'end_seconds', 'source_ref', 'start_seconds', 'target', 'video_id']
       baby laughter: 3 segments
       bird wings flapping: 3 segments
       male singing: 3 segments
@@ -282,7 +282,7 @@ each row of the set names one segment of the index.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.701 seconds)
+   **Total running time of the script:** (0 minutes 2.270 seconds)
 
 
 .. _sphx_glr_download_auto_examples_audition_plot_vggsound_subset.py:

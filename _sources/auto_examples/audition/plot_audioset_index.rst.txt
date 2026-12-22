@@ -135,10 +135,10 @@ row is a segment.
 
  .. code-block:: none
 
-    eval_segments.csv:   0%|          | 0.00/1.14M [00:00<?, ?B/s]    eval_segments.csv:   4%|▍         | 49.2k/1.14M [00:00<00:02, 391kB/s]    eval_segments.csv:   8%|▊         | 90.1k/1.14M [00:00<00:02, 384kB/s]    eval_segments.csv:  19%|█▊        | 213k/1.14M [00:00<00:01, 699kB/s]     eval_segments.csv:  34%|███▍      | 393k/1.14M [00:00<00:00, 1.09MB/s]    eval_segments.csv:  64%|██████▍   | 737k/1.14M [00:00<00:00, 1.88MB/s]    eval_segments.csv: 100%|██████████| 1.14M/1.14M [00:00<00:00, 1.87MB/s]
-    class_labels_indices.csv:   0%|          | 0.00/14.7k [00:00<?, ?B/s]    class_labels_indices.csv: 100%|██████████| 14.7k/14.7k [00:00<00:00, 18.1MB/s]
-    ontology.json: 0.00B [00:00, ?B/s]    ontology.json: 343kB [00:00, 77.1MB/s]
-    Set: ds-audioset_cat-m09x0r+m04rlf+m0bt9lr_fpc-3
+    eval_segments.csv:   0%|          | 0.00/1.14M [00:00<?, ?B/s]    eval_segments.csv: 100%|██████████| 1.14M/1.14M [00:00<00:00, 108MB/s]
+    class_labels_indices.csv:   0%|          | 0.00/14.7k [00:00<?, ?B/s]    class_labels_indices.csv: 100%|██████████| 14.7k/14.7k [00:00<00:00, 13.0MB/s]
+    ontology.json: 0.00B [00:00, ?B/s]    ontology.json: 343kB [00:00, 70.5MB/s]
+    Set: ds-audioset_cat-3_fpc-3_id-b62756ff
     Segments listed: 7
     num_stimuli: 7
     Splits: ['eval']
@@ -171,7 +171,7 @@ segments and the vocabulary, CC BY-SA 4.0 for the ontology.
 
  .. code-block:: none
 
-    ds-audioset_cat-m09x0r+m04rlf+m0bt9lr_fpc-3/
+    ds-audioset_cat-3_fpc-3_id-b62756ff/
     ├── sourcedata/
     │   ├── audioset/
     │   │   ├── class_labels_indices.csv
@@ -266,7 +266,7 @@ both separated by ``;`` since a display name may contain a comma.
 
  .. code-block:: none
 
-    Columns: ['split', 'category', 'end_seconds', 'label_ids', 'source_ref', 'start_seconds', 'video_id']
+    Columns: ['category', 'split', 'end_seconds', 'label_ids', 'source_ref', 'start_seconds', 'video_id']
     Rows: 7
               source_ref                                  category
     --4gqARaEJE@0.0-10.0  Domestic animals, pets;Squeak;Dog;Animal
@@ -345,7 +345,7 @@ neither counted nor capped.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.873 seconds)
+   **Total running time of the script:** (0 minutes 0.928 seconds)
 
 
 .. _sphx_glr_download_auto_examples_audition_plot_audioset_index.py:
