@@ -141,7 +141,7 @@ Subset
 The archive holds 1,503,109 stored entries. A download reads its
 directory once and fetches only the selected entries by byte range.
 The subset below, 20 images from each of 10 of the 565 categories in
-the train split, transfers 200 images of the 154 GB archive.
+the train split, transfers 200 images of the 154 GiB archive.
 ``to_suffix`` prints the part of the directory name the subset
 writes: the split, since it is not all three, the number of
 categories and the files per category.
@@ -229,7 +229,7 @@ datasets shows the same record.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.002 seconds)
+   **Total running time of the script:** (0 minutes 0.004 seconds)
 
 
 .. _sphx_glr_download_auto_examples_vision_plot_ecoset_gated.py:

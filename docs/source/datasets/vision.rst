@@ -64,7 +64,7 @@ Quick comparison
    * - **ecoset**
      - Vision
      - Ecological Object Classification
-     - ~154 GB
+     - ~154 GiB
      - ~1.5M
      - 565
      - :doc:`vision/ecoset`
@@ -171,9 +171,11 @@ ecoset
 and encounter. Networks trained on it predict human neural and
 behavioral data better than ImageNet-trained ones.
 
-:Source: `kietzmannlab.org/ecoset <https://www.kietzmannlab.org/ecoset/>`_
+:Source: ``https://files.ikw.uni-osnabrueck.de/ml/ecoset/ecoset.zip``,
+   the archive the downloader reads; project page
+   `kietzmannlab.org/ecoset <https://www.kietzmannlab.org/ecoset/>`_
 :License: `CC BY-NC-SA 2.0 <https://creativecommons.org/licenses/by-nc-sa/2.0/>`_
-:Size: ~154 GB
+:Size: ~154 GiB
 :Samples: 1,500,000
 :Classes: 565
 :Splits: ``train``, ``val``, ``test``
