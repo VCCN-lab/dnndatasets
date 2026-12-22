@@ -33,6 +33,7 @@ from dnndatasets.audition.fsd50k import (
     _within_file_cap,
 )
 from dnndatasets.base import DownloadConfig
+from dnndatasets.events import CATEGORY_SEPARATOR
 
 
 @pytest.fixture
@@ -160,7 +161,7 @@ def test_the_path_carries_no_class_and_the_labels_stay_whole(
     assert row["stim_file"] == "stimuli/eval/one.wav"
 
     # Kept for Siren, but Dog is part of what the audio is.
-    assert set(row["labels"].split(fsd50k._EVENTS_LABEL_SEP)) == {
+    assert set(row["category"].split(CATEGORY_SEPARATOR)) == {
         "Dog",
         "Siren",
     }

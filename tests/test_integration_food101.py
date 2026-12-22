@@ -62,10 +62,10 @@ def test_download_both_splits(download_dir):
     assert len(train_events) and len(test_events)
 
     # Each named category holds exactly files_per_category items.
-    assert train_events["class_name"].nunique() == 2
-    category_counts = train_events["class_name"].value_counts()
+    assert train_events["category"].nunique() == 2
+    category_counts = train_events["category"].value_counts()
     assert all(count == 2 for count in category_counts)
-    assert set(train_events["class_name"].unique()) == {"pizza", "sushi"}
+    assert set(train_events["category"].unique()) == {"pizza", "sushi"}
 
 
 # Test Food-101 metadata generation.
@@ -177,7 +177,7 @@ def test_label_mapping(download_dir):
 
     events = loader.load_events("train")
     assert set(label_mapping) == set(events["label"])
-    assert set(events["class_name"]) == {"pizza", "sushi", "hamburger"}
+    assert set(events["category"]) == {"pizza", "sushi", "hamburger"}
 
 
 @pytest.mark.slow
@@ -221,4 +221,4 @@ def test_complete_pipeline(download_dir):
     labels = loader.get_labels("train")
     assert len(labels) == 5
     assert labels.nunique() == 1
-    assert all(name == "pizza" for name in events["class_name"])
+    assert all(name == "pizza" for name in events["category"])

@@ -6,14 +6,15 @@ the source split, unique per row, and every dataset writes it, so a
 set of three categories and nine images would answer nine labels. A
 dataset that carries none of the class columns raises.
 
-The columns differ by dataset: ``label`` in the vision and video sets,
-``target`` in ESC-50 and VGGSound, ``category`` in AudioSet,
-``labels`` in FSD50K and ``supercategory`` in Natural-Sounds-165.
+Every dataset writes its class name to ``category``; ``label`` in the
+vision and video sets and ``target`` in ESC-50 and VGGSound are
+numeric. Sets written before ``category`` carry ``class_name``,
+``labels`` or ``supercategory``, and sets without any class column
+exist on disk, so the sets here are written as plain events files.
 """
 
 import pytest
 
-from dnndatasets.bids import create_events_files
 from dnndatasets.data_loaders import DNNDatasetLoader
 
 
@@ -21,7 +22,12 @@ def _write_set(root, rows, split="train"):
     """A stimulus set holding those events rows."""
     root.mkdir(parents=True, exist_ok=True)
     (root / "dataset_description.json").write_text('{"Name": "example"}')
-    create_events_files(root, split=split, events_data=rows)
+    columns = sorted({key for row in rows for key in row})
+    lines = ["\t".join(columns)]
+    lines += [
+        "\t".join(str(row.get(key, "")) for key in columns) for row in rows
+    ]
+    (root / f"events_{split}.tsv").write_text("\n".join(lines) + "\n")
     return root
 
 

@@ -99,8 +99,8 @@ def _check_events(dataset_path):
     beside the columns every set has."""
     events = DNNDatasetLoader(dataset_path).load_events("validation")
     assert len(events) == 4
-    assert events["class_name"].nunique() == 2
-    category_counts = events["class_name"].value_counts()
+    assert events["category"].nunique() == 2
+    category_counts = events["category"].value_counts()
     assert all(count == 2 for count in category_counts)
 
     # What matters is that the paths are strings, not which dtype

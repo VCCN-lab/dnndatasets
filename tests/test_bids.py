@@ -16,6 +16,8 @@ This file tests all the utilities for creating and validating BIDS structures.
 
 import json
 
+import pytest
+
 from dnndatasets.bids import (
     create_bids_structure,
     create_dataset_description,
@@ -175,7 +177,9 @@ def test_create_events_files_with_data(temp_dir):
     case writes rows describing each image.
     """
     (temp_dir / "empty").mkdir()
-    empty = create_events_files(temp_dir / "empty", split="train")
+    empty = create_events_files(
+        temp_dir / "empty", split="train", category_original_name="label"
+    )
     assert empty["json"].name == "events_train.json"
     assert empty["tsv"].name == "events_train.tsv"
     assert empty["json"].exists()
@@ -190,11 +194,15 @@ def test_create_events_files_with_data(temp_dir):
             "split": "train",
             "identity_folder": f"id_00000{index}",
             "label": index,
+            "category": f"id_00000{index}",
         }
         for index in range(2)
     ]
     files = create_events_files(
-        temp_dir, split="train", events_data=events_data
+        temp_dir,
+        split="train",
+        events_data=events_data,
+        category_original_name="label",
     )
 
     with open(files["tsv"]) as f:
@@ -205,6 +213,73 @@ def test_create_events_files_with_data(temp_dir):
     assert "identifier" in lines[0]
     assert "id_000000" in lines[1]
     assert "id_000001" in lines[2]
+
+
+def test_the_sidecar_describes_the_category_and_its_source_name(temp_dir):
+    """The events sidecar describes ``category`` and names what the
+    source dataset calls it."""
+    files = create_events_files(
+        temp_dir,
+        split="train",
+        events_data=[{"stim_file": "stimuli/train/a/0.jpg", "category": "a"}],
+        category_original_name="label",
+    )
+
+    category = json.loads(files["json"].read_text())["category"]
+
+    assert category["LongName"] == "Category"
+    assert category["OriginalName"] == "label"
+    assert category["Description"]
+
+
+def test_the_given_column_descriptions_are_kept(temp_dir):
+    """Descriptions passed for other columns are written beside the
+    category's."""
+    described = {"stim_file": {"LongName": "Stimulus", "Description": "x"}}
+
+    files = create_events_files(
+        temp_dir,
+        split="train",
+        events_data=[{"stim_file": "stimuli/a/0.jpg", "category": "a"}],
+        metadata=described,
+        category_original_name="concept",
+    )
+
+    sidecar = json.loads(files["json"].read_text())
+    assert sidecar["stim_file"] == described["stim_file"]
+    assert sidecar["category"]["OriginalName"] == "concept"
+
+
+def test_an_events_file_without_rows_has_a_category_column(temp_dir):
+    """The header of an empty events file names ``category``."""
+    files = create_events_files(
+        temp_dir, split="train", category_original_name="label"
+    )
+
+    header = files["tsv"].read_text().splitlines()[0].split("\t")
+    assert "category" in header
+
+
+def test_a_row_without_a_category_is_refused(temp_dir):
+    """Every row names its category."""
+    with pytest.raises(ValueError, match="category"):
+        create_events_files(
+            temp_dir,
+            split="train",
+            events_data=[{"stim_file": "stimuli/a/0.jpg"}],
+            category_original_name="label",
+        )
+
+
+def test_the_source_name_of_the_category_is_required(temp_dir):
+    """An events file is not written without the source's name for
+    the category."""
+    with pytest.raises(TypeError, match="category_original_name"):
+        create_events_files(
+            temp_dir,
+            split="train",
+            events_data=[{"stim_file": "stimuli/a/0.jpg", "category": "a"}],
+        )
 
 
 # Tests for validating BIDS structures. These functions check if a directory is

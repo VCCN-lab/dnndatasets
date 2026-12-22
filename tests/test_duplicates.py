@@ -48,12 +48,15 @@ def _set_with(root, images, split="train", quality=95):
             {
                 "identity_folder": "class_0",
                 "label": 0,
+                "category": "class_0",
                 "split": split,
                 "stim_file": relative,
                 "source_ref": f"{split}:{index}",
             }
         )
-    create_events_files(root, split=split, events_data=rows)
+    create_events_files(
+        root, split=split, events_data=rows, category_original_name="label"
+    )
     write_manifest(root)
     return root
 

@@ -103,7 +103,7 @@ def test_ns165_offline_unpack_with_local_zip(tmp_path):
     for required in (
         "stim_id",
         "filename",
-        "supercategory",
+        "category",
         "duration_s",
         "sample_rate",
         "channels",
@@ -249,7 +249,7 @@ def test_ns165_files_per_supercategory_cap(
     assert len(rows) == cap * len(targets)
     counts: Dict[str, int] = {}
     for row in rows:
-        counts[row["supercategory"]] = counts.get(row["supercategory"], 0) + 1
+        counts[row["category"]] = counts.get(row["category"], 0) + 1
     assert set(counts) == set(targets)
     assert all(count == cap for count in counts.values())
 
