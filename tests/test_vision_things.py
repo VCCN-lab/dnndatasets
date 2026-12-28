@@ -22,6 +22,7 @@ import pytest
 from dnndatasets.access import AccessRequirement, DatasetAccessError
 from dnndatasets.api import DownloadConfig
 from dnndatasets.vision.things import (
+    ARCHIVE_URLS,
     CC0_PREFIX,
     FULL_PREFIX,
     ThingsDownloader,
@@ -225,3 +226,15 @@ def test_the_full_edition_warns_that_it_may_not_be_shared():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         downloader().warn_about_redistribution()
+
+
+@pytest.mark.parametrize(
+    "edition, url",
+    [
+        ("cc0", "https://osf.io/download/spgz6/"),
+        ("full", "https://osf.io/download/rdxy2/"),
+    ],
+)
+def test_each_edition_reports_its_permanent_osf_archive_url(edition, url):
+    assert ARCHIVE_URLS[edition] == url
+    assert downloader(edition=edition).info.source_urls == (url,)
