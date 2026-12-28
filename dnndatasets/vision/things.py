@@ -62,7 +62,7 @@ THINGS_LICENSE_URL = "https://osf.io/jum2f/"
 
 #: The archives, by edition.
 ARCHIVE_URLS = {
-    "cc0": "https://osf.io/download/wb36u/",
+    "cc0": "https://osf.io/download/spgz6/",
     "full": "https://osf.io/download/rdxy2/",
 }
 
